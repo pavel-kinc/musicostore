@@ -30,10 +30,63 @@ namespace WebAPI.Controllers
 
             if (product == null)
             {
-                return BadRequest("No Product was found.");
+                return BadRequest("No Products were found.");
             }
 
             return Ok(product);
+        }
+
+        [HttpGet]
+        [Route("fetchByParams")]
+        public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
+        {
+            var query = _dbContext.Products
+                .Include(a => a.ProductCategory)
+                .Include(a => a.Manufacturer)
+                ;
+
+            if (name is not null)
+            {
+                query = query.Where(a => a.Name.ToLower().Contains(name.ToLower()));
+            }
+
+            if (description is not null)
+            {
+                var words = description.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                //DAL does not have description yet
+                //Where(a => a.Description.Contains(description, StringComparison.OrdinalIgnoreCase));
+                //Description needs to have all the words given in param "description"
+                //query = query.Where(a => words.All(word => a.Description.ToLower().Contains(word.ToLower())));
+            }
+
+            if (lower != null)
+            {
+                query = query.Where(a => a.Price >= lower);
+            }
+
+            if (upper is not null)
+            {
+                query = query.Where(a => a.Price <= upper);
+            }
+
+            if (category is not null)
+            {
+                query = query.Where(a => a.ProductCategory.Name.ToLower().Contains(category.ToLower()));
+            }
+
+            if (manufacturer is not null)
+            {
+                query = query.Where(a => a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
+            }
+
+            var products = await query.Select(a => MapToDetailModel(a)).ToListAsync();
+
+            if (products == null)
+            {
+                return BadRequest("No Products were found.");
+            }
+
+            return Ok(products);
         }
 
         [HttpGet]
