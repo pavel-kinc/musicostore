@@ -40,10 +40,10 @@ namespace WebAPI.Controllers
         [Route("fetchByParams")]
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
         {
-            var query = _dbContext.Products
+            IQueryable<Product> query =_dbContext.Products
                 .Include(a => a.ProductCategory)
-                .Include(a => a.Manufacturer)
-                ;
+                .Include(a => a.Manufacturer);
+                //.Where(a => a.Price >= 0); // without this -> exception (probably some type error?)
 
             if (name is not null)
             {
