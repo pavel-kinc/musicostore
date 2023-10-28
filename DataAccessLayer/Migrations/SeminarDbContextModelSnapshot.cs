@@ -198,21 +198,21 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(7998),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8211),
                             TotalPrice = 2,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8004),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8216),
                             TotalPrice = 199,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8008),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8219),
                             TotalPrice = 123,
                             UserId = 2
                         });
@@ -309,7 +309,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8018),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8224),
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -318,7 +318,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8027),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8231),
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -327,7 +327,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8031),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8243),
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -336,7 +336,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8034),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8247),
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -345,7 +345,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8037),
+                            Created = new DateTime(2023, 10, 28, 17, 2, 58, 608, DateTimeKind.Local).AddTicks(8250),
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,

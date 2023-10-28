@@ -16,21 +16,21 @@ namespace DataAccessLayer.Data
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<Category> Categories { get; set; }
 
-        public SeminarDbContext()
+        public SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options)
         {
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            var folder = Environment.SpecialFolder.LocalApplicationData;
-            var dbPath = Path.Join(Environment.GetFolderPath(folder), "musico_store.db");
-
-            optionsBuilder
-                .UseSqlite($"Data Source={dbPath}")
-                .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-                .UseLazyLoadingProxies()
-                ;
-        }
+        // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        // {
+        //     var folder = Environment.SpecialFolder.LocalApplicationData;
+        //     var dbPath = Path.Join(Environment.GetFolderPath(folder), "musico_store.db");
+        //
+        //     optionsBuilder
+        //         .UseSqlite($"Data Source={dbPath}")
+        //         .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
+        //         .UseLazyLoadingProxies()
+        //         ;
+        // }
 
         // https://docs.microsoft.com/en-us/ef/core/modeling/
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -60,29 +60,11 @@ namespace DataAccessLayer.Data
             modelBuilder.Entity<Order>()
                 .HasMany(order => order.Products)
                 .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>()
-                .HasData(
-                    new { OrderId = 1, ProductId = 1, Amount = 5 },
-                    new { OrderId = 1, ProductId = 2, Amount = 2 },
-                    new { OrderId = 2, ProductId = 3, Amount = 3 },
-                    new { OrderId = 3, ProductId = 4, Amount = 1 },
-                    new { OrderId = 3, ProductId = 5, Amount = 2 },
-                    new { OrderId = 3, ProductId = 1, Amount = 5 }
-                 );
+                .UsingEntity<OrderProduct>();
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)
-                .WithMany(productCategory => productCategory.Products)
-                .UsingEntity(j => j.ToTable("CategoryProduct")
-                .HasData(
-                    new { CategoriesId = 1, ProductsId = 1 },
-                    new { CategoriesId = 2, ProductsId = 1 },
-                    new { CategoriesId = 3, ProductsId = 1 },
-                    new { CategoriesId = 1, ProductsId = 2 },
-                    new { CategoriesId = 3, ProductsId = 3 },
-                    new { CategoriesId = 4, ProductsId = 4 },
-                    new { CategoriesId = 5, ProductsId = 5 }
-                 ));
+                .WithMany(productCategory => productCategory.Products);
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             {

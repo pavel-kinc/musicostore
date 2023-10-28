@@ -6,13 +6,12 @@ using WebAPI.Middlewares;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers()
-    .AddNewtonsoftJson(options =>
-        options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore
-    );
 
+builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
+// builder.Services.AddSwaggerGen();
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Your API", Version = "v1" });
@@ -42,31 +41,22 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
-
-var DBNAME = "musico_store.db";
+var sqliteDbName = "musico_store.db";
 
 var folder = Environment.SpecialFolder.LocalApplicationData;
-var dbPath = Path.Join(Environment.GetFolderPath(folder), DBNAME);
-var dbConnectionString = $"Data Source={dbPath}";
+var dbPath = Path.Join(Environment.GetFolderPath(folder), sqliteDbName);
+
+var sqliteConnectionString = $"Data Source={dbPath}";
 
 builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
 {
     options
-        .UseSqlite(dbConnectionString)
-        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-        .UseLazyLoadingProxies()
-        ;
+       .UseSqlite(sqliteConnectionString)
+       .UseLazyLoadingProxies();
+    ;
 });
 
-// register DBContext:
-builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
-{
-    options
-        .UseSqlite(dbConnectionString)
-        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-        .UseLazyLoadingProxies()
-        ;
-});
+
 
 var app = builder.Build();
 
@@ -76,9 +66,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-app.UseMiddleware<RequestLoggingMiddleware>();
 
 app.UseMiddleware<TokenAuthenticationMiddleware>();
+
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 app.UseHttpsRedirection();
 
