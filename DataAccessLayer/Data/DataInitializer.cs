@@ -1,0 +1,216 @@
+using DataAccessLayer.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DataAccessLayer.Data
+{
+    public static class DataInitializer
+    {
+        public static void Seed(this ModelBuilder modelBuilder)
+        {
+            var users = PrepareUserModels();
+            var orders = PrepareOrderModels();
+            var products = PrepareProductModels();
+            var manufacturers = PrepareManufacturerModels();
+            var categories = PrepareCategoriesModels();
+
+            modelBuilder.Entity<User>()
+                .HasData(users);
+
+            modelBuilder.Entity<Order>()
+                .HasData(orders);
+
+            modelBuilder.Entity<Product>()
+                .HasData(products);
+
+            modelBuilder.Entity<Manufacturer>()
+                .HasData(manufacturers);
+
+            modelBuilder.Entity<Category>()
+                .HasData(categories);
+
+        }
+
+        private static List<User> PrepareUserModels()
+        {
+            return new List<User>()
+            {
+                new User()
+                {
+                    Id = 1,
+                    Username = "Jozko Mrkva",
+                    Password = "1234",
+                    Created = new DateTime(2020, 11, 10),
+                },
+
+                new User()
+                {
+                    Id = 2,
+                    Username = "Ferko Baklažán",
+                    Password = "1234",
+                    Created = new DateTime(2021, 1, 22),
+                },
+                new User()
+                {
+                    Id = 3,
+                    Username = "Ignác Petržlen",
+                    Password = "1234",
+                    Created = new DateTime(2022, 7, 15),
+                },
+                new User()
+                {
+                    Id = 4,
+                    Username = "Gabriel Paradajka",
+                    Password = "1234",
+                    Created = new DateTime(2023, 9, 1),
+                },
+            };
+        }
+
+        private static List<Manufacturer> PrepareManufacturerModels()
+        {
+            return new List<Manufacturer>()
+            {
+                new Manufacturer()
+                {
+                    Id = 1,
+                    Name = "Shure",
+                    Created = new DateTime(2019, 2, 4),
+                },
+                new Manufacturer()
+                {
+                    Id = 2,
+                    Name = "DVD Master",
+                    Created = new DateTime(2011, 3, 21),
+                },
+                new Manufacturer()
+                {
+                    Id = 3,
+                    Name = "Yamaha",
+                    Created = new DateTime(2014, 7, 14),
+                },
+                new Manufacturer()
+                {
+                    Id = 4,
+                    Name = "Sony",
+                    Created = new DateTime(2019, 3, 27),
+                },
+                new Manufacturer()
+                {
+                    Id = 5,
+                    Name = "Vinyl LP",
+                    Created = new DateTime(2022, 8, 15),
+                },
+            };
+        }
+
+        private static List<Category> PrepareCategoriesModels()
+        {
+            return new List<Category>()
+            {
+                
+                new Category()
+                {
+                    Id = 1,
+                    Name = "Microphone",
+                    Created = new DateTime(2018, 6, 7),
+                },
+                new Category()
+                {
+                    Id = 2,
+                    Name = "DVD",
+                    Created = new DateTime(2020, 2, 8),
+                },
+                new Category()
+                {
+                    Id = 3,
+                    Name = "Instrument",
+                    Created = new DateTime(2014, 8, 4),
+                },
+                new Category()
+                {
+                    Id = 4,
+                    Name = "Headphones",
+                    Created = new DateTime(2016, 2, 5),
+                },
+                new Category()
+                {
+                    Id = 5,
+                    Name = "Vinyl records",
+                    Created = new DateTime(2021, 8, 7),
+                },
+            };
+        }
+
+        private static List<Product> PrepareProductModels()
+        {
+            return new List<Product>()
+            {
+                new Product()
+                {
+                    Id = 1,
+                    Name = "Shure SM7B Cardioid Dynamic Microphone",
+                    Price = 399.0,
+                    Stock = 5,
+                    ManufacturerId = 1,
+                },
+                new Product()
+                {
+                    Id = 2,
+                    Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
+                    Price = 14.99,
+                    Stock = 2,
+                    ManufacturerId = 2,
+                },
+                new Product()
+                {
+                    Id = 3,
+                    Name = "YDP-144 Digital Piano",
+                    Price = 799.0,
+                    Stock = 3,
+                    ManufacturerId = 3,
+                },
+                new Product()
+                {
+                    Id = 4,
+                    Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
+                    Price = 349.99,
+                    Stock = 4,
+                    ManufacturerId = 4,
+                },
+                new Product()
+                {
+                    Id = 5,
+                    Name = "The Beatles - Abbey Road",
+                    Price = 24.99,
+                    Stock = 5,
+                    ManufacturerId = 5,
+                },
+            };
+        }
+
+        private static List<Order> PrepareOrderModels()
+        {
+            return new List<Order>()
+            {
+                new Order()
+                {
+                    Id = 1,
+                    UserId = 1,
+                    TotalPrice = 2,
+                },
+                new Order()
+                {
+                    Id = 2,
+                    UserId = 1,
+                    TotalPrice = 199,
+                },
+                new Order()
+                {
+                    Id = 3,
+                    UserId = 2,
+                    TotalPrice = 123,
+                },
+            };
+        }
+    }
+}
