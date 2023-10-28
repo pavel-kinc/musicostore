@@ -1,6 +1,7 @@
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using Microsoft.OpenApi.Models;
+using WebAPI.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,12 +13,60 @@ builder.Services.AddControllers()
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Your API", Version = "v1" });
 
-builder.Services.AddMvc();
+    // Configure Swagger to accept a static token
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "Enter the API key as follows: Bearer YourHardcodedToken",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer"
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            new string[] {}
+        }
+    });
+});
+
+var DBNAME = "musico_store.db";
+
+var folder = Environment.SpecialFolder.LocalApplicationData;
+var dbPath = Path.Join(Environment.GetFolderPath(folder), DBNAME);
+var dbConnectionString = $"Data Source={dbPath}";
+
+builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
+{
+    options
+        .UseSqlite(dbConnectionString)
+        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
+        .UseLazyLoadingProxies()
+        ;
+});
 
 // register DBContext:
-builder.Services.AddDbContext<SeminarDbContext>();
+builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
+{
+    options
+        .UseSqlite(dbConnectionString)
+        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
+        .UseLazyLoadingProxies()
+        ;
+});
 
 var app = builder.Build();
 
@@ -27,6 +76,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseMiddleware<RequestLoggingMiddleware>();
+
+app.UseMiddleware<TokenAuthenticationMiddleware>();
 
 app.UseHttpsRedirection();
 
