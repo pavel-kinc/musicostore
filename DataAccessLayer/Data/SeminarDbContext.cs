@@ -16,10 +16,12 @@ namespace DataAccessLayer.Data
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<Category> Categories { get; set; }
 
+        //SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options) does no work
         public SeminarDbContext()
         {
         }
 
+        //needs to be here
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             var folder = Environment.SpecialFolder.LocalApplicationData;

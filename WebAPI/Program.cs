@@ -58,16 +58,6 @@ builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
         ;
 });
 
-// register DBContext:
-builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
-{
-    options
-        .UseSqlite(dbConnectionString)
-        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-        .UseLazyLoadingProxies()
-        ;
-});
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
