@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace DataAccesslayer.Migrations
+namespace DataAccessLayer.Migrations
 {
     /// <inheritdoc />
     public partial class InitialMigration : Migration
@@ -66,7 +66,6 @@ namespace DataAccesslayer.Migrations
                     Price = table.Column<double>(type: "REAL", nullable: false),
                     Description = table.Column<string>(type: "TEXT", nullable: true),
                     Stock = table.Column<int>(type: "INTEGER", nullable: false),
-                    ProductCategoryId = table.Column<int>(type: "INTEGER", nullable: false),
                     ManufacturerId = table.Column<int>(type: "INTEGER", nullable: false),
                     Created = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
@@ -103,7 +102,7 @@ namespace DataAccesslayer.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ProductProductCategory",
+                name: "CategoryProduct",
                 columns: table => new
                 {
                     ProductCategoriesId = table.Column<int>(type: "INTEGER", nullable: false),
@@ -111,15 +110,15 @@ namespace DataAccesslayer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ProductProductCategory", x => new { x.ProductCategoriesId, x.ProductsId });
+                    table.PrimaryKey("PK_CategoryProduct", x => new { x.ProductCategoriesId, x.ProductsId });
                     table.ForeignKey(
-                        name: "FK_ProductProductCategory_Categories_ProductCategoriesId",
+                        name: "FK_CategoryProduct_Categories_ProductCategoriesId",
                         column: x => x.ProductCategoriesId,
                         principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_ProductProductCategory_Products_ProductsId",
+                        name: "FK_CategoryProduct_Products_ProductsId",
                         column: x => x.ProductsId,
                         principalTable: "Products",
                         principalColumn: "Id",
@@ -152,6 +151,18 @@ namespace DataAccesslayer.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "Categories",
+                columns: new[] { "Id", "Created", "Name" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2018, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), "Microphone" },
+                    { 2, new DateTime(2020, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), "DVD" },
+                    { 3, new DateTime(2014, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), "Instrument" },
+                    { 4, new DateTime(2016, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), "Headphones" },
+                    { 5, new DateTime(2021, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), "Vinyl records" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Manufacturers",
                 columns: new[] { "Id", "Created", "Name" },
                 values: new object[,]
@@ -174,6 +185,33 @@ namespace DataAccesslayer.Migrations
                     { 4, new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "1234", "Gabriel Paradajka" }
                 });
 
+            migrationBuilder.InsertData(
+                table: "Orders",
+                columns: new[] { "Id", "Created", "TotalPrice", "UserId" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3683), 2, 1 },
+                    { 2, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3686), 199, 1 },
+                    { 3, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3688), 123, 2 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Products",
+                columns: new[] { "Id", "Created", "Description", "ManufacturerId", "Name", "Price", "Stock" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3693), null, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3697), null, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3700), null, 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3702), null, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3703), null, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 }
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CategoryProduct_ProductsId",
+                table: "CategoryProduct",
+                column: "ProductsId");
+
             migrationBuilder.CreateIndex(
                 name: "IX_OrderProduct_ProductId",
                 table: "OrderProduct",
@@ -185,11 +223,6 @@ namespace DataAccesslayer.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ProductProductCategory_ProductsId",
-                table: "ProductProductCategory",
-                column: "ProductsId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Products_ManufacturerId",
                 table: "Products",
                 column: "ManufacturerId");
@@ -199,16 +232,16 @@ namespace DataAccesslayer.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "CategoryProduct");
+
+            migrationBuilder.DropTable(
                 name: "OrderProduct");
 
             migrationBuilder.DropTable(
-                name: "ProductProductCategory");
+                name: "Categories");
 
             migrationBuilder.DropTable(
                 name: "Orders");
-
-            migrationBuilder.DropTable(
-                name: "Categories");
 
             migrationBuilder.DropTable(
                 name: "Products");

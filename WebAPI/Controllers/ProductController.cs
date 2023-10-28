@@ -137,7 +137,6 @@ namespace WebAPI.Controllers
                 Name = model.Name,
                 Price = model.Price,
                 Stock = model.Stock,
-                ProductCategoryId = model.ProductCategoryIds,
                 ManufacturerId = model.ManufacturerId,
             };
 
@@ -234,7 +233,7 @@ namespace WebAPI.Controllers
                 Id = a.Id,
                 Name = a.Name,
                 Price = a.Price,
-                ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
+                //ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
                 ProductCategoryName = a.ProductCategories.Select(pc => pc.Name).ToList(),
                 ManufacturerId = a.Manufacturer.Id,
                 ManufacturerName = a.Manufacturer.Name,

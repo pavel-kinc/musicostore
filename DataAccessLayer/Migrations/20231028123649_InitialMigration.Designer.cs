@@ -8,10 +8,10 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace DataAccesslayer.Migrations
+namespace DataAccessLayer.Migrations
 {
     [DbContext(typeof(SeminarDbContext))]
-    [Migration("20231027190910_InitialMigration")]
+    [Migration("20231028123649_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -23,6 +23,71 @@ namespace DataAccesslayer.Migrations
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true);
+
+            modelBuilder.Entity("CategoryProduct", b =>
+                {
+                    b.Property<int>("ProductCategoriesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ProductCategoriesId", "ProductsId");
+
+                    b.HasIndex("ProductsId");
+
+                    b.ToTable("CategoryProduct", (string)null);
+                });
+
+            modelBuilder.Entity("DataAccessLayer.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Created = new DateTime(2018, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Microphone"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Created = new DateTime(2020, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "DVD"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Created = new DateTime(2014, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Instrument"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Created = new DateTime(2016, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Headphones"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Created = new DateTime(2021, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Vinyl records"
+                        });
+                });
 
             modelBuilder.Entity("DataAccessLayer.Models.Manufacturer", b =>
                 {
@@ -94,6 +159,29 @@ namespace DataAccesslayer.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Orders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3683),
+                            TotalPrice = 2,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3686),
+                            TotalPrice = 199,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3688),
+                            TotalPrice = 123,
+                            UserId = 2
+                        });
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.OrderProduct", b =>
@@ -136,9 +224,6 @@ namespace DataAccesslayer.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("REAL");
 
-                    b.Property<int>("ProductCategoryId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int>("Stock")
                         .HasColumnType("INTEGER");
 
@@ -147,24 +232,53 @@ namespace DataAccesslayer.Migrations
                     b.HasIndex("ManufacturerId");
 
                     b.ToTable("Products");
-                });
 
-            modelBuilder.Entity("DataAccessLayer.Models.ProductCategory", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Categories");
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3693),
+                            ManufacturerId = 1,
+                            Name = "Shure SM7B Cardioid Dynamic Microphone",
+                            Price = 399.0,
+                            Stock = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3697),
+                            ManufacturerId = 2,
+                            Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
+                            Price = 14.99,
+                            Stock = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3700),
+                            ManufacturerId = 3,
+                            Name = "YDP-144 Digital Piano",
+                            Price = 799.0,
+                            Stock = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3702),
+                            ManufacturerId = 4,
+                            Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
+                            Price = 349.99000000000001,
+                            Stock = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3703),
+                            ManufacturerId = 5,
+                            Name = "The Beatles - Abbey Road",
+                            Price = 24.989999999999998,
+                            Stock = 5
+                        });
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.User", b =>
@@ -221,19 +335,19 @@ namespace DataAccesslayer.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ProductProductCategory", b =>
+            modelBuilder.Entity("CategoryProduct", b =>
                 {
-                    b.Property<int>("ProductCategoriesId")
-                        .HasColumnType("INTEGER");
+                    b.HasOne("DataAccessLayer.Models.Category", null)
+                        .WithMany()
+                        .HasForeignKey("ProductCategoriesId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
-                    b.Property<int>("ProductsId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("ProductCategoriesId", "ProductsId");
-
-                    b.HasIndex("ProductsId");
-
-                    b.ToTable("ProductProductCategory");
+                    b.HasOne("DataAccessLayer.Models.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.Order", b =>
@@ -271,21 +385,6 @@ namespace DataAccesslayer.Migrations
                         .IsRequired();
 
                     b.Navigation("Manufacturer");
-                });
-
-            modelBuilder.Entity("ProductProductCategory", b =>
-                {
-                    b.HasOne("DataAccessLayer.Models.ProductCategory", null)
-                        .WithMany()
-                        .HasForeignKey("ProductCategoriesId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("DataAccessLayer.Models.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductsId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.Manufacturer", b =>

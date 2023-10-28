@@ -11,7 +11,6 @@ public class Product : BaseEntity
     public string? Description { get; set; }
 
     public required int Stock { get; set; }
-    public IEnumerable<int>? ProductCategoryId { get; set; }
     public int ManufacturerId { get; set; }
     [ForeignKey(nameof(ManufacturerId))] public virtual Manufacturer? Manufacturer { get; set; }
     public virtual IEnumerable<Order>? Orders { get; set; }

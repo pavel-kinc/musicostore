@@ -16,21 +16,21 @@ namespace DataAccessLayer.Data
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<Category> Categories { get; set; }
 
-        public SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options)
+        public SeminarDbContext()
         {
         }
 
-        // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        // {
-        //     var folder = Environment.SpecialFolder.LocalApplicationData;
-        //     var dbPath = Path.Join(Environment.GetFolderPath(folder), "musico_store.db");
-        //
-        //     optionsBuilder
-        //         .UseSqlite($"Data Source={dbPath}")
-        //         .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-        //         .UseLazyLoadingProxies()
-        //         ;
-        // }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            var folder = Environment.SpecialFolder.LocalApplicationData;
+            var dbPath = Path.Join(Environment.GetFolderPath(folder), "musico_store.db");
+
+            optionsBuilder
+                .UseSqlite($"Data Source={dbPath}")
+                .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
+                .UseLazyLoadingProxies()
+                ;
+        }
 
         // https://docs.microsoft.com/en-us/ef/core/modeling/
         protected override void OnModelCreating(ModelBuilder modelBuilder)
