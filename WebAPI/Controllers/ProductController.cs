@@ -23,7 +23,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductList()
         {
             var product = await _dbContext.Products
-                .Include(a => a.ProductCategories)
+                .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
                 .Select(a => MapToDetailModel(a))
                 .ToListAsync();
@@ -41,7 +41,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
         {
             IQueryable<Product> query =_dbContext.Products
-                .Include(a => a.ProductCategories)
+                .Include(a => a.Categories)
                 .Include(a => a.Manufacturer);
                 //.Where(a => a.Price >= 0); // without this -> exception (probably some type error?)
 
@@ -71,7 +71,7 @@ namespace WebAPI.Controllers
 
             if (category is not null)
             {
-                query = query.Where(a => a.ProductCategories.Any(c => c.Name.ToLower().Contains(category.ToLower())));
+                query = query.Where(a => a.Categories.Any(c => c.Name.ToLower().Contains(category.ToLower())));
             }
 
             if (manufacturer is not null)
@@ -95,7 +95,7 @@ namespace WebAPI.Controllers
         {
             var product = await _dbContext.Products
                 .AsNoTracking()
-                .Include(a => a.ProductCategories)
+                .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
                 .Where(a => a.Id == id)
                 .Select(a => MapToDetailModel(a))
@@ -224,7 +224,7 @@ namespace WebAPI.Controllers
 
         private static ProductDetailModel? MapToDetailModel(Product a)
         {
-            if (a.ProductCategories == null || a.Manufacturer == null)
+            if (a.Categories == null || a.Manufacturer == null)
             {
                 return null;
             }
@@ -234,7 +234,7 @@ namespace WebAPI.Controllers
                 Name = a.Name,
                 Price = a.Price,
                 //ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
-                ProductCategoryName = a.ProductCategories.Select(pc => pc.Name).ToList(),
+                ProductCategoryName = a.Categories.Select(pc => pc.Name).ToList(),
                 ManufacturerId = a.Manufacturer.Id,
                 ManufacturerName = a.Manufacturer.Name,
             };

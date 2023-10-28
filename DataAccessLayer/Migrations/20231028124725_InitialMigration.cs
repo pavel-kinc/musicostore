@@ -105,15 +105,15 @@ namespace DataAccessLayer.Migrations
                 name: "CategoryProduct",
                 columns: table => new
                 {
-                    ProductCategoriesId = table.Column<int>(type: "INTEGER", nullable: false),
+                    CategoriesId = table.Column<int>(type: "INTEGER", nullable: false),
                     ProductsId = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CategoryProduct", x => new { x.ProductCategoriesId, x.ProductsId });
+                    table.PrimaryKey("PK_CategoryProduct", x => new { x.CategoriesId, x.ProductsId });
                     table.ForeignKey(
-                        name: "FK_CategoryProduct_Categories_ProductCategoriesId",
-                        column: x => x.ProductCategoriesId,
+                        name: "FK_CategoryProduct_Categories_CategoriesId",
+                        column: x => x.CategoriesId,
                         principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -190,9 +190,9 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "TotalPrice", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3683), 2, 1 },
-                    { 2, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3686), 199, 1 },
-                    { 3, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3688), 123, 2 }
+                    { 1, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2994), 2, 1 },
+                    { 2, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2999), 199, 1 },
+                    { 3, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3001), 123, 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -200,11 +200,24 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "Description", "ManufacturerId", "Name", "Price", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3693), null, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
-                    { 2, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3697), null, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
-                    { 3, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3700), null, 3, "YDP-144 Digital Piano", 799.0, 3 },
-                    { 4, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3702), null, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
-                    { 5, new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3703), null, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 }
+                    { 1, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3006), null, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3011), null, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3013), null, 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3015), null, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3017), null, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "OrderProduct",
+                columns: new[] { "OrderId", "ProductId", "Amount" },
+                values: new object[,]
+                {
+                    { 1, 1, 5 },
+                    { 1, 2, 2 },
+                    { 2, 3, 3 },
+                    { 3, 1, 5 },
+                    { 3, 4, 1 },
+                    { 3, 5, 2 }
                 });
 
             migrationBuilder.CreateIndex(

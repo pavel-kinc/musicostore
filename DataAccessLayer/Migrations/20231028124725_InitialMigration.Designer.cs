@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations
 {
     [DbContext(typeof(SeminarDbContext))]
-    [Migration("20231028123649_InitialMigration")]
+    [Migration("20231028124725_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -26,13 +26,13 @@ namespace DataAccessLayer.Migrations
 
             modelBuilder.Entity("CategoryProduct", b =>
                 {
-                    b.Property<int>("ProductCategoriesId")
+                    b.Property<int>("CategoriesId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("ProductsId")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("ProductCategoriesId", "ProductsId");
+                    b.HasKey("CategoriesId", "ProductsId");
 
                     b.HasIndex("ProductsId");
 
@@ -164,21 +164,21 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3683),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2994),
                             TotalPrice = 2,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3686),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2999),
                             TotalPrice = 199,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3688),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3001),
                             TotalPrice = 123,
                             UserId = 2
                         });
@@ -200,6 +200,44 @@ namespace DataAccessLayer.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("OrderProduct");
+
+                    b.HasData(
+                        new
+                        {
+                            OrderId = 1,
+                            ProductId = 1,
+                            Amount = 5
+                        },
+                        new
+                        {
+                            OrderId = 1,
+                            ProductId = 2,
+                            Amount = 2
+                        },
+                        new
+                        {
+                            OrderId = 2,
+                            ProductId = 3,
+                            Amount = 3
+                        },
+                        new
+                        {
+                            OrderId = 3,
+                            ProductId = 4,
+                            Amount = 1
+                        },
+                        new
+                        {
+                            OrderId = 3,
+                            ProductId = 5,
+                            Amount = 2
+                        },
+                        new
+                        {
+                            OrderId = 3,
+                            ProductId = 1,
+                            Amount = 5
+                        });
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.Product", b =>
@@ -237,7 +275,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3693),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3006),
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -246,7 +284,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3697),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3011),
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -255,7 +293,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3700),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3013),
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -264,7 +302,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3702),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3015),
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -273,7 +311,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 10, 28, 14, 36, 49, 429, DateTimeKind.Local).AddTicks(3703),
+                            Created = new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3017),
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
@@ -339,7 +377,7 @@ namespace DataAccessLayer.Migrations
                 {
                     b.HasOne("DataAccessLayer.Models.Category", null)
                         .WithMany()
-                        .HasForeignKey("ProductCategoriesId")
+                        .HasForeignKey("CategoriesId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
