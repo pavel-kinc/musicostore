@@ -8,8 +8,8 @@
 
         public required double Price { get; set; }
 
-        public int ProductCategoryId { get; set; }
-        public string? ProductCategoryName { get; set; }
+        public IEnumerable<int>? ProductCategoryId { get; set; }
+        public IEnumerable<string>? ProductCategoryName { get; set; }
 
         public int ManufacturerId { get; set; }
 

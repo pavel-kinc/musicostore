@@ -23,7 +23,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductList()
         {
             var product = await _dbContext.Products
-                .Include(a => a.ProductCategory)
+                .Include(a => a.ProductCategories)
                 .Include(a => a.Manufacturer)
                 .Select(a => MapToDetailModel(a))
                 .ToListAsync();
@@ -41,7 +41,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
         {
             IQueryable<Product> query =_dbContext.Products
-                .Include(a => a.ProductCategory)
+                .Include(a => a.ProductCategories)
                 .Include(a => a.Manufacturer);
                 //.Where(a => a.Price >= 0); // without this -> exception (probably some type error?)
 
@@ -71,7 +71,7 @@ namespace WebAPI.Controllers
 
             if (category is not null)
             {
-                query = query.Where(a => a.ProductCategory.Name.ToLower().Contains(category.ToLower()));
+                query = query.Where(a => a.ProductCategories.Any(c => c.Name.ToLower().Contains(category.ToLower())));
             }
 
             if (manufacturer is not null)
@@ -95,7 +95,7 @@ namespace WebAPI.Controllers
         {
             var product = await _dbContext.Products
                 .AsNoTracking()
-                .Include(a => a.ProductCategory)
+                .Include(a => a.ProductCategories)
                 .Include(a => a.Manufacturer)
                 .Where(a => a.Id == id)
                 .Select(a => MapToDetailModel(a))
@@ -129,16 +129,15 @@ namespace WebAPI.Controllers
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.ProductCategoryId} id does not exist");
+                return BadRequest($"Category not found: {model.ProductCategoryIds} ids do not exist");
             }
-
-
 
             var product = new Product()
             {
                 Name = model.Name,
                 Price = model.Price,
-                ProductCategoryId = model.ProductCategoryId,
+                Stock = model.Stock,
+                ProductCategoryId = model.ProductCategoryIds,
                 ManufacturerId = model.ManufacturerId,
             };
 
@@ -178,7 +177,7 @@ namespace WebAPI.Controllers
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.ProductCategoryId} id does not exist");
+                return BadRequest($"Category not found: {model.ProductCategoryIds} id does not exist");
             }
 
             // map the model to the entity
@@ -224,15 +223,19 @@ namespace WebAPI.Controllers
                 .FirstOrDefaultAsync();
         }
 
-        private static ProductDetailModel MapToDetailModel(Product a)
+        private static ProductDetailModel? MapToDetailModel(Product a)
         {
+            if (a.ProductCategories == null || a.Manufacturer == null)
+            {
+                return null;
+            }
             return new ProductDetailModel
             {
                 Id = a.Id,
                 Name = a.Name,
                 Price = a.Price,
-                ProductCategoryId = a.ProductCategory.Id,// change in DAL to not nullable
-                ProductCategoryName = a.ProductCategory.Name,
+                ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
+                ProductCategoryName = a.ProductCategories.Select(pc => pc.Name).ToList(),
                 ManufacturerId = a.Manufacturer.Id,
                 ManufacturerName = a.Manufacturer.Name,
             };
@@ -254,15 +257,15 @@ namespace WebAPI.Controllers
 
         private async Task<bool> CategoryValidAsync(ProductModel model)
         {
-            var category = await _dbContext.Categories
-                .Where(a => a.Id == model.ProductCategoryId)
-                .FirstOrDefaultAsync();
-
-            if (category == null)
+            if(model.ProductCategoryIds == null)
             {
                 return false;
             }
-            return true;
+            var allIdsExist = await _dbContext.Categories
+                .Select(category => category.Id)
+                .AllAsync(id => model.ProductCategoryIds.Contains(id));
+
+            return allIdsExist;
         }
     }
 }

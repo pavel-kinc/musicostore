@@ -14,7 +14,7 @@ namespace DataAccessLayer.Data
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Manufacturer> Manufacturers { get; set; }
-        public DbSet<ProductCategory> Categories { get; set; }
+        public DbSet<Category> Categories { get; set; }
 
         public SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options)
         {
@@ -60,11 +60,30 @@ namespace DataAccessLayer.Data
             modelBuilder.Entity<Order>()
                 .HasMany(order => order.Products)
                 .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>();
+                .UsingEntity<OrderProduct>()
+                /*.HasData(
+                    new { OrderId = 1, ProductId = 1, Amount = 5 },
+                    new { OrderId = 1, ProductId = 2, Amount = 2 },
+                    new { OrderId = 2, ProductId = 3, Amount = 3 },
+                    new { OrderId = 3, ProductId = 4, Amount = 1 },
+                    new { OrderId = 3, ProductId = 5, Amount = 2 },
+                    new { OrderId = 3, ProductId = 1, Amount = 5 }
+                 )*/;
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.ProductCategories)
-                .WithMany(productCategory => productCategory.Products);
+                .WithMany(productCategory => productCategory.Products)
+                .UsingEntity(j => j.ToTable("CategoryProduct")
+                /*.HasData(
+                    new { ProductId = 1, CategoryId = 1 },
+                    new { ProductId = 1, CategoryId = 2 },
+                    new { ProductId = 1, CategoryId = 3 },
+                    new { ProductId = 2, CategoryId = 2 },
+                    new { ProductId = 3, CategoryId = 3 },
+                    new { ProductId = 4, CategoryId = 4 },
+                    new { ProductId = 5, CategoryId = 4 }
+
+                 )*/);
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             {
