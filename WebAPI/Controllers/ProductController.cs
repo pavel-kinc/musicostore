@@ -2,6 +2,7 @@
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Xml.Linq;
 using WebAPI.Helpers;
 using WebAPI.Models;
 
@@ -53,10 +54,11 @@ namespace WebAPI.Controllers
             if (description is not null)
             {
                 var words = description.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                //DAL does not have description yet
                 //Where(a => a.Description.Contains(description, StringComparison.OrdinalIgnoreCase));
                 //Description needs to have all the words given in param "description"
-                //query = query.Where(a => words.All(word => a.Description.ToLower().Contains(word.ToLower())));
+                //query = query.Where(a => a.Description != null && words.All(word => a.Description.ToLower().Contains(word.ToLower()))); //this query does not work
+                query = query.Where(a => a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
+
             }
 
             if (lower != null)
@@ -129,7 +131,7 @@ namespace WebAPI.Controllers
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.ProductCategoryIds} ids do not exist");
+                return BadRequest($"Category not found: {model.CategoryIds} ids do not exist");
             }
 
             var product = new Product()
@@ -137,6 +139,8 @@ namespace WebAPI.Controllers
                 Name = model.Name,
                 Price = model.Price,
                 Stock = model.Stock,
+                Description = model.Description,
+                Categories = model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : new List<Category>(),
                 ManufacturerId = model.ManufacturerId,
             };
 
@@ -145,7 +149,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(product);
+            return Ok(MapToDetailModel(product));
         }
 
 
@@ -176,18 +180,24 @@ namespace WebAPI.Controllers
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.ProductCategoryIds} id does not exist");
+                return BadRequest($"Category not found: {model.CategoryIds} id does not exist");
             }
-
+            product.Categories.Clear();
+            //model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : 
             // map the model to the entity
             product.Name = model.Name;
+            product.Price = model.Price;
+            product.Stock = model.Stock;
+            product.Description = model.Description;
+            product.Categories = model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : new List<Category>(); ;
+            product.ManufacturerId = model.ManufacturerId;
 
             _dbContext.Products
                 .Update(product);
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(product);
+            return Ok(MapToDetailModel(product));
         }
 
         [HttpDelete]
@@ -217,7 +227,7 @@ namespace WebAPI.Controllers
         private async Task<Product?> GetProductById(int id)
         {
             return await _dbContext.Products
-                .AsNoTracking()
+                //.Include(p => p.Categories)
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
         }
@@ -233,8 +243,10 @@ namespace WebAPI.Controllers
                 Id = a.Id,
                 Name = a.Name,
                 Price = a.Price,
+                Description = a.Description,
+                CategoryIds = a.Categories.Select(pc => pc.Id).ToList(),
                 //ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
-                ProductCategoryName = a.Categories.Select(pc => pc.Name).ToList(),
+                CategoryNames = a.Categories.Select(pc => pc.Name).ToList(),
                 ManufacturerId = a.Manufacturer.Id,
                 ManufacturerName = a.Manufacturer.Name,
             };
@@ -256,15 +268,22 @@ namespace WebAPI.Controllers
 
         private async Task<bool> CategoryValidAsync(ProductModel model)
         {
-            if(model.ProductCategoryIds == null)
+            if(model.CategoryIds == null)
             {
                 return false;
             }
-            var allIdsExist = await _dbContext.Categories
-                .Select(category => category.Id)
-                .AllAsync(id => model.ProductCategoryIds.Contains(id));
+            var allIds = await _dbContext.Categories
+                .Select(category => category.Id).ToListAsync();
 
-            return allIdsExist;
+            foreach(var id in model.CategoryIds)
+            {
+                if(!allIds.Contains(id))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }

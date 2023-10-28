@@ -112,6 +112,12 @@ namespace WebAPI.Controllers
                 return BadRequest("No Manufacturer was found.");
             }
 
+            if (_dbContext.Products.Any(p => p.ManufacturerId == manufacturer.Id))
+            {
+
+                return BadRequest("Manufacturer cannot be deleted, reference in product exists.");
+            }
+
             _dbContext.Manufacturers
                 .Remove(manufacturer);
 

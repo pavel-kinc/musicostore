@@ -9,7 +9,9 @@ namespace WebAPI.Models
 
         public required double Price { get; set; }
         public required int Stock { get; set; }
-        public IEnumerable<int>? ProductCategoryIds { get; set; }
+
+        public string? Description { get; set; }
+        public IEnumerable<int>? CategoryIds { get; set; }
 
         public int ManufacturerId { get; set; }
 

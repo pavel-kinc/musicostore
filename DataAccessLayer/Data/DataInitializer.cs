@@ -152,6 +152,7 @@ namespace DataAccessLayer.Data
                     Price = 399.0,
                     Stock = 5,
                     ManufacturerId = 1,
+                    Description = "Microphone",
                 },
                 new Product()
                 {
@@ -160,6 +161,7 @@ namespace DataAccessLayer.Data
                     Price = 14.99,
                     Stock = 2,
                     ManufacturerId = 2,
+                    Description = "DVD",
                 },
                 new Product()
                 {
@@ -168,6 +170,7 @@ namespace DataAccessLayer.Data
                     Price = 799.0,
                     Stock = 3,
                     ManufacturerId = 3,
+                    Description = "Piano",
                 },
                 new Product()
                 {
@@ -176,6 +179,7 @@ namespace DataAccessLayer.Data
                     Price = 349.99,
                     Stock = 4,
                     ManufacturerId = 4,
+                    Description = "Headphones which cancel noise.",
                 },
                 new Product()
                 {
@@ -184,6 +188,7 @@ namespace DataAccessLayer.Data
                     Price = 24.99,
                     Stock = 5,
                     ManufacturerId = 5,
+                    Description = "DVD",
                 },
             };
         }
