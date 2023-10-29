@@ -29,7 +29,7 @@ namespace WebAPI.Controllers
 
             if (order == null)
             {
-                return BadRequest("No Products were found.");
+                return BadRequest("No orders were found.");
             }
 
             return Ok(order);
@@ -48,10 +48,47 @@ namespace WebAPI.Controllers
 
             if (order == null)
             {
-                return BadRequest("No Product was found.");
+                return BadRequest("No order was found.");
             }
 
             return Ok(order);
+        }
+
+        [HttpDelete]
+        [Route("{id}/delete")]
+        public async Task<IActionResult> DeleteOrder(int id)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var order = await GetOrderById(id);
+
+            if (order == null)
+            {
+                return BadRequest("No order was found.");
+            }
+
+            try
+            {
+                _dbContext.Orders
+                .Remove(order);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                return BadRequest("Can't delete this order due to foreign key constraints.");
+            }
+
+            return Ok();
+        }
+        private async Task<Order?> GetOrderById(int id)
+        {
+            return await _dbContext.Orders
+                .AsNoTracking()
+                .Where(o => o.Id == id)
+                .FirstOrDefaultAsync();
         }
 
         private static OrderDetailModel? MapToDetailModel(Order o)
