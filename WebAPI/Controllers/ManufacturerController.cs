@@ -22,7 +22,9 @@ namespace WebAPI.Controllers
         [Route("list")]
         public async Task<IActionResult> GetManufacturerList()
         {
+            //if this is too slow, just select needed columns
             var manufacturer = await _dbContext.Manufacturers
+                .Select(a => MapToDTO(a))
                 .ToListAsync();
 
             if (manufacturer == null)
@@ -44,12 +46,12 @@ namespace WebAPI.Controllers
                 return BadRequest("No Manufacturer was found.");
             }
 
-            return Ok(manufacturer);
+            return Ok(MapToDTO(manufacturer));
         }
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateManufacturer(ManufacturerModel model)
+        public async Task<IActionResult> CreateManufacturer(ManufacturerDTO model)
         {
             if (!ModelState.IsValid)
             {
@@ -71,7 +73,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("{id}/update")]
-        public async Task<IActionResult> UpdateManufacturer(int id, ManufacturerModel model)
+        public async Task<IActionResult> UpdateManufacturer(int id, ManufacturerDTO model)
         {
             if (!ModelState.IsValid)
             {
@@ -93,7 +95,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(manufacturer);
+            return Ok(MapToDTO(manufacturer));
         }
 
         [HttpDelete]
@@ -132,6 +134,14 @@ namespace WebAPI.Controllers
                 .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
+        }
+
+        private static ManufacturerDTO MapToDTO(Manufacturer a)
+        {
+            return new ManufacturerDTO
+            {
+                Name = a.Name,
+            };
         }
     }
 }

@@ -1,7 +1,8 @@
 ﻿namespace WebAPI.Models
 {
-    public class ManufacturerModel
+    public class ManufacturerDTO
     {
+        //add ID if needed
         public required string Name { get; set; }
 
     }
