@@ -35,6 +35,25 @@ namespace WebAPI.Controllers
             return Ok(order);
         }
 
+        [HttpGet]
+        [Route("{id}")]
+        public async Task<IActionResult> GetOrder(int id)
+        {
+            var order = await _dbContext.Orders
+                .AsNoTracking()
+                .Include(o => o.Products)
+                .Where(o => o.Id == id)
+                .Select(o => MapToDetailModel(o))
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+            {
+                return BadRequest("No Product was found.");
+            }
+
+            return Ok(order);
+        }
+
         private static OrderDetailModel? MapToDetailModel(Order o)
         {
             if (o.Products == null)
