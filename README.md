@@ -16,3 +16,7 @@ MusicoStore an electronic commerce platform for a company of the same name, whic
 5. Use the app:
    - Open https://localhost:7104/swagger (the port number might be different, check terminal).
    - Before accessing the API using Swagger, authorize yourself using ```123```
+6. Application:
+   - WebAPI contains middlewares (custom logging and authentication), models, controllers and application settings
+   - DataAcessLayer contains seeding, models and data setup
+   - Infrastructure is not used yet
