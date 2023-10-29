@@ -73,12 +73,13 @@ namespace WebAPI.Controllers
 
             if (category is not null)
             {
+                //null check here resolves in error
                 query = query.Where(a => a.Categories.Any(c => c.Name.ToLower().Contains(category.ToLower())));
             }
 
             if (manufacturer is not null)
             {
-                query = query.Where(a => a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
+                query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
             }
 
             var products = await query.Select(a => MapToDetailModel(a)).ToListAsync();
@@ -182,7 +183,10 @@ namespace WebAPI.Controllers
             {
                 return BadRequest($"Category not found: {model.CategoryIds} id does not exist");
             }
-            product.Categories.Clear();
+            if (product.Categories != null)
+            {
+                product.Categories.Clear();
+            }
             //model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : 
             // map the model to the entity
             product.Name = model.Name;
