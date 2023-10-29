@@ -198,21 +198,21 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(7998),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9351),
                             TotalPrice = 2,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8004),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9355),
                             TotalPrice = 199,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8008),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9356),
                             TotalPrice = 123,
                             UserId = 2
                         });
@@ -309,7 +309,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8018),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9360),
+                            Description = "Microphone",
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -318,7 +319,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8027),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9365),
+                            Description = "DVD",
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -327,7 +329,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8031),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9367),
+                            Description = "Piano",
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -336,7 +339,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8034),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9369),
+                            Description = "Headphones which cancel noise.",
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -345,7 +349,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 10, 28, 14, 52, 13, 944, DateTimeKind.Local).AddTicks(8037),
+                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9371),
+                            Description = "DVD",
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
