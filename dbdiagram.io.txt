@@ -1,0 +1,54 @@
+﻿// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table user {
+  id integer [primary key]
+  username varchar
+  role varchar
+  created_at timestamp
+}
+
+Table order {
+  id integer [primary key]
+  user_id integer
+  total_price integer
+  created_at timestamp
+}
+
+Table product {
+  id integer [primary key]
+  manufacturer_id integer
+  product_category_id integer
+  name varchar
+  description varchar
+  price integer
+  stock integer
+  created_at timestamp
+}
+
+Table manufacturer {
+  id integer [primary key]
+  name varchar
+  created_at timestamp
+}
+
+Table product_category {
+  id integer [primary key]
+  product_id integer
+  name varchar
+  created_at timestamp
+}
+
+Table order_product {
+  order_id integer
+  product_id integer
+  amount integer
+}
+
+Ref: order.user_id > user.id
+
+Ref: order.id < order_product.order_id
+Ref: product.id < order_product.product_id
+
+Ref: manufacturer.id < product.manufacturer_id
+Ref: product_category.id <> product.product_category_id
