@@ -216,6 +216,17 @@ namespace WebAPI.Controllers
                 return BadRequest("No Product was found.");
             }
 
+            //needs asEnumerable for null check
+            if (_dbContext.Orders.AsEnumerable().Any(o => o.Products != null && o.Products.Contains(product)))
+            {
+                return BadRequest("Product cannot be deleted, reference in orders exists.");
+            }
+
+            if(product.Categories != null)
+            {
+                product.Categories.Clear();
+            }
+            
             _dbContext.Products
                 .Remove(product);
 
@@ -245,7 +256,6 @@ namespace WebAPI.Controllers
                 Price = a.Price,
                 Description = a.Description,
                 CategoryIds = a.Categories.Select(pc => pc.Id).ToList(),
-                //ProductCategoryId = a.ProductCategoryId,// change in DAL to not nullable
                 CategoryNames = a.Categories.Select(pc => pc.Name).ToList(),
                 ManufacturerId = a.Manufacturer.Id,
                 ManufacturerName = a.Manufacturer.Name,
