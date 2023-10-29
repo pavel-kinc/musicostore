@@ -7,6 +7,8 @@ using WebAPI.Models;
 
 namespace WebAPI.Controllers
 {
+    [ApiController]
+    [Route("api/[controller]")]
     public class UserController : Controller
     {
         private readonly SeminarDbContext _dBContext;
@@ -17,7 +19,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpGet]
-        [Route("[controller]/read")]
+        [Route("list")]
         public async Task<IActionResult> Read()
         {
             var users = await _dBContext.Users.ToListAsync();
@@ -30,8 +32,24 @@ namespace WebAPI.Controllers
             }));
         }
 
+        [HttpGet]
+        [Route("{id}")]
+        public async Task<IActionResult> GetUser(int id)
+        {
+            var users = await _dBContext.Users
+                .Where(u => u.Id == id)
+                .ToListAsync();
+            return Ok(users.Select(a => new
+            {
+                UserId = a.Id,
+                UserUsername = a.Username,
+                Password = a.Password,
+                UserDateOfCreation = a.Created,
+            }));
+        }
+
         [HttpPost]
-        [Route("[controller]/create")]
+        [Route("create")]
         public async Task<IActionResult> Create(UserDTO model)
         {
             var user = MapToUser(model);
@@ -43,7 +61,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPatch]
-        [Route("[controller]/update")]
+        [Route("{id}/update")]
         public async Task<IActionResult> Update([BindRequired] int userId, UserDTO model)
         {
             if (!ModelState.IsValid)
@@ -73,7 +91,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpDelete]
-        [Route("[controller]/delete")]
+        [Route("{id}/delete")]
         public async Task<IActionResult> Delete([BindRequired] int userId)
         {
             var user = await _dBContext.Users
