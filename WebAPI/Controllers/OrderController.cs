@@ -99,63 +99,6 @@ namespace WebAPI.Controllers
             return Ok(MapToDetailModel(order));
         }
 
-        [HttpPut]
-        [Route("{id}/update")]
-        public async Task<IActionResult> UpdateOrder(int id, OrderModel orderModel)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var order = await GetOrderById(id);
-
-            if (order == null)
-            {
-                return BadRequest("No order was found.");
-            }
-
-            var user = await _dbContext.Users
-                .Where(u => u.Id == orderModel.UserId)
-                .FirstOrDefaultAsync();
-
-            if (await IsUserValidAsync(orderModel) == false)
-            {
-                return BadRequest($"User not found: id {orderModel.UserId} does not exist");
-            }
-
-            if (await IsProductListValidAsync(orderModel) == false)
-            {
-                return BadRequest($"Products not found: one of the ids {orderModel.OrderProductIds} does not exist");
-            }
-
-            if (order.Products != null)
-            {
-                order.Products.Clear();
-            }
-
-            var totalPrice = await _dbContext.Products
-                .Where(p => orderModel.OrderProductIds.Contains(p.Id))
-                .Select(p => p.Price)
-                .SumAsync();
-
-            var products = await _dbContext.Products
-                .Where(p => orderModel.OrderProductIds.Contains(p.Id))
-                .ToListAsync();
-
-
-            order.UserId = orderModel.UserId;
-            order.TotalPrice = totalPrice;
-            order.Products = products;
-
-            _dbContext.Orders
-                .Update(order);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToDetailModel(order));
-        }
-
         [HttpDelete]
         [Route("{id}/delete")]
         public async Task<IActionResult> DeleteOrder(int id)
