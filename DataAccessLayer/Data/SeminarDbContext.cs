@@ -78,12 +78,11 @@ namespace DataAccessLayer.Data
                 .UsingEntity(j => j.ToTable("CategoryProduct")
                 .HasData(
                     new { CategoriesId = 1, ProductsId = 1 },
-                    new { CategoriesId = 2, ProductsId = 1 },
-                    new { CategoriesId = 3, ProductsId = 1 },
-                    new { CategoriesId = 1, ProductsId = 2 },
+                    new { CategoriesId = 2, ProductsId = 2 },
                     new { CategoriesId = 3, ProductsId = 3 },
                     new { CategoriesId = 4, ProductsId = 4 },
-                    new { CategoriesId = 5, ProductsId = 5 }
+                    new { CategoriesId = 5, ProductsId = 5 },
+                    new { CategoriesId = 2, ProductsId = 6 }
                  ));
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
