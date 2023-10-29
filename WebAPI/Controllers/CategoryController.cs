@@ -140,7 +140,6 @@ namespace WebAPI.Controllers
         private async Task<Category?> GetCategoryById(int id)
         {
             return await _dbContext.Categories
-                .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
         }

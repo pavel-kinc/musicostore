@@ -44,16 +44,6 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             CategoriesId = 2,
-                            ProductsId = 1
-                        },
-                        new
-                        {
-                            CategoriesId = 3,
-                            ProductsId = 1
-                        },
-                        new
-                        {
-                            CategoriesId = 1,
                             ProductsId = 2
                         },
                         new
@@ -70,6 +60,11 @@ namespace DataAccessLayer.Migrations
                         {
                             CategoriesId = 5,
                             ProductsId = 5
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            ProductsId = 6
                         });
                 });
 
@@ -198,21 +193,21 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9351),
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2906),
                             TotalPrice = 2,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9355),
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2913),
                             TotalPrice = 199,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9356),
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2916),
                             TotalPrice = 123,
                             UserId = 2
                         });
@@ -309,8 +304,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9360),
-                            Description = "Microphone",
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2921),
+                            Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -319,8 +314,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9365),
-                            Description = "DVD",
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2928),
+                            Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -329,8 +324,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9367),
-                            Description = "Piano",
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2932),
+                            Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -339,8 +334,8 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9369),
-                            Description = "Headphones which cancel noise.",
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2935),
+                            Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -349,10 +344,20 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 10, 28, 22, 16, 43, 970, DateTimeKind.Local).AddTicks(9371),
-                            Description = "DVD",
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2939),
+                            Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
+                            Price = 24.989999999999998,
+                            Stock = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Created = new DateTime(2023, 10, 29, 19, 40, 30, 485, DateTimeKind.Local).AddTicks(2944),
+                            Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                            ManufacturerId = 2,
+                            Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
                             Stock = 5
                         });
