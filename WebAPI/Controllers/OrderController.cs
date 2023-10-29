@@ -54,6 +54,48 @@ namespace WebAPI.Controllers
             return Ok(order);
         }
 
+        [HttpPost]
+        [Route("create")]
+        public async Task<IActionResult> CreateOrder(OrderModel orderModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var user = await _dbContext.Users
+                .Where(u => u.Id == orderModel.UserId)
+                .FirstOrDefaultAsync();
+
+            if (await IsUserValidAsync(orderModel) == false)
+            {
+                return BadRequest($"User not found: id {orderModel.UserId} does not exist");
+            }
+
+            if (await IsProductListValidAsync(orderModel) == false)
+            {
+                return BadRequest($"Products not found: one of the ids {orderModel.OrderProductIds} does not exist");
+            }
+
+            var totalPrice = await _dbContext.Products
+                .Where(p => orderModel.OrderProductIds.Contains(p.Id))
+                .Select(p => p.Price)
+                .SumAsync();
+
+            var order = new Order()
+            {
+                UserId = orderModel.UserId,
+                TotalPrice = totalPrice
+            };
+
+            _dbContext.Orders
+                .Add(order);
+
+            await _dbContext.SaveChangesAsync();
+
+            return Ok(order);
+        }
+
         [HttpDelete]
         [Route("{id}/delete")]
         public async Task<IActionResult> DeleteOrder(int id)
@@ -83,6 +125,7 @@ namespace WebAPI.Controllers
 
             return Ok();
         }
+
         private async Task<Order?> GetOrderById(int id)
         {
             return await _dbContext.Orders
@@ -105,6 +148,31 @@ namespace WebAPI.Controllers
                 OrderProductIds = o.Products.Select(p => p.Id).ToList(),
                 OrderProductNames = o.Products.Select(p => p.Name).ToList(),
             };
+        }
+
+        private async Task<bool> IsUserValidAsync(OrderModel model)
+        {
+            var user = await _dbContext.Users
+                .Where(u => u.Id == model.UserId)
+                .FirstOrDefaultAsync();
+
+            if (user == null)
+            {
+                return false;
+            }
+            return true;
+        }
+        private async Task<bool> IsProductListValidAsync(OrderModel model)
+        {
+            if (model.OrderProductIds == null)
+            {
+                return false;
+            }
+            var allIdsExist = await _dbContext.Products
+                .Select(p => p.Id)
+                .AllAsync(id => model.OrderProductIds.Contains(id));
+
+            return allIdsExist;
         }
     }
 }

@@ -6,7 +6,7 @@ namespace WebAPI.Models
     public class OrderModel
     {
         public int UserId { get; set; }
-        public required int TotalPrice { get; set; }
+        public required double TotalPrice { get; set; }
         public IEnumerable<int>? OrderProductIds { get; set; }
 
     }
