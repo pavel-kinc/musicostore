@@ -23,6 +23,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetManufacturerList()
         {
             //if this is too slow, just select needed columns
+            //or select only needed columns into new object
             var manufacturer = await _dbContext.Manufacturers
                 .Select(a => MapToDTO(a))
                 .ToListAsync();
