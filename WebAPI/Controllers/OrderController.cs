@@ -82,10 +82,14 @@ namespace WebAPI.Controllers
                 .Select(p => p.Price)
                 .SumAsync();
 
+            var products = _dbContext.Products
+                .Where(p => orderModel.OrderProductIds.Contains(p.Id)).ToList();
+
             var order = new Order()
             {
                 UserId = orderModel.UserId,
-                TotalPrice = totalPrice
+                TotalPrice = totalPrice,
+                Products = products
             };
 
             _dbContext.Orders
@@ -93,7 +97,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(order);
+            return Ok(MapToDetailModel(order));
         }
 
         [HttpDelete]
@@ -168,11 +172,18 @@ namespace WebAPI.Controllers
             {
                 return false;
             }
-            var allIdsExist = await _dbContext.Products
-                .Select(p => p.Id)
-                .AllAsync(id => model.OrderProductIds.Contains(id));
+            var allIds = await _dbContext.Products
+                .Select(p => p.Id).ToListAsync();
 
-            return allIdsExist;
+            foreach (var id in model.OrderProductIds)
+            {
+                if (!allIds.Contains(id))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }
