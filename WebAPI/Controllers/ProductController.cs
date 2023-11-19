@@ -220,7 +220,7 @@ namespace WebAPI.Controllers
                 return BadRequest("No Product was found.");
             }
 
-            //needs asEnumerable for null check
+
             if (await _dbContext.Orders.AnyAsync(o => o.Products != null && o.Products.Contains(product)))
             {
                 return BadRequest("Product cannot be deleted, reference in orders exists.");
