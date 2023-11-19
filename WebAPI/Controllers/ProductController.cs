@@ -40,9 +40,9 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("fetchByParams")]
-        public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
+        public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lowerPrice, double? upperPrice, string? category, string? manufacturer)
         {
-            var query = BuildQuery(name, description, lower, upper, category, manufacturer);
+            var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
             var products = await query.Select(a => MapToDetailModel(a)).ToListAsync();
 
             if (products == null)
