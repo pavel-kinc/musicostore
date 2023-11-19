@@ -30,7 +30,7 @@ namespace WebAPI.Controllers
 
             if (manufacturer == null)
             {
-                return BadRequest("No Manufacturer was found.");
+                return NotFound("No Manufacturer was found.");
             }
 
             return Ok(manufacturer);
@@ -44,7 +44,7 @@ namespace WebAPI.Controllers
 
             if (manufacturer == null)
             {
-                return BadRequest("No Manufacturer was found.");
+                return NotFound("No Manufacturer was found.");
             }
 
             return Ok(MapToDTO(manufacturer));
@@ -85,7 +85,7 @@ namespace WebAPI.Controllers
 
             if (manufacturer == null)
             {
-                return BadRequest("No Manufacturer was found.");
+                return NotFound("No Manufacturer was found.");
             }
 
             // map the model to the entity
@@ -112,7 +112,7 @@ namespace WebAPI.Controllers
 
             if (manufacturer == null)
             {
-                return BadRequest("No Manufacturer was found.");
+                return NotFound("No Manufacturer was found.");
             }
 
             if (_dbContext.Products.Any(p => p.ManufacturerId == manufacturer.Id))

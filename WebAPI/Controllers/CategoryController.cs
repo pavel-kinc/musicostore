@@ -32,7 +32,7 @@ namespace WebAPI.Controllers
 
             if (categories == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
             return Ok(categories.Select(c => new
@@ -53,7 +53,7 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
             return Ok(MapToDTO(category));
@@ -94,10 +94,9 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            // map the model to the entity
             category.Name = model.Name;
 
             _dbContext.Categories
@@ -121,10 +120,10 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            if (_dbContext.Products.AsEnumerable().Any(o => o.Categories != null && o.Categories.Contains(category)))
+            if (await _dbContext.Products.AnyAsync(o => o.Categories!.Contains(category)))
             {
                 return BadRequest("Category cannot be deleted, reference in Product exists.");
             }

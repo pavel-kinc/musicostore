@@ -31,7 +31,7 @@ namespace WebAPI.Controllers
 
             if (product == null)
             {
-                return BadRequest("No Products were found.");
+                return NotFound("No Products were found.");
             }
 
             return Ok(product);
@@ -44,7 +44,6 @@ namespace WebAPI.Controllers
             IQueryable<Product> query =_dbContext.Products
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer);
-                //.Where(a => a.Price >= 0); // without this -> exception (probably some type error?)
 
             if (name is not null)
             {
@@ -53,12 +52,7 @@ namespace WebAPI.Controllers
 
             if (description is not null)
             {
-                var words = description.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                //Where(a => a.Description.Contains(description, StringComparison.OrdinalIgnoreCase));
-                //Description needs to have all the words given in param "description"
-                //query = query.Where(a => a.Description != null && words.All(word => a.Description.ToLower().Contains(word.ToLower()))); //this query does not work
                 query = query.Where(a => a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
-
             }
 
             if (lower != null)
@@ -74,7 +68,7 @@ namespace WebAPI.Controllers
             if (category is not null)
             {
                 //null check here resolves in error
-                query = query.Where(a => a.Categories.Any(c => c.Name.ToLower().Contains(category.ToLower())));
+                query = query.Where(a => a.Categories!.Any(c => c.Name.ToLower().Contains(category.ToLower())));
             }
 
             if (manufacturer is not null)
@@ -86,7 +80,7 @@ namespace WebAPI.Controllers
 
             if (products == null)
             {
-                return BadRequest("No Products were found.");
+                return NotFound("No Products were found.");
             }
 
             return Ok(products);
@@ -106,7 +100,7 @@ namespace WebAPI.Controllers
 
             if (product == null)
             {
-                return BadRequest("No Product was found.");
+                return NotFound("No Product was found.");
             }
 
             return Ok(product);
@@ -127,12 +121,12 @@ namespace WebAPI.Controllers
 
             if (await ManufacturerValidAsync(model) == false)
             {
-                return BadRequest($"Manufacturer not found: {model.ManufacturerId} id does not exist");
+                return NotFound($"Manufacturer not found: {model.ManufacturerId} id does not exist");
             }
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.CategoryIds} ids do not exist");
+                return NotFound($"Category not found: {model.CategoryIds} ids do not exist");
             }
 
             var product = new Product()
@@ -141,7 +135,7 @@ namespace WebAPI.Controllers
                 Price = model.Price,
                 Stock = model.Stock,
                 Description = model.Description,
-                Categories = model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : new List<Category>(),
+                Categories = model.CategoryIds != null ? await _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>(),
                 ManufacturerId = model.ManufacturerId,
             };
 
@@ -167,7 +161,7 @@ namespace WebAPI.Controllers
 
             if (product == null)
             {
-                return BadRequest("No Product was found.");
+                return NotFound("No Product was found.");
             }
 
             var manufacturer = await _dbContext.Manufacturers
@@ -176,24 +170,22 @@ namespace WebAPI.Controllers
 
             if (await ManufacturerValidAsync(model) == false)
             {
-                return BadRequest($"Manufacturer not found: {model.ManufacturerId} id does not exist");
+                return NotFound($"Manufacturer not found: {model.ManufacturerId} id does not exist");
             }
 
             if (await CategoryValidAsync(model) == false)
             {
-                return BadRequest($"Category not found: {model.CategoryIds} id does not exist");
+                return NotFound($"Category not found: {model.CategoryIds} id does not exist");
             }
             if (product.Categories != null)
             {
                 product.Categories.Clear();
             }
-            //model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : 
-            // map the model to the entity
             product.Name = model.Name;
             product.Price = model.Price;
             product.Stock = model.Stock;
             product.Description = model.Description;
-            product.Categories = model.CategoryIds != null ? _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToList() : new List<Category>(); ;
+            product.Categories = model.CategoryIds != null ? await _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
             product.ManufacturerId = model.ManufacturerId;
 
             _dbContext.Products
@@ -217,18 +209,13 @@ namespace WebAPI.Controllers
 
             if (product == null)
             {
-                return BadRequest("No Product was found.");
+                return NotFound("No Product was found.");
             }
 
 
             if (await _dbContext.Orders.AnyAsync(o => o.Products != null && o.Products.Contains(product)))
             {
                 return BadRequest("Product cannot be deleted, reference in orders exists.");
-            }
-
-            if(product.Categories != null)
-            {
-                product.Categories.Clear();
             }
             
             _dbContext.Products
@@ -242,7 +229,6 @@ namespace WebAPI.Controllers
         private async Task<Product?> GetProductById(int id)
         {
             return await _dbContext.Products
-                //.Include(p => p.Categories)
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
         }
