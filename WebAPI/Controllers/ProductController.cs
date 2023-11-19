@@ -2,6 +2,7 @@
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using System.Xml.Linq;
 using WebAPI.Helpers;
 using WebAPI.Models;
@@ -41,41 +42,7 @@ namespace WebAPI.Controllers
         [Route("fetchByParams")]
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
         {
-            IQueryable<Product> query =_dbContext.Products
-                .Include(a => a.Categories)
-                .Include(a => a.Manufacturer);
-
-            if (name is not null)
-            {
-                query = query.Where(a => a.Name.ToLower().Contains(name.ToLower()));
-            }
-
-            if (description is not null)
-            {
-                query = query.Where(a => a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
-            }
-
-            if (lower != null)
-            {
-                query = query.Where(a => a.Price >= lower);
-            }
-
-            if (upper is not null)
-            {
-                query = query.Where(a => a.Price <= upper);
-            }
-
-            if (category is not null)
-            {
-                //null check here resolves in error
-                query = query.Where(a => a.Categories!.Any(c => c.Name.ToLower().Contains(category.ToLower())));
-            }
-
-            if (manufacturer is not null)
-            {
-                query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
-            }
-
+            var query = BuildQuery(name, description, lower, upper, category, manufacturer);
             var products = await query.Select(a => MapToDetailModel(a)).ToListAsync();
 
             if (products == null)
@@ -231,6 +198,45 @@ namespace WebAPI.Controllers
             return await _dbContext.Products
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
+        }
+
+        private IQueryable<Product> BuildQuery(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
+        {
+            IQueryable<Product> query = _dbContext.Products
+                .Include(a => a.Categories)
+                .Include(a => a.Manufacturer);
+
+            if (name is not null)
+            {
+                query = query.Where(a => a.Name.ToLower().Contains(name.ToLower()));
+            }
+
+            if (description is not null)
+            {
+                query = query.Where(a => a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
+            }
+
+            if (lower != null)
+            {
+                query = query.Where(a => a.Price >= lower);
+            }
+
+            if (upper is not null)
+            {
+                query = query.Where(a => a.Price <= upper);
+            }
+
+            if (category is not null)
+            {
+                //null check here resolves in error
+                query = query.Where(a => a.Categories!.Any(c => c.Name.ToLower().Contains(category.ToLower())));
+            }
+
+            if (manufacturer is not null)
+            {
+                query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
+            }
+            return query;
         }
 
         private static ProductDetailModel? MapToDetailModel(Product a)
