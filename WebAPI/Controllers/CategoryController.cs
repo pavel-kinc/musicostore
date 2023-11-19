@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Helpers;
 using WebAPI.Models;
+using static WebAPI.Helpers.DTOMapper;
 
 namespace WebAPI.Controllers
 {
@@ -23,26 +24,16 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetCategoryList()
         {
             //if this is too slow, just select needed columns
-            //or select only needed columns into new object
             var categories = await _dbContext.Categories
-                //Include doesnt have to be here
-                .Include(a=>a.Products)
+                .Select(a => MapToCategory(a))
                 .ToListAsync();
                 
-
             if (categories == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            return Ok(categories.Select(c => new
-            {
-                Name = c.Name,
-                Products = c.Products?.Select(p => new
-                {
-                    ProductName = p.Name,
-                }),
-            }));
+            return Ok(categories);
         }
 
         [HttpGet]
@@ -53,10 +44,10 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            return Ok(MapToDTO(category));
+            return Ok(MapToCategory(category));
         }
 
         [HttpPost]
@@ -78,7 +69,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(category);
+            return Ok(MapToCategory(category));
         }
 
         [HttpPut]
@@ -94,10 +85,9 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            // map the model to the entity
             category.Name = model.Name;
 
             _dbContext.Categories
@@ -105,7 +95,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDTO(category));
+            return Ok(MapToCategory(category));
         }
 
         [HttpDelete]
@@ -121,10 +111,10 @@ namespace WebAPI.Controllers
 
             if (category == null)
             {
-                return BadRequest("No Category was found.");
+                return NotFound("No Category was found.");
             }
 
-            if (_dbContext.Products.AsEnumerable().Any(o => o.Categories != null && o.Categories.Contains(category)))
+            if (await _dbContext.Products.AnyAsync(o => o.Categories!.Contains(category)))
             {
                 return BadRequest("Category cannot be deleted, reference in Product exists.");
             }
@@ -142,14 +132,6 @@ namespace WebAPI.Controllers
             return await _dbContext.Categories
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
-        }
-
-        private static CategoryDTO MapToDTO(Category a)
-        {
-            return new CategoryDTO
-            {
-                Name = a.Name,
-            };
         }
     }
 }

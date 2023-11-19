@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigration : Migration
+    public partial class InitialM : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -87,7 +87,7 @@ namespace DataAccessLayer.Migrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     UserId = table.Column<int>(type: "INTEGER", nullable: false),
-                    TotalPrice = table.Column<int>(type: "INTEGER", nullable: false),
+                    TotalPrice = table.Column<double>(type: "REAL", nullable: false),
                     Created = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
@@ -190,9 +190,9 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "TotalPrice", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2994), 2, 1 },
-                    { 2, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(2999), 199, 1 },
-                    { 3, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3001), 123, 2 }
+                    { 1, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1452), 2.0, 1 },
+                    { 2, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1456), 199.0, 1 },
+                    { 3, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1458), 123.0, 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -200,11 +200,25 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "Description", "ManufacturerId", "Name", "Price", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3006), null, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
-                    { 2, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3011), null, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
-                    { 3, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3013), null, 3, "YDP-144 Digital Piano", 799.0, 3 },
-                    { 4, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3015), null, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
-                    { 5, new DateTime(2023, 10, 28, 14, 47, 25, 776, DateTimeKind.Local).AddTicks(3017), null, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 }
+                    { 1, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1462), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1468), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1470), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1472), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1474), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
+                    { 6, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1477), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "CategoryProduct",
+                columns: new[] { "CategoriesId", "ProductsId" },
+                values: new object[,]
+                {
+                    { 1, 1 },
+                    { 2, 2 },
+                    { 2, 6 },
+                    { 3, 3 },
+                    { 4, 4 },
+                    { 5, 5 }
                 });
 
             migrationBuilder.InsertData(
