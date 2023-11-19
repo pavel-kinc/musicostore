@@ -221,7 +221,7 @@ namespace WebAPI.Controllers
             }
 
             //needs asEnumerable for null check
-            if (_dbContext.Orders.AsEnumerable().Any(o => o.Products != null && o.Products.Contains(product)))
+            if (await _dbContext.Orders.AnyAsync(o => o.Products != null && o.Products.Contains(product)))
             {
                 return BadRequest("Product cannot be deleted, reference in orders exists.");
             }
