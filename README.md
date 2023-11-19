@@ -7,7 +7,7 @@ MusicoStore an electronic commerce platform for a company of the same name, whic
 
 2. Check that all NuGet packages are correctly installed.
 3. Run migrations:
-   - Set DataAccessLayer as a startup project.
+   - Set WebAPI as a startup project.
    - Open Package Manager Console, Set Default Project in PMC to DataAccessLayer.
    - Run the ```Update-Database``` command.
 4. Run the project:
