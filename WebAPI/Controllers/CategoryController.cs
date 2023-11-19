@@ -148,6 +148,7 @@ namespace WebAPI.Controllers
         {
             return new CategoryDTO
             {
+                Id = a.Id,
                 Name = a.Name,
             };
         }
