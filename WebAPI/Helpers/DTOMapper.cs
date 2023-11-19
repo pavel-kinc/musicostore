@@ -13,5 +13,33 @@ namespace WebAPI.Helpers
                 Name = a.Name,
             };
         }
+
+        public static ManufacturerDTO MapToManufacturer(Manufacturer a)
+        {
+            return new ManufacturerDTO
+            {
+                Id = a.Id,
+                Name = a.Name,
+            };
+        }
+
+        public static ProductDetailModel? MapToDetailProduct(Product a)
+        {
+            if (a.Categories == null || a.Manufacturer == null)
+            {
+                return null;
+            }
+            return new ProductDetailModel
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Price = a.Price,
+                Description = a.Description,
+                CategoryIds = a.Categories.Select(pc => pc.Id).ToList(),
+                CategoryNames = a.Categories.Select(pc => pc.Name).ToList(),
+                ManufacturerId = a.Manufacturer.Id,
+                ManufacturerName = a.Manufacturer.Name,
+            };
+        }
     }
 }

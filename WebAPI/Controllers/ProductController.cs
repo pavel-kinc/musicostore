@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using System.Xml.Linq;
 using WebAPI.Helpers;
 using WebAPI.Models;
+using static WebAPI.Helpers.DTOMapper;
 
 namespace WebAPI.Controllers
 {
@@ -27,7 +28,7 @@ namespace WebAPI.Controllers
             var product = await _dbContext.Products
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
-                .Select(a => MapToDetailModel(a))
+                .Select(a => MapToDetailProduct(a))
                 .ToListAsync();
 
             if (product == null)
@@ -43,7 +44,7 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lowerPrice, double? upperPrice, string? category, string? manufacturer)
         {
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
-            var products = await query.Select(a => MapToDetailModel(a)).ToListAsync();
+            var products = await query.Select(a => MapToDetailProduct(a)).ToListAsync();
 
             if (products == null)
             {
@@ -62,7 +63,7 @@ namespace WebAPI.Controllers
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
                 .Where(a => a.Id == id)
-                .Select(a => MapToDetailModel(a))
+                .Select(a => MapToDetailProduct(a))
                 .FirstOrDefaultAsync();
 
             if (product == null)
@@ -111,7 +112,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDetailModel(product));
+            return Ok(MapToDetailProduct(product));
         }
 
 
@@ -160,7 +161,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDetailModel(product));
+            return Ok(MapToDetailProduct(product));
         }
 
         [HttpDelete]
@@ -237,25 +238,6 @@ namespace WebAPI.Controllers
                 query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
             }
             return query;
-        }
-
-        private static ProductDetailModel? MapToDetailModel(Product a)
-        {
-            if (a.Categories == null || a.Manufacturer == null)
-            {
-                return null;
-            }
-            return new ProductDetailModel
-            {
-                Id = a.Id,
-                Name = a.Name,
-                Price = a.Price,
-                Description = a.Description,
-                CategoryIds = a.Categories.Select(pc => pc.Id).ToList(),
-                CategoryNames = a.Categories.Select(pc => pc.Name).ToList(),
-                ManufacturerId = a.Manufacturer.Id,
-                ManufacturerName = a.Manufacturer.Name,
-            };
         }
 
         private async Task<bool> ManufacturerValidAsync(ProductModel model)

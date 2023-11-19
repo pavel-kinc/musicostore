@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Helpers;
 using WebAPI.Models;
+using static WebAPI.Helpers.DTOMapper;
 
 namespace WebAPI.Controllers
 {
@@ -25,7 +26,7 @@ namespace WebAPI.Controllers
             //if this is too slow, just select needed columns
             //or select only needed columns into new object
             var manufacturer = await _dbContext.Manufacturers
-                .Select(a => MapToDTO(a))
+                .Select(a => MapToManufacturer(a))
                 .ToListAsync();
 
             if (manufacturer == null)
@@ -47,7 +48,7 @@ namespace WebAPI.Controllers
                 return NotFound("No Manufacturer was found.");
             }
 
-            return Ok(MapToDTO(manufacturer));
+            return Ok(MapToManufacturer(manufacturer));
         }
 
         [HttpPost]
@@ -69,7 +70,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(manufacturer);
+            return Ok(MapToManufacturer(manufacturer));
         }
 
         [HttpPut]
@@ -88,15 +89,12 @@ namespace WebAPI.Controllers
                 return NotFound("No Manufacturer was found.");
             }
 
-            // map the model to the entity
-            manufacturer.Name = model.Name;
-
             _dbContext.Manufacturers
                 .Update(manufacturer);
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDTO(manufacturer));
+            return Ok(MapToManufacturer(manufacturer));
         }
 
         [HttpDelete]
@@ -135,14 +133,6 @@ namespace WebAPI.Controllers
                 .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
-        }
-
-        private static ManufacturerDTO MapToDTO(Manufacturer a)
-        {
-            return new ManufacturerDTO
-            {
-                Name = a.Name,
-            };
         }
     }
 }
