@@ -38,7 +38,7 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     Username = "Jozko Mrkva",
-                    Password = "1234",
+                    Password = "1q2w3e4r",
                     Created = new DateTime(2020, 11, 10),
                 },
 
@@ -46,21 +46,21 @@ namespace DataAccessLayer.Data
                 {
                     Id = 2,
                     Username = "Ferko Baklažán",
-                    Password = "1234",
+                    Password = "qux_KFQ!bdh7wma0hxj",
                     Created = new DateTime(2021, 1, 22),
                 },
                 new User()
                 {
                     Id = 3,
                     Username = "Ignác Petržlen",
-                    Password = "1234",
+                    Password = "Summer2023",
                     Created = new DateTime(2022, 7, 15),
                 },
                 new User()
                 {
                     Id = 4,
                     Username = "Gabriel Paradajka",
-                    Password = "1234",
+                    Password = "ironmaiden",
                     Created = new DateTime(2023, 9, 1),
                 },
             };
