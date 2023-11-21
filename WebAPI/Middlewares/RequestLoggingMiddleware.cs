@@ -13,9 +13,7 @@ public class RequestLoggingMiddleware
 
     public async Task Invoke(HttpContext context)
     {
-        _logger.LogInformation("=====================================================================");
         _logger.LogInformation($"Received request: {context.Request.Method} {context.Request.Path}");
-        _logger.LogInformation("=====================================================================");
 
         await _next(context);
     }
