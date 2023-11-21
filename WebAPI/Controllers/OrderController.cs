@@ -28,7 +28,7 @@ namespace WebAPI.Controllers
 
             if (order == null)
             {
-                return BadRequest("No orders were found.");
+                return NotFound("No orders were found.");
             }
 
             return Ok(order);
@@ -47,7 +47,7 @@ namespace WebAPI.Controllers
 
             if (order == null)
             {
-                return BadRequest("No order was found.");
+                return NotFound("No order was found.");
             }
 
             return Ok(order);
@@ -68,12 +68,12 @@ namespace WebAPI.Controllers
 
             if (await IsUserValidAsync(orderModel) == false)
             {
-                return BadRequest($"User not found: id {orderModel.UserId} does not exist");
+                return NotFound($"User not found: id {orderModel.UserId} does not exist");
             }
 
             if (await IsProductListValidAsync(orderModel) == false)
             {
-                return BadRequest($"Products not found: one of the ids {orderModel.OrderProductIds} does not exist");
+                return NotFound($"Products not found: one of the ids {orderModel.OrderProductIds} does not exist");
             }
 
             var totalPrice = await _dbContext.Products
@@ -112,7 +112,7 @@ namespace WebAPI.Controllers
 
             if (order == null)
             {
-                return BadRequest("No order was found.");
+                return NotFound("No order was found.");
             }
 
             try
