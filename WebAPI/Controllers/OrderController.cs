@@ -81,8 +81,8 @@ namespace WebAPI.Controllers
                 .Select(p => p.Price)
                 .SumAsync();
 
-            var products = _dbContext.Products
-                .Where(p => orderModel.OrderProductIds.Contains(p.Id)).ToList();
+            var products = await _dbContext.Products
+                .Where(p => orderModel.OrderProductIds.Contains(p.Id)).ToListAsync();
 
             var order = new Order()
             {
