@@ -41,5 +41,21 @@ namespace WebAPI.Helpers
                 ManufacturerName = a.Manufacturer.Name,
             };
         }
+
+        public static OrderDetailModel? MapToDetailOrder(Order o)
+        {
+            if (o.Products == null)
+            {
+                return null;
+            }
+            return new OrderDetailModel
+            {
+                Id = o.Id,
+                UserId = o.UserId,
+                TotalPrice = o.TotalPrice,
+                OrderProductIds = o.Products.Select(p => p.Id).ToList(),
+                OrderProductNames = o.Products.Select(p => p.Name).ToList(),
+            };
+        }
     }
 }

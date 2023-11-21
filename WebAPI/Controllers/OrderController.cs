@@ -3,6 +3,7 @@ using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Models;
+using static WebAPI.Helpers.DTOMapper;
 
 namespace WebAPI.Controllers
 {
@@ -23,7 +24,7 @@ namespace WebAPI.Controllers
         {
             var order = await _dbContext.Orders
                 .Include(o => o.Products)
-                .Select(o => MapToDetailModel(o))
+                .Select(o => MapToDetailOrder(o))
                 .ToListAsync();
 
             if (order == null)
@@ -42,7 +43,7 @@ namespace WebAPI.Controllers
                 .AsNoTracking()
                 .Include(o => o.Products)
                 .Where(o => o.Id == id)
-                .Select(o => MapToDetailModel(o))
+                .Select(o => MapToDetailOrder(o))
                 .FirstOrDefaultAsync();
 
             if (order == null)
@@ -96,7 +97,7 @@ namespace WebAPI.Controllers
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDetailModel(order));
+            return Ok(MapToDetailOrder(order));
         }
 
         [HttpDelete]
@@ -135,22 +136,6 @@ namespace WebAPI.Controllers
                 .AsNoTracking()
                 .Where(o => o.Id == id)
                 .FirstOrDefaultAsync();
-        }
-
-        private static OrderDetailModel? MapToDetailModel(Order o)
-        {
-            if (o.Products == null)
-            {
-                return null;
-            }
-            return new OrderDetailModel
-            {
-                Id = o.Id,
-                UserId = o.UserId,
-                TotalPrice = o.TotalPrice,
-                OrderProductIds = o.Products.Select(p => p.Id).ToList(),
-                OrderProductNames = o.Products.Select(p => p.Name).ToList(),
-            };
         }
 
         private async Task<bool> IsUserValidAsync(OrderModel model)
