@@ -6,5 +6,5 @@ public class OrderProduct
 
     public int ProductId { get; set; }
 
-    public int Amount { get; set; } = 0;
+    public int Amount { get; set; }
 }
