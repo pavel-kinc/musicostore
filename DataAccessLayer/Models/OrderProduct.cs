@@ -2,9 +2,8 @@ namespace DataAccessLayer.Models;
 
 public class OrderProduct
 {
-    public int OrderId { get; set; }
-
-    public int ProductId { get; set; }
-
-    public int Amount { get; set; }
+    public required int OrderId { get; set; }
+    public required int ProductId { get; set; }
+    public required int Amount { get; set; }
+    public required double ProductPrice { get; set; }
 }

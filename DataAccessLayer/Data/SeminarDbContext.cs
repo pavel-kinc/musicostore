@@ -48,15 +48,7 @@ namespace DataAccessLayer.Data
             modelBuilder.Entity<Order>()
                 .HasMany(order => order.Products)
                 .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>()
-                .HasData(
-                    new { OrderId = 1, ProductId = 1, Amount = 5 },
-                    new { OrderId = 1, ProductId = 2, Amount = 2 },
-                    new { OrderId = 2, ProductId = 3, Amount = 3 },
-                    new { OrderId = 3, ProductId = 4, Amount = 1 },
-                    new { OrderId = 3, ProductId = 5, Amount = 2 },
-                    new { OrderId = 3, ProductId = 1, Amount = 5 }
-                 );
+                .UsingEntity<OrderProduct>();
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)

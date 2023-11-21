@@ -193,21 +193,21 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5776),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(515),
                             TotalPrice = 2.0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5779),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(518),
                             TotalPrice = 199.0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5780),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(520),
                             TotalPrice = 123.0,
                             UserId = 2
                         });
@@ -224,6 +224,9 @@ namespace DataAccessLayer.Migrations
                     b.Property<int>("Amount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<double>("ProductPrice")
+                        .HasColumnType("REAL");
+
                     b.HasKey("OrderId", "ProductId");
 
                     b.HasIndex("ProductId");
@@ -235,37 +238,43 @@ namespace DataAccessLayer.Migrations
                         {
                             OrderId = 1,
                             ProductId = 1,
-                            Amount = 5
+                            Amount = 5,
+                            ProductPrice = 399.0
                         },
                         new
                         {
                             OrderId = 1,
                             ProductId = 2,
-                            Amount = 2
+                            Amount = 2,
+                            ProductPrice = 14.99
                         },
                         new
                         {
                             OrderId = 2,
                             ProductId = 3,
-                            Amount = 3
+                            Amount = 3,
+                            ProductPrice = 799.0
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 4,
-                            Amount = 1
+                            Amount = 1,
+                            ProductPrice = 349.99000000000001
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 5,
-                            Amount = 2
+                            Amount = 2,
+                            ProductPrice = 24.989999999999998
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 1,
-                            Amount = 5
+                            Amount = 5,
+                            ProductPrice = 399.0
                         });
                 });
 
@@ -304,7 +313,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5785),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(523),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
@@ -314,7 +323,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5791),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(528),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
@@ -324,7 +333,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5793),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(530),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
@@ -334,7 +343,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5795),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(532),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
@@ -344,7 +353,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5796),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(533),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
@@ -354,7 +363,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 11, 21, 15, 1, 46, 784, DateTimeKind.Local).AddTicks(5799),
+                            Created = new DateTime(2023, 11, 21, 21, 59, 47, 724, DateTimeKind.Local).AddTicks(536),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
