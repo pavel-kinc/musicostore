@@ -89,7 +89,7 @@ namespace WebAPI.Controllers
             _dbContext.OrderProducts.Add(orderProduct);
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToOrderProductDTO(orderProduct));
+            return Ok(MapToOrderProductDetailDTO(orderProduct));
         }
 
         [HttpPut]
@@ -125,7 +125,7 @@ namespace WebAPI.Controllers
             _dbContext.OrderProducts.Update(orderProduct);
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToOrderProductDTO(orderProduct));
+            return Ok(MapToOrderProductDetailDTO(orderProduct));
         }
 
         [HttpDelete]
