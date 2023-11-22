@@ -87,7 +87,7 @@ namespace WebAPI.Controllers
 
             await _dBContext.SaveChangesAsync();
 
-            return Ok(user);
+            return Ok(MapToUserResponseDTO(user));
         }
 
         [HttpDelete]
