@@ -31,7 +31,6 @@ namespace DataAccessLayer.Data
 
             modelBuilder.Entity<OrderProduct>()
                 .HasData(orderProducts);
-
         }
 
         private static List<User> PrepareUserModels()
@@ -215,19 +214,16 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     UserId = 1,
-                    TotalPrice = 2,
                 },
                 new Order()
                 {
                     Id = 2,
                     UserId = 1,
-                    TotalPrice = 199,
                 },
                 new Order()
                 {
                     Id = 3,
                     UserId = 2,
-                    TotalPrice = 123,
                 },
             };
         }
@@ -236,12 +232,12 @@ namespace DataAccessLayer.Data
         {
             return new List<OrderProduct>
                 {
-                    new OrderProduct { OrderId = 1, ProductId = 1, Amount = 5, ProductPrice = 399.0 },
-                    new OrderProduct { OrderId = 1, ProductId = 2, Amount = 2, ProductPrice = 14.99 },
+                    new OrderProduct { OrderId = 1, ProductId = 1, Amount = 5, ProductPrice = 399.0, },
+                    new OrderProduct { OrderId = 1, ProductId = 2, Amount = 2, ProductPrice = 14.99, },
                     new OrderProduct { OrderId = 2, ProductId = 3, Amount = 3, ProductPrice = 799.0 },
-                    new OrderProduct { OrderId = 3, ProductId = 4, Amount = 1, ProductPrice = 349.99 },
-                    new OrderProduct { OrderId = 3, ProductId = 5, Amount = 2, ProductPrice = 24.99 },
-                    new OrderProduct { OrderId = 3, ProductId = 1, Amount = 5, ProductPrice = 399.0 }
+                    new OrderProduct { OrderId = 3, ProductId = 4, Amount = 1, ProductPrice = 349.99, },
+                    new OrderProduct { OrderId = 3, ProductId = 5, Amount = 2, ProductPrice = 24.99, },
+                    new OrderProduct { OrderId = 3, ProductId = 1, Amount = 5, ProductPrice = 399.0, }
                 };
         }
     }

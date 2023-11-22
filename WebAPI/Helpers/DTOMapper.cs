@@ -42,19 +42,36 @@ namespace WebAPI.Helpers
             };
         }
 
-        public static OrderDetailModel? MapToDetailOrder(Order o)
+        public static OrderDTO? MapToOrderDTO(Order o)
         {
-            if (o.Products == null)
-            {
-                return null;
-            }
-            return new OrderDetailModel
+            return new OrderDTO
             {
                 Id = o.Id,
                 UserId = o.UserId,
-                TotalPrice = o.TotalPrice,
-                OrderProductIds = o.Products.Select(p => p.Id).ToList(),
-                OrderProductNames = o.Products.Select(p => p.Name).ToList(),
+                OrderProducts = o.OrderProducts?.Select(op => MapToOrderProductDTO(op)).ToList(),
+            };
+        }
+
+        public static OrderProductDTO MapToOrderProductDTO(OrderProduct orderProduct)
+        {
+            return new OrderProductDTO
+            {
+                ProductId = orderProduct.ProductId,
+                ProductName = orderProduct.Product?.Name,
+                Amount = orderProduct.Amount,
+                ProductPrice = orderProduct.ProductPrice,
+            };
+        }
+
+        public static OrderProductDetailDTO MapToOrderProductDetailDTO(OrderProduct orderProduct)
+        {
+            return new OrderProductDetailDTO
+            {
+                OrderId = orderProduct.OrderId,
+                ProductId = orderProduct.ProductId,
+                ProductName = orderProduct.Product?.Name,
+                Amount = orderProduct.Amount,
+                ProductPrice = orderProduct.ProductPrice,
             };
         }
     }

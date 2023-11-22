@@ -1,6 +1,7 @@
 using DataAccessLayer.Data;
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Models;
 using static WebAPI.Helpers.DTOMapper;
@@ -20,11 +21,11 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetOrderList()
+        public async Task<IActionResult> Read()
         {
             var order = await _dbContext.Orders
-                .Include(o => o.Products)
-                .Select(o => MapToDetailOrder(o))
+                .Include(o => o.OrderProducts)
+                .Select(o => MapToOrderDTO(o))
                 .ToListAsync();
 
             if (order == null)
@@ -37,72 +38,76 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> GetOrder(int id)
+        public async Task<IActionResult> Get(int id)
         {
-            var order = await _dbContext.Orders
-                .AsNoTracking()
-                .Include(o => o.Products)
-                .Where(o => o.Id == id)
-                .Select(o => MapToDetailOrder(o))
-                .FirstOrDefaultAsync();
+            var order = await GetOrderById(id);
 
             if (order == null)
             {
                 return NotFound("No order was found.");
             }
 
-            return Ok(order);
+            return Ok(MapToOrderDTO(order));
         }
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateOrder(OrderModel orderModel)
+        public async Task<IActionResult> Create(OrderCreateDTO orderCreateDTO)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var user = await _dbContext.Users
-                .Where(u => u.Id == orderModel.UserId)
-                .FirstOrDefaultAsync();
-
-            if (await IsUserValidAsync(orderModel) == false)
+            if (await IsUserValidAsync(orderCreateDTO) == false)
             {
-                return NotFound($"User not found: id {orderModel.UserId} does not exist");
+                return NotFound($"User not found: id {orderCreateDTO.UserId} does not exist");
             }
 
-            if (await IsProductListValidAsync(orderModel) == false)
-            {
-                return NotFound($"Products not found: one of the ids {orderModel.OrderProductIds} does not exist");
-            }
-
-            var totalPrice = await _dbContext.Products
-                .Where(p => orderModel.OrderProductIds.Contains(p.Id))
-                .Select(p => p.Price)
-                .SumAsync();
-
-            var products = await _dbContext.Products
-                .Where(p => orderModel.OrderProductIds.Contains(p.Id)).ToListAsync();
-
-            var order = new Order()
-            {
-                UserId = orderModel.UserId,
-                TotalPrice = totalPrice,
-                Products = products
-            };
+            var order = new Order() { UserId = orderCreateDTO.UserId };
 
             _dbContext.Orders
                 .Add(order);
 
             await _dbContext.SaveChangesAsync();
 
-            return Ok(MapToDetailOrder(order));
+            return Ok(MapToOrderDTO(order));
+        }
+
+        [HttpPut]
+        [Route("{id}/update")]
+        public async Task<IActionResult> Update(int id , OrderCreateDTO orderCreateDTO)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var order = await GetOrderById(id);
+
+            if (order == null)
+            {
+                return NotFound($"Order not found: id {id} does not exist");
+            }
+
+            if (await IsUserValidAsync(orderCreateDTO) == false)
+            {
+                return NotFound($"User not found: id {orderCreateDTO.UserId} does not exist");
+            }
+
+            order.UserId = orderCreateDTO.UserId;
+
+            _dbContext.Orders
+                .Update(order);
+
+            await _dbContext.SaveChangesAsync();
+
+            return Ok(MapToOrderDTO(order));
         }
 
         [HttpDelete]
         [Route("{id}/delete")]
-        public async Task<IActionResult> DeleteOrder(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             if (!ModelState.IsValid)
             {
@@ -133,40 +138,20 @@ namespace WebAPI.Controllers
         private async Task<Order?> GetOrderById(int id)
         {
             return await _dbContext.Orders
-                .AsNoTracking()
                 .Where(o => o.Id == id)
                 .FirstOrDefaultAsync();
         }
 
-        private async Task<bool> IsUserValidAsync(OrderModel model)
+        private async Task<bool> IsUserValidAsync(OrderCreateDTO orderCreateDTO)
         {
             var user = await _dbContext.Users
-                .Where(u => u.Id == model.UserId)
+                .Where(u => u.Id == orderCreateDTO.UserId)
                 .FirstOrDefaultAsync();
 
             if (user == null)
             {
                 return false;
             }
-            return true;
-        }
-        private async Task<bool> IsProductListValidAsync(OrderModel model)
-        {
-            if (model.OrderProductIds == null)
-            {
-                return false;
-            }
-            var allIds = await _dbContext.Products
-                .Select(p => p.Id).ToListAsync();
-
-            foreach (var id in model.OrderProductIds)
-            {
-                if (!allIds.Contains(id))
-                {
-                    return false;
-                }
-            }
-
             return true;
         }
     }
