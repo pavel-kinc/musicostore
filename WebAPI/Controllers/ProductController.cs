@@ -28,6 +28,7 @@ namespace WebAPI.Controllers
             var product = await _dbContext.Products
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
+                .Where(a=> a.IsPublished == true)
                 .Select(a => MapToDetailProduct(a))
                 .ToListAsync();
 
@@ -44,7 +45,9 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lowerPrice, double? upperPrice, string? category, string? manufacturer)
         {
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
-            var products = await query.Select(a => MapToDetailProduct(a)).ToListAsync();
+            var products = await query
+                .Where(a => a.IsPublished == true)
+                .Select(a => MapToDetailProduct(a)).ToListAsync();
 
             if (products == null)
             {
@@ -63,6 +66,7 @@ namespace WebAPI.Controllers
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
                 .Where(a => a.Id == id)
+                .Where(a => a.IsPublished == true)
                 .Select(a => MapToDetailProduct(a))
                 .FirstOrDefaultAsync();
 
@@ -103,6 +107,7 @@ namespace WebAPI.Controllers
                 Price = model.Price,
                 Stock = model.Stock,
                 Description = model.Description,
+                IsPublished = model.IsPublished,
                 Categories = model.CategoryIds != null ? await _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>(),
                 ManufacturerId = model.ManufacturerId,
             };
@@ -152,6 +157,7 @@ namespace WebAPI.Controllers
             product.Name = model.Name;
             product.Price = model.Price;
             product.Stock = model.Stock;
+            product.IsPublished = model.IsPublished;
             product.Description = model.Description;
             product.Categories = model.CategoryIds != null ? await _dbContext.Categories.Where(c => model.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
             product.ManufacturerId = model.ManufacturerId;
@@ -181,7 +187,7 @@ namespace WebAPI.Controllers
             }
 
 
-            if (await _dbContext.Orders.AnyAsync(o => o.Products != null && o.Products.Contains(product)))
+            if (await _dbContext.Orders.AnyAsync(o => o.Products!.Contains(product)))
             {
                 return BadRequest("Product cannot be deleted, reference in orders exists.");
             }

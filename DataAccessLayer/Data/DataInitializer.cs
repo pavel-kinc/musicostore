@@ -155,6 +155,7 @@ namespace DataAccessLayer.Data
                     Price = 399.0,
                     Stock = 5,
                     ManufacturerId = 1,
+                    IsPublished = true,
                     Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                 },
                 new Product()
@@ -164,6 +165,7 @@ namespace DataAccessLayer.Data
                     Price = 14.99,
                     Stock = 2,
                     ManufacturerId = 2,
+                    IsPublished = true,
                     Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                 },
                 new Product()
@@ -173,6 +175,7 @@ namespace DataAccessLayer.Data
                     Price = 799.0,
                     Stock = 3,
                     ManufacturerId = 3,
+                    IsPublished = true,
                     Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                 },
                 new Product()
@@ -182,6 +185,7 @@ namespace DataAccessLayer.Data
                     Price = 349.99,
                     Stock = 4,
                     ManufacturerId = 4,
+                    IsPublished = true,
                     Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                 },
                 new Product()
@@ -191,6 +195,7 @@ namespace DataAccessLayer.Data
                     Price = 24.99,
                     Stock = 5,
                     ManufacturerId = 5,
+                    IsPublished = true,
                     Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                 },
                 new Product()
@@ -200,6 +205,7 @@ namespace DataAccessLayer.Data
                     Price = 24.99,
                     Stock = 5,
                     ManufacturerId = 2,
+                    IsPublished = false,
                     Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                 },
 
