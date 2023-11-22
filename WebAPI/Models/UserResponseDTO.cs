@@ -4,5 +4,6 @@ namespace WebAPI.Models;
 
 public class UserResponseDTO : UserDTO
 {
-    [BindRequired] public required int Id { get; set; }
+    [BindRequired]
+    public required int Id { get; set; }
 }

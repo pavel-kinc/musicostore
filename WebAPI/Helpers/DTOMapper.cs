@@ -57,5 +57,14 @@ namespace WebAPI.Helpers
                 OrderProductNames = o.Products.Select(p => p.Name).ToList(),
             };
         }
+
+        public static UserResponseDTO MapToUserResponseDTO(User user)
+        {
+            return new UserResponseDTO
+            {
+                Id = user.Id,
+                Username = user.Username,
+            };
+        }
     }
 }

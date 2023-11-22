@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Data;
-using DataAccessLayer.Models;
+using static WebAPI.Helpers.DTOMapper;
+using static WebAPI.Helpers.EntityMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
@@ -59,7 +60,7 @@ namespace WebAPI.Controllers
 
             return base.Ok(MapToUserResponseDTO(user));
         }
-
+    
         [HttpPatch]
         [Route("{id}/update")]
         public async Task<IActionResult> Update([BindRequired] int id, UserPasswordDTO model)
@@ -106,24 +107,6 @@ namespace WebAPI.Controllers
             _dBContext.Users.Remove(user);
             await _dBContext.SaveChangesAsync();
             return Ok();
-        }
-
-        private static User MapToUser(UserPasswordDTO model)
-        {
-            return new User
-            {
-                Username = model.Username,
-                Password = model.Password,
-            };
-        }
-
-        private static UserResponseDTO MapToUserResponseDTO(User user)
-        {
-            return new UserResponseDTO
-            {
-                Id = user.Id,
-                Username = user.Username,
-            };
         }
     }
 }

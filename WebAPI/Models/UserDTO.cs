@@ -4,5 +4,6 @@ namespace WebAPI.Models;
 
 public class UserDTO
 {
-    [BindRequired] public required string Username { get; set; }
+    [BindRequired] 
+    public required string Username { get; set; }
 }
