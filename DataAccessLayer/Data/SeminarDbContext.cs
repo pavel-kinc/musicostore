@@ -13,6 +13,7 @@ namespace DataAccessLayer.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
+        public DbSet<OrderProduct> OrderProducts { get; set; }
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<Category> Categories { get; set; }
 
@@ -45,18 +46,23 @@ namespace DataAccessLayer.Data
              * https://learn.microsoft.com/en-us/ef/core/modeling/relationships/many-to-many
              */
 
+            modelBuilder.Entity<OrderProduct>()
+                .HasKey(op => new { op.OrderId, op.ProductId });
+
+            modelBuilder.Entity<OrderProduct>()
+                .HasOne(op => op.Order)
+                .WithMany(o => o.OrderProducts)
+                .HasForeignKey(op => op.OrderId);
+
+            modelBuilder.Entity<OrderProduct>()
+                .HasOne(op => op.Product)
+                .WithMany(p => p.OrderProducts)
+                .HasForeignKey(op => op.ProductId);
+
             modelBuilder.Entity<Order>()
                 .HasMany(order => order.Products)
                 .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>()
-                .HasData(
-                    new { OrderId = 1, ProductId = 1, Amount = 5 },
-                    new { OrderId = 1, ProductId = 2, Amount = 2 },
-                    new { OrderId = 2, ProductId = 3, Amount = 3 },
-                    new { OrderId = 3, ProductId = 4, Amount = 1 },
-                    new { OrderId = 3, ProductId = 5, Amount = 2 },
-                    new { OrderId = 3, ProductId = 1, Amount = 5 }
-                 );
+                .UsingEntity<OrderProduct>();
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)

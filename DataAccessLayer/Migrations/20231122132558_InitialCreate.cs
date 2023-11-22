@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialM : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -66,6 +66,7 @@ namespace DataAccessLayer.Migrations
                     Price = table.Column<double>(type: "REAL", nullable: false),
                     Description = table.Column<string>(type: "TEXT", nullable: true),
                     Stock = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsPublished = table.Column<bool>(type: "INTEGER", nullable: false),
                     ManufacturerId = table.Column<int>(type: "INTEGER", nullable: false),
                     Created = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
@@ -87,7 +88,6 @@ namespace DataAccessLayer.Migrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     UserId = table.Column<int>(type: "INTEGER", nullable: false),
-                    TotalPrice = table.Column<double>(type: "REAL", nullable: false),
                     Created = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
@@ -126,24 +126,25 @@ namespace DataAccessLayer.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "OrderProduct",
+                name: "OrderProducts",
                 columns: table => new
                 {
                     OrderId = table.Column<int>(type: "INTEGER", nullable: false),
                     ProductId = table.Column<int>(type: "INTEGER", nullable: false),
-                    Amount = table.Column<int>(type: "INTEGER", nullable: false)
+                    Amount = table.Column<int>(type: "INTEGER", nullable: false),
+                    ProductPrice = table.Column<double>(type: "REAL", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_OrderProduct", x => new { x.OrderId, x.ProductId });
+                    table.PrimaryKey("PK_OrderProducts", x => new { x.OrderId, x.ProductId });
                     table.ForeignKey(
-                        name: "FK_OrderProduct_Orders_OrderId",
+                        name: "FK_OrderProducts_Orders_OrderId",
                         column: x => x.OrderId,
                         principalTable: "Orders",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_OrderProduct_Products_ProductId",
+                        name: "FK_OrderProducts_Products_ProductId",
                         column: x => x.ProductId,
                         principalTable: "Products",
                         principalColumn: "Id",
@@ -179,33 +180,33 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "Password", "Username" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1234", "Jozko Mrkva" },
-                    { 2, new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified), "1234", "Ferko Baklažán" },
-                    { 3, new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "1234", "Ignác Petržlen" },
-                    { 4, new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "1234", "Gabriel Paradajka" }
+                    { 1, new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1q2w3e4r", "Jozko Mrkva" },
+                    { 2, new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified), "qux_KFQ!bdh7wma0hxj", "Ferko Baklažán" },
+                    { 3, new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "Summer2023", "Ignác Petržlen" },
+                    { 4, new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "ironmaiden", "Gabriel Paradajka" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Orders",
-                columns: new[] { "Id", "Created", "TotalPrice", "UserId" },
+                columns: new[] { "Id", "Created", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1452), 2.0, 1 },
-                    { 2, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1456), 199.0, 1 },
-                    { 3, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1458), 123.0, 2 }
+                    { 1, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(669), 1 },
+                    { 2, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(674), 1 },
+                    { 3, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(676), 2 }
                 });
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "Id", "Created", "Description", "ManufacturerId", "Name", "Price", "Stock" },
+                columns: new[] { "Id", "Created", "Description", "IsPublished", "ManufacturerId", "Name", "Price", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1462), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
-                    { 2, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1468), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
-                    { 3, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1470), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", 3, "YDP-144 Digital Piano", 799.0, 3 },
-                    { 4, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1472), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
-                    { 5, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1474), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
-                    { 6, new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1477), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
+                    { 1, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(681), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(686), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(688), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", true, 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(690), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(692), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
+                    { 6, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(694), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
                 });
 
             migrationBuilder.InsertData(
@@ -222,16 +223,16 @@ namespace DataAccessLayer.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "OrderProduct",
-                columns: new[] { "OrderId", "ProductId", "Amount" },
+                table: "OrderProducts",
+                columns: new[] { "OrderId", "ProductId", "Amount", "ProductPrice" },
                 values: new object[,]
                 {
-                    { 1, 1, 5 },
-                    { 1, 2, 2 },
-                    { 2, 3, 3 },
-                    { 3, 1, 5 },
-                    { 3, 4, 1 },
-                    { 3, 5, 2 }
+                    { 1, 1, 5, 399.0 },
+                    { 1, 2, 2, 14.99 },
+                    { 2, 3, 3, 799.0 },
+                    { 3, 1, 5, 399.0 },
+                    { 3, 4, 1, 349.99000000000001 },
+                    { 3, 5, 2, 24.989999999999998 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -240,8 +241,8 @@ namespace DataAccessLayer.Migrations
                 column: "ProductsId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_OrderProduct_ProductId",
-                table: "OrderProduct",
+                name: "IX_OrderProducts_ProductId",
+                table: "OrderProducts",
                 column: "ProductId");
 
             migrationBuilder.CreateIndex(
@@ -262,7 +263,7 @@ namespace DataAccessLayer.Migrations
                 name: "CategoryProduct");
 
             migrationBuilder.DropTable(
-                name: "OrderProduct");
+                name: "OrderProducts");
 
             migrationBuilder.DropTable(
                 name: "Categories");

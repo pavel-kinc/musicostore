@@ -177,9 +177,6 @@ namespace DataAccessLayer.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
-                    b.Property<double>("TotalPrice")
-                        .HasColumnType("REAL");
-
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
@@ -193,22 +190,19 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1452),
-                            TotalPrice = 2.0,
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(669),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1456),
-                            TotalPrice = 199.0,
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(674),
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1458),
-                            TotalPrice = 123.0,
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(676),
                             UserId = 2
                         });
                 });
@@ -224,48 +218,57 @@ namespace DataAccessLayer.Migrations
                     b.Property<int>("Amount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<double>("ProductPrice")
+                        .HasColumnType("REAL");
+
                     b.HasKey("OrderId", "ProductId");
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderProduct");
+                    b.ToTable("OrderProducts");
 
                     b.HasData(
                         new
                         {
                             OrderId = 1,
                             ProductId = 1,
-                            Amount = 5
+                            Amount = 5,
+                            ProductPrice = 399.0
                         },
                         new
                         {
                             OrderId = 1,
                             ProductId = 2,
-                            Amount = 2
+                            Amount = 2,
+                            ProductPrice = 14.99
                         },
                         new
                         {
                             OrderId = 2,
                             ProductId = 3,
-                            Amount = 3
+                            Amount = 3,
+                            ProductPrice = 799.0
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 4,
-                            Amount = 1
+                            Amount = 1,
+                            ProductPrice = 349.99000000000001
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 5,
-                            Amount = 2
+                            Amount = 2,
+                            ProductPrice = 24.989999999999998
                         },
                         new
                         {
                             OrderId = 3,
                             ProductId = 1,
-                            Amount = 5
+                            Amount = 5,
+                            ProductPrice = 399.0
                         });
                 });
 
@@ -280,6 +283,9 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("ManufacturerId")
                         .HasColumnType("INTEGER");
@@ -304,8 +310,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1462),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(681),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                            IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -314,8 +321,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1468),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(686),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
+                            IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -324,8 +332,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1470),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(688),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                            IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -334,8 +343,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1472),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(690),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                            IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -344,8 +354,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1474),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(692),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                            IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
@@ -354,8 +365,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 11, 19, 20, 13, 10, 451, DateTimeKind.Local).AddTicks(1477),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(694),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                            IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
@@ -391,28 +403,28 @@ namespace DataAccessLayer.Migrations
                         {
                             Id = 1,
                             Created = new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Password = "1234",
+                            Password = "1q2w3e4r",
                             Username = "Jozko Mrkva"
                         },
                         new
                         {
                             Id = 2,
                             Created = new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Password = "1234",
+                            Password = "qux_KFQ!bdh7wma0hxj",
                             Username = "Ferko Baklažán"
                         },
                         new
                         {
                             Id = 3,
                             Created = new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Password = "1234",
+                            Password = "Summer2023",
                             Username = "Ignác Petržlen"
                         },
                         new
                         {
                             Id = 4,
                             Created = new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Password = "1234",
+                            Password = "ironmaiden",
                             Username = "Gabriel Paradajka"
                         });
                 });
@@ -445,17 +457,21 @@ namespace DataAccessLayer.Migrations
 
             modelBuilder.Entity("DataAccessLayer.Models.OrderProduct", b =>
                 {
-                    b.HasOne("DataAccessLayer.Models.Order", null)
-                        .WithMany()
+                    b.HasOne("DataAccessLayer.Models.Order", "Order")
+                        .WithMany("OrderProducts")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DataAccessLayer.Models.Product", null)
-                        .WithMany()
+                    b.HasOne("DataAccessLayer.Models.Product", "Product")
+                        .WithMany("OrderProducts")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.Product", b =>
@@ -472,6 +488,16 @@ namespace DataAccessLayer.Migrations
             modelBuilder.Entity("DataAccessLayer.Models.Manufacturer", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("DataAccessLayer.Models.Order", b =>
+                {
+                    b.Navigation("OrderProducts");
+                });
+
+            modelBuilder.Entity("DataAccessLayer.Models.Product", b =>
+                {
+                    b.Navigation("OrderProducts");
                 });
 
             modelBuilder.Entity("DataAccessLayer.Models.User", b =>
