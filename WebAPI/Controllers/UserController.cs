@@ -23,46 +23,46 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> Read()
         {
             var users = await _dBContext.Users.ToListAsync();
-            return Ok(users.Select(a => new
+
+            if (users == null)
             {
-                UserId = a.Id,
-                UserUsername = a.Username,
-                Password = a.Password,
-                UserDateOfCreation = a.Created,
-            }));
+                return NotFound();
+            }
+
+            List<UserResponseDTO> userResponseDtos = users.Select(user => MapToUserResponseDTO(user)).ToList();
+
+            return Ok(userResponseDtos);
         }
 
         [HttpGet]
         [Route("{id}")]
         public async Task<IActionResult> GetUser(int id)
         {
-            var users = await _dBContext.Users
-                .Where(u => u.Id == id)
-                .ToListAsync();
-            return Ok(users.Select(a => new
+            var user = await _dBContext.Users.FindAsync(id);
+            if (user == null)
             {
-                UserId = a.Id,
-                UserUsername = a.Username,
-                Password = a.Password,
-                UserDateOfCreation = a.Created,
-            }));
+                return NotFound();
+            }
+
+            UserResponseDTO userResponseDto = MapToUserResponseDTO(user);
+            return Ok(userResponseDto);
         }
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> Create(UserDTO model)
+        public async Task<IActionResult> Create(UserPasswordDTO model)
         {
             var user = MapToUser(model);
 
             _dBContext.Users.Add(user);
             await _dBContext.SaveChangesAsync();
 
-            return base.Ok(MapToUserDTO(user));
+            return base.Ok(MapToUserResponseDTO(user));
         }
 
         [HttpPatch]
         [Route("{id}/update")]
-        public async Task<IActionResult> Update([BindRequired] int userId, UserDTO model)
+        public async Task<IActionResult> Update([BindRequired] int id, UserPasswordDTO model)
         {
             if (!ModelState.IsValid)
             {
@@ -70,7 +70,7 @@ namespace WebAPI.Controllers
             }
 
             var user = await _dBContext.Users
-                .Where(a => a.Id == userId)
+                .Where(a => a.Id == id)
                 .FirstOrDefaultAsync();
 
             if (user == null)
@@ -87,15 +87,14 @@ namespace WebAPI.Controllers
             await _dBContext.SaveChangesAsync();
 
             return Ok(user);
-
         }
 
         [HttpDelete]
         [Route("{id}/delete")]
-        public async Task<IActionResult> Delete([BindRequired] int userId)
+        public async Task<IActionResult> Delete([BindRequired] int id)
         {
             var user = await _dBContext.Users
-                .Where(a => a.Id == userId)
+                .Where(a => a.Id == id)
                 .FirstOrDefaultAsync();
 
             if (user == null)
@@ -109,7 +108,7 @@ namespace WebAPI.Controllers
             return Ok();
         }
 
-        private static User MapToUser(UserDTO model)
+        private static User MapToUser(UserPasswordDTO model)
         {
             return new User
             {
@@ -118,12 +117,12 @@ namespace WebAPI.Controllers
             };
         }
 
-        private static UserDTO MapToUserDTO(User user)
+        private static UserResponseDTO MapToUserResponseDTO(User user)
         {
-            return new UserDTO
+            return new UserResponseDTO
             {
+                Id = user.Id,
                 Username = user.Username,
-                Password = user.Password,
             };
         }
     }
