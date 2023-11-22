@@ -190,19 +190,19 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 22, 14, 5, 16, 861, DateTimeKind.Local).AddTicks(2640),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(669),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 22, 14, 5, 16, 861, DateTimeKind.Local).AddTicks(2643),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(674),
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 22, 14, 5, 16, 861, DateTimeKind.Local).AddTicks(2644),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(676),
                             UserId = 2
                         });
                 });
@@ -310,7 +310,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1148),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(681),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             IsPublished = true,
                             ManufacturerId = 1,
@@ -321,7 +321,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1153),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(686),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
@@ -332,7 +332,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1155),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(688),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             IsPublished = true,
                             ManufacturerId = 3,
@@ -343,7 +343,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1157),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(690),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             IsPublished = true,
                             ManufacturerId = 4,
@@ -354,7 +354,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1159),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(692),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             IsPublished = true,
                             ManufacturerId = 5,
@@ -365,7 +365,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 11, 22, 12, 56, 51, 491, DateTimeKind.Local).AddTicks(1163),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(694),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             IsPublished = false,
                             ManufacturerId = 2,

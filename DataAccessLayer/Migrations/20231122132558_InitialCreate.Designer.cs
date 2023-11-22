@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations
 {
     [DbContext(typeof(SeminarDbContext))]
-    [Migration("20231122110843_OrderProductUpdate")]
-    partial class OrderProductUpdate
+    [Migration("20231122132558_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -193,19 +193,19 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1032),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(669),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1035),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(674),
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1037),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(676),
                             UserId = 2
                         });
                 });
@@ -287,6 +287,9 @@ namespace DataAccessLayer.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ManufacturerId")
                         .HasColumnType("INTEGER");
 
@@ -310,8 +313,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1040),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(681),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                            IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
@@ -320,8 +324,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1045),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(686),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
+                            IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
@@ -330,8 +335,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1047),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(688),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                            IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
@@ -340,8 +346,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1049),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(690),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                            IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
@@ -350,8 +357,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1051),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(692),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                            IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
@@ -360,8 +368,9 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 11, 22, 12, 8, 42, 935, DateTimeKind.Local).AddTicks(1054),
+                            Created = new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(694),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                            IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
