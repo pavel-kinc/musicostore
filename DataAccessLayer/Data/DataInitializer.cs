@@ -1,0 +1,250 @@
+using DataAccessLayer.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DataAccessLayer.Data
+{
+    public static class DataInitializer
+    {
+        public static void Seed(this ModelBuilder modelBuilder)
+        {
+            var users = PrepareUserModels();
+            var orders = PrepareOrderModels();
+            var products = PrepareProductModels();
+            var manufacturers = PrepareManufacturerModels();
+            var categories = PrepareCategoriesModels();
+            var orderProducts = PrepareOrderProductModels();
+
+            modelBuilder.Entity<User>()
+                .HasData(users);
+
+            modelBuilder.Entity<Order>()
+                .HasData(orders);
+
+            modelBuilder.Entity<Product>()
+                .HasData(products);
+
+            modelBuilder.Entity<Manufacturer>()
+                .HasData(manufacturers);
+
+            modelBuilder.Entity<Category>()
+                .HasData(categories);
+
+            modelBuilder.Entity<OrderProduct>()
+                .HasData(orderProducts);
+        }
+
+        private static List<User> PrepareUserModels()
+        {
+            return new List<User>()
+            {
+                new User()
+                {
+                    Id = 1,
+                    Username = "Jozko Mrkva",
+                    Password = "1q2w3e4r",
+                    Created = new DateTime(2020, 11, 10),
+                },
+
+                new User()
+                {
+                    Id = 2,
+                    Username = "Ferko Baklažán",
+                    Password = "qux_KFQ!bdh7wma0hxj",
+                    Created = new DateTime(2021, 1, 22),
+                },
+                new User()
+                {
+                    Id = 3,
+                    Username = "Ignác Petržlen",
+                    Password = "Summer2023",
+                    Created = new DateTime(2022, 7, 15),
+                },
+                new User()
+                {
+                    Id = 4,
+                    Username = "Gabriel Paradajka",
+                    Password = "ironmaiden",
+                    Created = new DateTime(2023, 9, 1),
+                },
+            };
+        }
+
+        private static List<Manufacturer> PrepareManufacturerModels()
+        {
+            return new List<Manufacturer>()
+            {
+                new Manufacturer()
+                {
+                    Id = 1,
+                    Name = "Shure",
+                    Created = new DateTime(2019, 2, 4),
+                },
+                new Manufacturer()
+                {
+                    Id = 2,
+                    Name = "DVD Master",
+                    Created = new DateTime(2011, 3, 21),
+                },
+                new Manufacturer()
+                {
+                    Id = 3,
+                    Name = "Yamaha",
+                    Created = new DateTime(2014, 7, 14),
+                },
+                new Manufacturer()
+                {
+                    Id = 4,
+                    Name = "Sony",
+                    Created = new DateTime(2019, 3, 27),
+                },
+                new Manufacturer()
+                {
+                    Id = 5,
+                    Name = "Vinyl LP",
+                    Created = new DateTime(2022, 8, 15),
+                },
+            };
+        }
+
+        private static List<Category> PrepareCategoriesModels()
+        {
+            return new List<Category>()
+            {
+
+                new Category()
+                {
+                    Id = 1,
+                    Name = "Microphone",
+                    Created = new DateTime(2018, 6, 7),
+                },
+                new Category()
+                {
+                    Id = 2,
+                    Name = "DVD",
+                    Created = new DateTime(2020, 2, 8),
+                },
+                new Category()
+                {
+                    Id = 3,
+                    Name = "Instrument",
+                    Created = new DateTime(2014, 8, 4),
+                },
+                new Category()
+                {
+                    Id = 4,
+                    Name = "Headphones",
+                    Created = new DateTime(2016, 2, 5),
+                },
+                new Category()
+                {
+                    Id = 5,
+                    Name = "Vinyl records",
+                    Created = new DateTime(2021, 8, 7),
+                },
+            };
+        }
+
+        private static List<Product> PrepareProductModels()
+        {
+            return new List<Product>()
+            {
+                new Product()
+                {
+                    Id = 1,
+                    Name = "Shure SM7B Cardioid Dynamic Microphone",
+                    Price = 399.0,
+                    Stock = 5,
+                    ManufacturerId = 1,
+                    IsPublished = true,
+                    Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                },
+                new Product()
+                {
+                    Id = 2,
+                    Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
+                    Price = 14.99,
+                    Stock = 2,
+                    ManufacturerId = 2,
+                    IsPublished = true,
+                    Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
+                },
+                new Product()
+                {
+                    Id = 3,
+                    Name = "YDP-144 Digital Piano",
+                    Price = 799.0,
+                    Stock = 3,
+                    ManufacturerId = 3,
+                    IsPublished = true,
+                    Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                },
+                new Product()
+                {
+                    Id = 4,
+                    Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
+                    Price = 349.99,
+                    Stock = 4,
+                    ManufacturerId = 4,
+                    IsPublished = true,
+                    Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                },
+                new Product()
+                {
+                    Id = 5,
+                    Name = "The Beatles - Abbey Road",
+                    Price = 24.99,
+                    Stock = 5,
+                    ManufacturerId = 5,
+                    IsPublished = true,
+                    Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                },
+                new Product()
+                {
+                    Id = 6,
+                    Name = "AC/DC: Live at Donington",
+                    Price = 24.99,
+                    Stock = 5,
+                    ManufacturerId = 2,
+                    IsPublished = false,
+                    Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                },
+
+            };
+        }
+
+        private static List<Order> PrepareOrderModels()
+        {
+            return new List<Order>()
+            {
+                new Order()
+                {
+                    Id = 1,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 2,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 3,
+                    UserId = 2,
+                },
+            };
+        }
+
+        private static List<OrderProduct> PrepareOrderProductModels()
+        {
+            return new List<OrderProduct>
+                {
+                    new OrderProduct { OrderId = 1, ProductId = 1, Amount = 5, ProductPrice = 399.0, },
+                    new OrderProduct { OrderId = 1, ProductId = 2, Amount = 2, ProductPrice = 14.99, },
+                    new OrderProduct { OrderId = 2, ProductId = 3, Amount = 3, ProductPrice = 799.0 },
+                    new OrderProduct { OrderId = 3, ProductId = 4, Amount = 1, ProductPrice = 349.99, },
+                    new OrderProduct { OrderId = 3, ProductId = 5, Amount = 2, ProductPrice = 24.99, },
+                    new OrderProduct { OrderId = 3, ProductId = 1, Amount = 5, ProductPrice = 399.0, }
+                };
+        }
+    }
+}

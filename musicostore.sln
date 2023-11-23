@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{51D210E3-FDE0-4F08-9388-5FC76A47D824}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebAPI", "WebAPI\WebAPI.csproj", "{FF392D50-DABF-43F6-A4B6-E86BCD2A1BF5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{51D210E3-FDE0-4F08-9388-5FC76A47D824}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51D210E3-FDE0-4F08-9388-5FC76A47D824}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51D210E3-FDE0-4F08-9388-5FC76A47D824}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51D210E3-FDE0-4F08-9388-5FC76A47D824}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF392D50-DABF-43F6-A4B6-E86BCD2A1BF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF392D50-DABF-43F6-A4B6-E86BCD2A1BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF392D50-DABF-43F6-A4B6-E86BCD2A1BF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF392D50-DABF-43F6-A4B6-E86BCD2A1BF5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1B081CC9-5C22-4433-83B1-EF2528414E7C}
+	EndGlobalSection
+EndGlobal
