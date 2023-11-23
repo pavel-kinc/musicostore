@@ -9,6 +9,7 @@ before_script:
 
 stages:
   - build
+  - test
 
 build:
   stage: build
@@ -16,3 +17,10 @@ build:
     - shared-fi
   script:
     - dotnet build --configuration Release
+
+test:
+  stage: test
+  tags:
+    - shared-fi
+  script:
+    - dotnet test --configuration Release
