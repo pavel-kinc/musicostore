@@ -9,9 +9,9 @@ namespace BusinessLayer.Services
 {
     public class BaseService : IBaseService
     {
-        private readonly SeminarDBContext _dBContext;
+        private readonly SeminarDbContext _dBContext;
 
-        public BaseService(SeminarDBContext dBContext)
+        public BaseService(SeminarDbContext dBContext)
         {
             _dBContext = dBContext;
         }
