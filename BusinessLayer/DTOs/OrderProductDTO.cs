@@ -1,4 +1,4 @@
-namespace DataAccessLayer.Models;
+namespace BusinessLayer.DTOs;
 
 public class OrderProductDTO
 {

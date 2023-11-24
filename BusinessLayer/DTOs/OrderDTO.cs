@@ -1,7 +1,7 @@
 using DataAccessLayer.Models;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace WebAPI.Models
+namespace BusinessLayer.DTOs
 {
     public class OrderDTO
     {

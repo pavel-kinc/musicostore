@@ -1,9 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
-
-namespace WebAPI.Models;
+﻿namespace BusinessLayer.DTOs;
 
 public class UserResponseDTO : UserDTO
 {
-    [BindRequired]
     public required int Id { get; set; }
 }

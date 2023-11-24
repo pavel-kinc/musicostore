@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.Models;
-using WebAPI.Models;
+using BusinessLayer.DTOs;
 
-namespace WebAPI.Helpers
+namespace BusinessLayer.Mapper
 {
     public static class DTOMapper
     {

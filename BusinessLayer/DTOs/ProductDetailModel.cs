@@ -1,4 +1,4 @@
-﻿namespace WebAPI.Models
+﻿namespace BusinessLayer.DTOs
 {
     public class ProductDetailModel
     {

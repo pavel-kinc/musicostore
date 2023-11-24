@@ -1,9 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
-
-namespace WebAPI.Models;
+﻿namespace BusinessLayer.DTOs;
 
 public class UserDTO
 {
-    [BindRequired] 
     public required string Username { get; set; }
 }
