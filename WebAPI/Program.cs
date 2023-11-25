@@ -2,6 +2,7 @@ using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebAPI.Middlewares;
+using BusinessLayer.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +58,8 @@ builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
         .UseLazyLoadingProxies()
         ;
 });
+
+builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
 
 var app = builder.Build();
 
