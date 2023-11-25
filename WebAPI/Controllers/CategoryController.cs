@@ -3,8 +3,9 @@ using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Helpers;
-using WebAPI.Models;
+using BusinessLayer.DTOs;
 using static WebAPI.Helpers.DTOMapper;
+using BusinessLayer.Services;
 
 namespace WebAPI.Controllers
 {
@@ -12,26 +13,18 @@ namespace WebAPI.Controllers
     [Route("api/[controller]")]
     public class CategoryController : ControllerBase
     {
-        private readonly SeminarDbContext _dbContext;
+        private readonly ICategoryService _categoryService;
 
-        public CategoryController(SeminarDbContext dbContext)
+        public CategoryController(ICategoryService categoryService)
         {
-            _dbContext = dbContext;
+            _categoryService = categoryService;
         }
 
         [HttpGet]
         [Route("list")]
         public async Task<IActionResult> GetCategoryList()
         {
-            //if this is too slow, just select needed columns
-            var categories = await _dbContext.Categories
-                .Select(a => MapToCategory(a))
-                .ToListAsync();
-                
-            if (categories == null)
-            {
-                return NotFound("No Category was found.");
-            }
+            var categories = await _categoryService.GetCategoriesAsync(null);
 
             return Ok(categories);
         }
@@ -40,14 +33,14 @@ namespace WebAPI.Controllers
         [Route("{id}")]
         public async Task<IActionResult> GetCategory(int id)
         {
-            var category = await GetCategoryById(id);
+            var category = await _categoryService.GetCategoryAsync(id);
 
             if (category == null)
             {
                 return NotFound("No Category was found.");
             }
 
-            return Ok(MapToCategory(category));
+            return Ok(category);
         }
 
         [HttpPost]
@@ -59,43 +52,28 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            var category = new Category()
-            {
-                Name = model.Name,
-            };
+            var category = await _categoryService.CreateCategoryAsync(model);
 
-            _dbContext.Categories
-                .Add(category);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToCategory(category));
+            return Ok(category);
         }
 
         [HttpPut]
-        [Route("{id}/update")]
-        public async Task<IActionResult> UpdateCategory(int id, CategoryDTO model)
+        [Route("update")]
+        public async Task<IActionResult> UpdateCategory(CategoryDTO model)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var category = await GetCategoryById(id);
+            var category = await _categoryService.UpdateCategoryAsync(model);
 
             if (category == null)
             {
                 return NotFound("No Category was found.");
             }
 
-            category.Name = model.Name;
-
-            _dbContext.Categories
-                .Update(category);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToCategory(category));
+            return Ok(category);
         }
 
         [HttpDelete]
@@ -107,31 +85,17 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            var category = await GetCategoryById(id);
-
-            if (category == null)
+            switch (await _categoryService.DeleteCategoryByIdAsync(id))
             {
-                return NotFound("No Category was found.");
+                case BusinessLayer.Helpers.ResponseEnum.Ok:
+                    return Ok();
+                case BusinessLayer.Helpers.ResponseEnum.BadRequest:
+                    return BadRequest("Category cannot be deleted, reference in product exists.");
+                case BusinessLayer.Helpers.ResponseEnum.NotFound:
+                    return NotFound("No Category was found.");
+                default:
+                    return StatusCode(500);
             }
-
-            if (await _dbContext.Products.AnyAsync(o => o.Categories!.Contains(category)))
-            {
-                return BadRequest("Category cannot be deleted, reference in Product exists.");
-            }
-
-            _dbContext.Categories
-                .Remove(category);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok();
-        }
-
-        private async Task<Category?> GetCategoryById(int id)
-        {
-            return await _dbContext.Categories
-                .Where(x => x.Id == id)
-                .FirstOrDefaultAsync();
         }
     }
 }

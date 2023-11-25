@@ -29,4 +29,21 @@ public static class EntityMapper
         }
         return manufacturer;
     }
+
+    public static Category? MapToCategoryEntity(this CategoryDTO cat, bool create)
+    {
+        var category = new Category
+        {
+            Name = cat.Name,
+        };
+        if (!create)
+        {
+            if (cat.Id == null)
+            {
+                return null;
+            }
+            category.Id = (int)cat.Id;
+        }
+        return category;
+    }
 }

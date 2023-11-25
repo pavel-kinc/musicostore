@@ -5,15 +5,6 @@ namespace WebAPI.Helpers
 {
     public static class DTOMapper
     {
-        public static CategoryDTO MapToCategory(Category a)
-        {
-            return new CategoryDTO
-            {
-                Id = a.Id,
-                Name = a.Name,
-            };
-        }
-
         public static ProductDetailModel? MapToDetailProduct(Product a)
         {
             if (a.Categories == null || a.Manufacturer == null)

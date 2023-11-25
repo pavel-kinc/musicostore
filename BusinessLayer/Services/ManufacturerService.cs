@@ -99,7 +99,7 @@ namespace BusinessLayer.Services
                 return ResponseEnum.NotFound;
             }
 
-            if (_dbContext.Products.Any(p => p.ManufacturerId == manufacturer.Id))
+            if (await _dbContext.Products.AnyAsync(p => p.ManufacturerId == manufacturer.Id))
             {
 
                 return ResponseEnum.BadRequest;

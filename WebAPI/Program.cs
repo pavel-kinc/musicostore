@@ -60,6 +60,7 @@ builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
 });
 
 builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 var app = builder.Build();
 
