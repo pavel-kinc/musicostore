@@ -1,50 +1,104 @@
 ﻿using BusinessLayer.DTOs;
 using DataAccessLayer.Data;
+using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using static BusinessLayer.Mapper.DTOMapper;
+using static BusinessLayer.Mapper.EntityMapper;
+using BusinessLayer.Helpers;
 
 namespace BusinessLayer.Services
 {
     public class ManufacturerService : BaseService, IManufacturerService
     {
-        private readonly SeminarDbContext _dBContext;
+        private readonly SeminarDbContext _dbContext;
         public ManufacturerService(SeminarDbContext dBContext) : base(dBContext)
         {
-            _dBContext = dBContext;
+            _dbContext = dBContext;
         }
 
-        public Task<bool> DoesManufacturerExistAsync(int manufacturerId)
+        public async Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId)
         {
-            throw new NotImplementedException();
+
+            var manufacturer = await _dbContext.Manufacturers
+                .AsNoTracking()
+                .Where(x => x.Id == manufacturerId)
+                .FirstOrDefaultAsync();
+
+            if (manufacturer == null)
+            {
+                return null;
+            }
+
+            return MapToManufacturer(manufacturer);
+
         }
 
-        public Task<ManufacturerDTO> GetManufacturerAsync(int? manufacturerId = null)
+        public async Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null)
         {
-            throw new NotImplementedException();
+
+            IQueryable<Manufacturer> query = _dbContext.Manufacturers;
+            if (manufacturerIds != null)
+            {
+                query = query.Where(a => manufacturerIds.Contains(a.Id));
+            }
+            var manufacturers = await query
+                .Select(a => MapToManufacturer(a))
+                .ToListAsync();
+            return manufacturers;
         }
 
-        public Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null)
+        public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO)
         {
-            throw new NotImplementedException();
+            var manufacturer = manufacturerDTO.MapToManufacturerEntity(true);
+
+            _dbContext.Manufacturers
+                .Add(manufacturer);
+
+            await _dbContext.SaveChangesAsync();
+
+            return MapToManufacturer(manufacturer);
         }
 
-        public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO, bool save = true)
+        public async Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO)
         {
-            throw new NotImplementedException();
+            if (GetManufacturerAsync(manufacturerDTO.Id) == null)
+            {
+                return null;
+            }
+
+            var manufacturer = manufacturerDTO.MapToManufacturerEntity(false);
+
+            _dbContext.Manufacturers
+                .Update(manufacturer);
+
+            await _dbContext.SaveChangesAsync();
+
+            return MapToManufacturer(manufacturer);
         }
 
-        public Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO, bool save = true)
+        public async Task<ResponseEnum> DeleteManufacturerByIdAsync(int manufacturerId)
         {
-            throw new NotImplementedException();
-        }
+            var manufacturer = await _dbContext.Manufacturers
+                .AsNoTracking()
+                .Where(x => x.Id == manufacturerId)
+                .FirstOrDefaultAsync();
 
-        public Task<bool> DeleteManufacturerByIdAsync(int manufacturerId, bool save = true)
-        {
-            throw new NotImplementedException();
+            if (manufacturer == null)
+            {
+                return ResponseEnum.NotFound;
+            }
+
+            if (_dbContext.Products.Any(p => p.ManufacturerId == manufacturer.Id))
+            {
+
+                return ResponseEnum.BadRequest;
+            }
+
+            _dbContext.Manufacturers
+                .Remove(manufacturer);
+
+            await _dbContext.SaveChangesAsync();
+            return ResponseEnum.Ok;
         }
     }
 }

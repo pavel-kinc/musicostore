@@ -3,7 +3,7 @@ using BusinessLayer.DTOs;
 
 namespace BusinessLayer.Mapper;
 
-public class EntityMapper
+public static class EntityMapper
 {
     public static User MapToUser(UserPasswordDTO model)
     {
@@ -12,5 +12,17 @@ public class EntityMapper
             Username = model.Username,
             Password = model.Password,
         };
+    }
+    public static Manufacturer MapToManufacturerEntity(this ManufacturerDTO man, bool create)
+    {
+        var manufacturer = new Manufacturer
+        {
+            Name = man.Name,
+        };
+        if (!create)
+        {
+            manufacturer.Id= man.Id;
+        }
+        return manufacturer;
     }
 }

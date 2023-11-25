@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,16 +10,14 @@ namespace BusinessLayer.Services
 {
     public interface IManufacturerService : IBaseService
     {
-        public Task<bool> DoesManufacturerExistAsync(int manufacturerId);
-
         public Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null);
 
-        public Task<ManufacturerDTO> GetManufacturerAsync(int? manufacturerId = null);
+        public Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId);
 
-        public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO, bool save = true);
+        public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO);
 
-        public Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO, bool save = true);
+        public Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO);
 
-        public Task<bool> DeleteManufacturerByIdAsync(int manufacturerId, bool save = true);
+        public Task<ResponseEnum> DeleteManufacturerByIdAsync(int manufacturerId);
     }
 }

@@ -14,15 +14,6 @@ namespace WebAPI.Helpers
             };
         }
 
-        public static ManufacturerDTO MapToManufacturer(Manufacturer a)
-        {
-            return new ManufacturerDTO
-            {
-                Id = a.Id,
-                Name = a.Name,
-            };
-        }
-
         public static ProductDetailModel? MapToDetailProduct(Product a)
         {
             if (a.Categories == null || a.Manufacturer == null)
