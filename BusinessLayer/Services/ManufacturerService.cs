@@ -51,6 +51,10 @@ namespace BusinessLayer.Services
         {
             var manufacturer = manufacturerDTO.MapToManufacturerEntity(true);
 
+            if (manufacturer == null)
+            {
+                return null;
+            }
             _dbContext.Manufacturers
                 .Add(manufacturer);
 
@@ -61,13 +65,20 @@ namespace BusinessLayer.Services
 
         public async Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO)
         {
-            if (GetManufacturerAsync(manufacturerDTO.Id) == null)
+            if(manufacturerDTO.Id == null)
+            {
+                return null;
+            }
+            if (await GetManufacturerAsync((int)manufacturerDTO.Id) == null)
             {
                 return null;
             }
 
             var manufacturer = manufacturerDTO.MapToManufacturerEntity(false);
-
+            if (manufacturer == null)
+            {
+                return null;
+            }
             _dbContext.Manufacturers
                 .Update(manufacturer);
 

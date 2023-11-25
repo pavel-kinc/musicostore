@@ -13,7 +13,7 @@ public static class EntityMapper
             Password = model.Password,
         };
     }
-    public static Manufacturer MapToManufacturerEntity(this ManufacturerDTO man, bool create)
+    public static Manufacturer? MapToManufacturerEntity(this ManufacturerDTO man, bool create)
     {
         var manufacturer = new Manufacturer
         {
@@ -21,7 +21,11 @@ public static class EntityMapper
         };
         if (!create)
         {
-            manufacturer.Id= man.Id;
+            if (man.Id == null)
+            {
+                return null;
+            }
+            manufacturer.Id= (int)man.Id;
         }
         return manufacturer;
     }
