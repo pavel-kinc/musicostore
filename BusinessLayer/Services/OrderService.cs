@@ -87,7 +87,7 @@ namespace BusinessLayer.Services
             return (MapToOrderDTO(order), ResponseEnum.Ok);
         }
 
-        public async Task<ResponseEnum> DeleteOrderByIdAsync(int orderId)
+        public async Task<ResponseEnum> DeleteOrderAsync(int orderId)
         {
             var order = await _dbContext.Orders
                 .Where(o => o.Id == orderId)

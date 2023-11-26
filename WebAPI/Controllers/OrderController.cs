@@ -16,14 +16,11 @@ namespace WebAPI.Controllers
     [Route("api/[controller]")]
     public class OrderController : ControllerBase
     {
-        // TODO delete
-        private readonly SeminarDbContext _dbContext;
         private readonly IOrderService _orderService;
 
-        public OrderController(IOrderService orderService, SeminarDbContext dbContext)
+        public OrderController(IOrderService orderService)
         {
             _orderService = orderService;
-            _dbContext = dbContext;
         }
 
         [HttpGet]
@@ -79,9 +76,6 @@ namespace WebAPI.Controllers
 
             (var order, var response) = await _orderService.UpdateOrderAsync(orderCreateDTO);
 
-            //return NotFound($"Order not found: id {id} does not exist");
-            //return NotFound($"User not found: id {orderCreateDTO.UserId} does not exist");
-
             return response switch
             {
                 ResponseEnum.Ok => Ok(order),
@@ -100,7 +94,7 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            var response = await _orderService.DeleteOrderByIdAsync(id);
+            var response = await _orderService.DeleteOrderAsync(id);
 
             return response switch
             {
