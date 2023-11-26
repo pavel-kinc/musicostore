@@ -1,5 +1,8 @@
 ﻿using DataAccessLayer.Data;
+using DataAccessLayer.Models;
 using EntityFrameworkCore.Testing.NSubstitute.Helpers;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using TestUtilities.Data;
 
 namespace TestUtilities.MockedObjects
@@ -36,14 +39,6 @@ namespace TestUtilities.MockedObjects
             dbContext.Manufacturers.AddRange(TestDataHelper.GetFakeManufacturers());
 
             dbContext.SaveChanges();
-        }
-
-        public static async Task PrepareDataAsync(SeminarDbContext dbContext)
-        {
-
-            dbContext.Manufacturers.AddRange(TestDataHelper.GetFakeManufacturers());
-
-            await dbContext.SaveChangesAsync();
         }
     }
 }
