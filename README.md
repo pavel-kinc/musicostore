@@ -5,7 +5,7 @@ MusicoStore an electronic commerce platform for a company of the same name, whic
 ## Getting started (using Visual Studio)
 1. Clone the project ```git clone https://gitlab.fi.muni.cz/xkinc/musicostore.git```
 
-2. Check that all NuGet packages are correctly installed.
+2. Check that all NuGet packages are correctly installed. Install Mssql.
 3. Run migrations:
    - Set WebAPI as a startup project.
    - Open Package Manager Console, Set Default Project in PMC to DataAccessLayer.
