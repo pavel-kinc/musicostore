@@ -146,17 +146,5 @@ namespace WebAPI.Controllers
 
             return Ok();
         }
-
-        //}
-
-        //private static User MapToUser(UserDTO model)
-        //{
-
-        //}
-
-        //private static UserDTO MapToUserDTO(User user)
-        //{
-
-        //}
     }
 }
