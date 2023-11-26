@@ -69,4 +69,10 @@ public static class EntityMapper
         }
         return product;
     }
+
+    public static Order? MapToOrderEntity(this OrderCreateDTO orderCreateDTO)
+    {
+        var order = new Order() { UserId = orderCreateDTO.UserId };
+        return order;
+    }
 }

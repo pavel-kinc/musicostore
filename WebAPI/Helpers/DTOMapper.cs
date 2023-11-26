@@ -5,16 +5,6 @@ namespace WebAPI.Helpers
 {
     public static class DTOMapper
     {
-        public static OrderDTO? MapToOrderDTO(Order o)
-        {
-            return new OrderDTO
-            {
-                Id = o.Id,
-                UserId = o.UserId,
-                OrderProducts = o.OrderProducts?.Select(op => MapToOrderProductDTO(op)).ToList(),
-            };
-        }
-
         public static OrderProductDTO MapToOrderProductDTO(OrderProduct orderProduct)
         {
             return new OrderProductDTO
