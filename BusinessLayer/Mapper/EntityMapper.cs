@@ -1,6 +1,5 @@
 ﻿using DataAccessLayer.Models;
 using BusinessLayer.DTOs;
-using Microsoft.EntityFrameworkCore;
 
 namespace BusinessLayer.Mapper;
 
@@ -72,7 +71,17 @@ public static class EntityMapper
 
     public static Order? MapToOrderEntity(this OrderCreateDTO orderCreateDTO)
     {
-        var order = new Order() { UserId = orderCreateDTO.UserId };
-        return order;
+        return new Order() { UserId = orderCreateDTO.UserId };
+    }
+
+    public static OrderProduct MapToOrderProductEntity(this OrderProductCreateDTO orderProductCreateDTO)
+    {
+        return new OrderProduct
+        {
+            OrderId = orderProductCreateDTO.OrderId,
+            ProductId = orderProductCreateDTO.ProductId,
+            ProductPrice = orderProductCreateDTO.ProductPrice,
+            Amount = orderProductCreateDTO.Amount
+        };
     }
 }
