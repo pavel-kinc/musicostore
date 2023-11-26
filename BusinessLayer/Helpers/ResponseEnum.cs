@@ -10,6 +10,7 @@ namespace BusinessLayer.Helpers
     {
         Ok,
         BadRequest,
-        NotFound
+        NotFound,
+        Invalid
     }
 }

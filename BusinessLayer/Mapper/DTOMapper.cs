@@ -23,22 +23,18 @@ namespace BusinessLayer.Mapper
             };
         }
 
-        public static ProductDetailModel? MapToDetailProduct(Product a)
+        public static ProductDetailDTO MapToDetailProduct(Product a)
         {
-            if (a.Categories == null || a.Manufacturer == null)
-            {
-                return null;
-            }
-            return new ProductDetailModel
+            return new ProductDetailDTO
             {
                 Id = a.Id,
                 Name = a.Name,
                 Price = a.Price,
                 Description = a.Description,
-                CategoryIds = a.Categories.Select(pc => pc.Id).ToList(),
-                CategoryNames = a.Categories.Select(pc => pc.Name).ToList(),
-                ManufacturerId = a.Manufacturer.Id,
-                ManufacturerName = a.Manufacturer.Name,
+                CategoryIds = a.Categories != null ? a.Categories.Select(pc => pc.Id).ToList() : new List<int>(),
+                CategoryNames = a.Categories != null ? a.Categories.Select(pc => pc.Name).ToList() : new List<string>(),
+                ManufacturerId = a.Manufacturer != null ? a.Manufacturer.Id: null,
+                ManufacturerName = a.Manufacturer != null ? a.Manufacturer.Name : "",
             };
         }
 

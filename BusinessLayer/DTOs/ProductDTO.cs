@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BusinessLayer.DTOs
 {
-    public class ProductModel
+    public class ProductDTO
     {
         public required string Name { get; set; }
 

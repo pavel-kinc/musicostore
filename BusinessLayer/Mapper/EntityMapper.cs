@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Models;
 using BusinessLayer.DTOs;
+using Microsoft.EntityFrameworkCore;
 
 namespace BusinessLayer.Mapper;
 
@@ -45,5 +46,19 @@ public static class EntityMapper
             category.Id = (int)cat.Id;
         }
         return category;
+    }
+    public static Product? MapToProductEntity(this ProductDTO model)
+    {
+        return new Product()
+        {
+            Name = model.Name,
+            Price = model.Price,
+            Stock = model.Stock,
+            Description = model.Description,
+            IsPublished = model.IsPublished,
+            // if dbcontext could be here, this should be different
+            Categories = new List<Category>(),
+            ManufacturerId = model.ManufacturerId,
+        };
     }
 }
