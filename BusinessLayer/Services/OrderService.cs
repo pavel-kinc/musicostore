@@ -4,7 +4,6 @@ using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Models;
 
 namespace BusinessLayer.Services
 {
