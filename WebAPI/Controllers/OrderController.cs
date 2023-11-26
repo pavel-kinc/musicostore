@@ -1,10 +1,7 @@
-using DataAccessLayer.Data;
-using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.EntityFrameworkCore;
-using WebAPI.Models;
-using static WebAPI.Helpers.DTOMapper;
+using BusinessLayer.Services;
+using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 
 namespace WebAPI.Controllers
 {
@@ -12,42 +9,34 @@ namespace WebAPI.Controllers
     [Route("api/[controller]")]
     public class OrderController : ControllerBase
     {
-        private readonly SeminarDbContext _dbContext;
+        private readonly IOrderService _orderService;
 
-        public OrderController(SeminarDbContext dbContext)
+        public OrderController(IOrderService orderService)
         {
-            _dbContext = dbContext;
+            _orderService = orderService;
         }
 
         [HttpGet]
         [Route("list")]
         public async Task<IActionResult> Read()
         {
-            var order = await _dbContext.Orders
-                .Include(o => o.OrderProducts)
-                .Select(o => MapToOrderDTO(o))
-                .ToListAsync();
+            var orders = await _orderService.GetOrdersAsync();
 
-            if (order == null)
-            {
-                return NotFound("No orders were found.");
-            }
-
-            return Ok(order);
+            return Ok(orders);
         }
 
         [HttpGet]
         [Route("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            var order = await GetOrderById(id);
+            var order = await _orderService.GetOrderAsync(id);
 
             if (order == null)
             {
                 return NotFound("No order was found.");
             }
 
-            return Ok(MapToOrderDTO(order));
+            return Ok(order);
         }
 
         [HttpPost]
@@ -59,50 +48,34 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            if (await IsUserValidAsync(orderCreateDTO) == false)
+            (var order, var response) = await _orderService.CreateOrderAsync(orderCreateDTO);
+
+            return response switch 
             {
-                return NotFound($"User not found: id {orderCreateDTO.UserId} does not exist");
-            }
-
-            var order = new Order() { UserId = orderCreateDTO.UserId };
-
-            _dbContext.Orders
-                .Add(order);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToOrderDTO(order));
+                ResponseEnum.Ok => Ok(order),
+                ResponseEnum.Invalid => ValidationProblem("No such user exists"),
+                _ => BadRequest()
+            };
         }
 
         [HttpPut]
         [Route("{id}/update")]
-        public async Task<IActionResult> Update(int id , OrderCreateDTO orderCreateDTO)
+        public async Task<IActionResult> Update(int id, OrderCreateDTO orderCreateDTO)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var order = await GetOrderById(id);
+            (var order, var response) = await _orderService.UpdateOrderAsync(orderCreateDTO);
 
-            if (order == null)
+            return response switch
             {
-                return NotFound($"Order not found: id {id} does not exist");
-            }
-
-            if (await IsUserValidAsync(orderCreateDTO) == false)
-            {
-                return NotFound($"User not found: id {orderCreateDTO.UserId} does not exist");
-            }
-
-            order.UserId = orderCreateDTO.UserId;
-
-            _dbContext.Orders
-                .Update(order);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToOrderDTO(order));
+                ResponseEnum.Ok => Ok(order),
+                ResponseEnum.NotFound => NotFound("Order not found: id {id} does not exist"),
+                ResponseEnum.Invalid => ValidationProblem("No such user exists"),
+                _ => BadRequest()
+            };
         }
 
         [HttpDelete]
@@ -114,45 +87,15 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            var order = await GetOrderById(id);
+            var response = await _orderService.DeleteOrderAsync(id);
 
-            if (order == null)
+            return response switch
             {
-                return NotFound("No order was found.");
-            }
-
-            try
-            {
-                _dbContext.Orders
-                .Remove(order);
-                await _dbContext.SaveChangesAsync();
-            }
-            catch (DbUpdateException)
-            {
-                return BadRequest("Can't delete this order due to foreign key constraints.");
-            }
-
-            return Ok();
-        }
-
-        private async Task<Order?> GetOrderById(int id)
-        {
-            return await _dbContext.Orders
-                .Where(o => o.Id == id)
-                .FirstOrDefaultAsync();
-        }
-
-        private async Task<bool> IsUserValidAsync(OrderCreateDTO orderCreateDTO)
-        {
-            var user = await _dbContext.Users
-                .Where(u => u.Id == orderCreateDTO.UserId)
-                .FirstOrDefaultAsync();
-
-            if (user == null)
-            {
-                return false;
-            }
-            return true;
+                ResponseEnum.Ok => Ok(),
+                ResponseEnum.NotFound => NotFound("No order was found."),
+                ResponseEnum.BadRequest => BadRequest("Can't delete this order due to foreign key constraints."),
+                _ => BadRequest()
+            } ;
         }
     }
 }

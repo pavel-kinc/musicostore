@@ -38,7 +38,7 @@ namespace BusinessLayer.Mapper
             };
         }
 
-        public static OrderDTO? MapToOrderDTO(Order o)
+        public static OrderDTO MapToOrderDTO(Order o)
         {
             return new OrderDTO
             {
