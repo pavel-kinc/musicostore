@@ -47,9 +47,10 @@ public static class EntityMapper
         }
         return category;
     }
-    public static Product? MapToProductEntity(this ProductDTO model)
+    //perhaps send even old entity and if null, map the old one?
+    public static Product? MapToProductEntity(this ProductDTO model, int? id)
     {
-        return new Product()
+        var product = new Product
         {
             Name = model.Name,
             Price = model.Price,
@@ -60,5 +61,10 @@ public static class EntityMapper
             Categories = new List<Category>(),
             ManufacturerId = model.ManufacturerId,
         };
+        if (id != null)
+        {
+            product.Id = (int)id;
+        }
+        return product;
     }
 }

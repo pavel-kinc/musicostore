@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 using BusinessLayer.Helpers;
+using BusinessLayer.Mapper;
 
 namespace BusinessLayer.Services
 {
@@ -46,8 +47,8 @@ namespace BusinessLayer.Services
         }
 
         public async Task<List<ProductDetailDTO>> GetProductsParamsAsync(
-            string? name, string? description, 
-            double? lowerPrice, double? upperPrice, 
+            string? name, string? description,
+            double? lowerPrice, double? upperPrice,
             string? category, string? manufacturer)
         {
 
@@ -60,13 +61,6 @@ namespace BusinessLayer.Services
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO)
         {
-            var product = productDTO.MapToProductEntity();
-
-            if (product == null)
-            {
-                return (null, ResponseEnum.BadRequest);
-            }
-
             if (await ManufacturerValidAsync(productDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
@@ -77,18 +71,25 @@ namespace BusinessLayer.Services
                 return (null, ResponseEnum.Invalid);
             }
 
+            var product = productDTO.MapToProductEntity(null);
+
+            if (product == null)
+            {
+                return (null, ResponseEnum.BadRequest);
+            }
+
             //in DTO we have only IDs of categories, in DTOs/Mappers should not be dbcontext
-            product.Categories = productDTO.CategoryIds != null ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync(): new List<Category>();
-            
+            product.Categories = productDTO.CategoryIds != null ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+
             _dbContext.Products
                 .Add(product);
 
             await _dbContext.SaveChangesAsync();
 
-            return (MapToDetailProduct(product),ResponseEnum.Ok);
+            return (MapToDetailProduct(product), ResponseEnum.Ok);
         }
 
-        public async Task<(ProductDetailDTO?,ResponseEnum)> UpdateProductAsync(int id,ProductDTO productDTO)
+        public async Task<(ProductDetailDTO?, ResponseEnum)> UpdateProductAsync(int id, ProductDTO productDTO)
         {
             if (await GetProductAsync(id) == null)
             {
@@ -104,10 +105,10 @@ namespace BusinessLayer.Services
                 return (null, ResponseEnum.Invalid);
             }
 
-            var product = productDTO.MapToProductEntity();
+            var product = productDTO.MapToProductEntity(id);
             if (product == null)
             {
-                return (null,ResponseEnum.BadRequest);
+                return (null, ResponseEnum.BadRequest);
             }
             if (product.Categories != null)
             {
@@ -120,7 +121,7 @@ namespace BusinessLayer.Services
 
             await _dbContext.SaveChangesAsync();
 
-            return (MapToDetailProduct(product),ResponseEnum.Ok);
+            return (MapToDetailProduct(product), ResponseEnum.Ok);
         }
 
         public async Task<ResponseEnum> DeleteProductByIdAsync(int productId)
@@ -150,7 +151,7 @@ namespace BusinessLayer.Services
         {
             return await _dbContext.Products
                 .Where(x => x.Id == id)
-                .Where(x=> x.IsPublished)
+                .Where(x => x.IsPublished)
                 .FirstOrDefaultAsync();
         }
 
