@@ -14,6 +14,7 @@ public static class EntityMapper
             Password = model.Password,
         };
     }
+    //not sure if manufacturer update should create new entity
     public static Manufacturer? MapToManufacturerEntity(this ManufacturerDTO man, bool create)
     {
         var manufacturer = new Manufacturer
@@ -31,6 +32,7 @@ public static class EntityMapper
         return manufacturer;
     }
 
+    //not sure if category update should create new entity
     public static Category? MapToCategoryEntity(this CategoryDTO cat, bool create)
     {
         var category = new Category

@@ -91,7 +91,9 @@ namespace BusinessLayer.Services
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> UpdateProductAsync(int id, ProductDTO productDTO)
         {
-            if (await GetProductAsync(id) == null)
+            var product = await GetProductById(id);
+
+            if (product == null)
             {
                 return (null, ResponseEnum.NotFound);
             }
@@ -105,7 +107,7 @@ namespace BusinessLayer.Services
                 return (null, ResponseEnum.Invalid);
             }
 
-            var product = productDTO.MapToProductEntity(id);
+            //var product = productDTO.MapToProductEntity(id);
             if (product == null)
             {
                 return (null, ResponseEnum.BadRequest);
@@ -114,7 +116,14 @@ namespace BusinessLayer.Services
             {
                 product.Categories.Clear();
             }
+            // this is entity to entity, it does not work like category or manufacturer currently
+            product.Name = productDTO.Name;
+            product.Price = productDTO.Price;
+            product.Stock = productDTO.Stock;
+            product.IsPublished = productDTO.IsPublished;
+            product.Description = productDTO.Description;
             product.Categories = productDTO.CategoryIds != null ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+            product.ManufacturerId = productDTO.ManufacturerId;
 
             _dbContext.Products
                 .Update(product);
@@ -152,6 +161,8 @@ namespace BusinessLayer.Services
             return await _dbContext.Products
                 .Where(x => x.Id == id)
                 .Where(x => x.IsPublished)
+                .Include(x => x.Categories)
+                .Include(x => x.Manufacturer)
                 .FirstOrDefaultAsync();
         }
 
