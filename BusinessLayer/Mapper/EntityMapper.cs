@@ -50,17 +50,17 @@ public static class EntityMapper
         return category;
     }
     //perhaps send even old entity and if null, map the old one?
-    public static Product? MapToProductEntity(this ProductDTO model, int? id)
+    public static Product? MapToProductEntity(this ProductDTO model, int? id, List<Category> categories)
     {
+
         var product = new Product
         {
             Name = model.Name,
             Price = model.Price,
             Stock = model.Stock,
             Description = model.Description,
+            Categories = categories,
             IsPublished = model.IsPublished,
-            // if dbcontext could be here, this should be different
-            Categories = new List<Category>(),
             ManufacturerId = model.ManufacturerId,
         };
         if (id != null)

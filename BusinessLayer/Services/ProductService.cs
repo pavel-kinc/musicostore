@@ -71,15 +71,15 @@ namespace BusinessLayer.Services
                 return (null, ResponseEnum.Invalid);
             }
 
-            var product = productDTO.MapToProductEntity(null);
+            var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
+                Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+
+            var product = productDTO.MapToProductEntity(null, categories);
 
             if (product == null)
             {
                 return (null, ResponseEnum.BadRequest);
             }
-
-            //in DTO we have only IDs of categories, in DTOs/Mappers should not be dbcontext
-            product.Categories = productDTO.CategoryIds != null ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
 
             _dbContext.Products
                 .Add(product);
@@ -91,9 +91,8 @@ namespace BusinessLayer.Services
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> UpdateProductAsync(int id, ProductDTO productDTO)
         {
-            var product = await GetProductById(id);
-
-            if (product == null)
+            var entity = await GetProductById(id);
+            if (entity == null)
             {
                 return (null, ResponseEnum.NotFound);
             }
@@ -106,24 +105,26 @@ namespace BusinessLayer.Services
             {
                 return (null, ResponseEnum.Invalid);
             }
+            if (entity.Categories != null)
+            {
+                entity.Categories.Clear();
+            }
+            //to get rid of entity and 2x update, CategoryProduct dbset must be introduced probably
+            _dbContext.Products
+                .Update(entity);
 
-            //var product = productDTO.MapToProductEntity(id);
+            await _dbContext.SaveChangesAsync();
+            _dbContext.ChangeTracker.Clear();
+
+            var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
+                Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+
+            var product = productDTO.MapToProductEntity(id, categories);
+
             if (product == null)
             {
                 return (null, ResponseEnum.BadRequest);
             }
-            if (product.Categories != null)
-            {
-                product.Categories.Clear();
-            }
-            // this is entity to entity, it does not work like category or manufacturer currently
-            product.Name = productDTO.Name;
-            product.Price = productDTO.Price;
-            product.Stock = productDTO.Stock;
-            product.IsPublished = productDTO.IsPublished;
-            product.Description = productDTO.Description;
-            product.Categories = productDTO.CategoryIds != null ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
-            product.ManufacturerId = productDTO.ManufacturerId;
 
             _dbContext.Products
                 .Update(product);
@@ -135,10 +136,7 @@ namespace BusinessLayer.Services
 
         public async Task<ResponseEnum> DeleteProductByIdAsync(int productId)
         {
-            var product = await _dbContext.Products
-                .AsNoTracking()
-                .Where(x => x.Id == productId)
-                .FirstOrDefaultAsync();
+            var product = await GetProductById(productId);
 
             if (product == null)
             {
@@ -149,7 +147,9 @@ namespace BusinessLayer.Services
             {
                 return ResponseEnum.BadRequest;
             }
-
+            //must be here because of FK constraint
+            product.Categories?.Clear();
+            
             _dbContext.Products
                 .Remove(product);
 
