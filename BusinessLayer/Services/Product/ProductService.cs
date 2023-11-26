@@ -1,11 +1,10 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
+using BusinessLayer.Mapper;
 using DataAccessLayer.Data;
 using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
-using static BusinessLayer.Mapper.EntityMapper;
-using BusinessLayer.Helpers;
-using BusinessLayer.Mapper;
 
 namespace BusinessLayer.Services
 {
