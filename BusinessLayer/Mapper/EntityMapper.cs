@@ -6,10 +6,20 @@ namespace BusinessLayer.Mapper;
 
 public static class EntityMapper
 {
-    public static User MapToUser(UserPasswordDTO model)
+    public static User MapToUserEntity(this UserPasswordDTO model)
     {
         return new User
         {
+            Username = model.Username,
+            Password = model.Password,
+        };
+    }
+    
+    public static User MapToUserEntity(this UserPasswordDTO model, int userId)
+    {
+        return new User
+        {
+            Id = userId,
             Username = model.Username,
             Password = model.Password,
         };
