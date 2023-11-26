@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebAPI.Middlewares;
 using BusinessLayer.Services;
+using WebAPI.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -102,6 +103,8 @@ app.UseMiddleware<TokenAuthenticationMiddleware>();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseMiddleware<JsonToXmlMiddleware>();
 
 app.MapControllers();
 

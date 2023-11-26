@@ -22,7 +22,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetCategoryList()
+        public async Task<IActionResult> GetCategoryList(bool? convertToXml = false)
         {
             var categories = await _categoryService.GetCategoriesAsync(null);
 
@@ -31,7 +31,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> GetCategory(int id)
+        public async Task<IActionResult> GetCategory(int id, bool? convertToXml = false)
         {
             var category = await _categoryService.GetCategoryAsync(id);
 
@@ -45,7 +45,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateCategory(CategoryDTO model)
+        public async Task<IActionResult> CreateCategory(CategoryDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -59,7 +59,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("update")]
-        public async Task<IActionResult> UpdateCategory(CategoryDTO model)
+        public async Task<IActionResult> UpdateCategory(CategoryDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {

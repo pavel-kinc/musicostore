@@ -23,7 +23,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetProductList()
+        public async Task<IActionResult> GetProductList(bool? convertToXml = false)
         {
             var products = await _productService.GetProductsAsync(null);
 
@@ -37,7 +37,10 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("fetchByParams")]
-        public async Task<IActionResult> GetProductListByParams(string? name, string? description, double? lowerPrice, double? upperPrice, string? category, string? manufacturer)
+        public async Task<IActionResult> GetProductListByParams(string? name, string? description,
+            double? lowerPrice, double? upperPrice,
+            string? category, string? manufacturer,
+            bool? convertToXml = false)
         {
             var products = await _productService.GetProductsParamsAsync(
                 name, description, lowerPrice, upperPrice, category, manufacturer);
@@ -52,7 +55,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> GetProduct(int id)
+        public async Task<IActionResult> GetProduct(int id, bool? convertToXml = false)
         {
             var product = await _productService.GetProductAsync(id);
 
@@ -66,7 +69,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateProduct(ProductDTO model)
+        public async Task<IActionResult> CreateProduct(ProductDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -88,7 +91,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("{id}/update")]
-        public async Task<IActionResult> UpdateProduct(int id, ProductDTO model)
+        public async Task<IActionResult> UpdateProduct(int id, ProductDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
