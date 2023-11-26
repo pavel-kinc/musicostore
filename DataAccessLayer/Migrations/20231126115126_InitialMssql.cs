@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class InitialMssql : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,10 +17,10 @@ namespace DataAccessLayer.Migrations
                 name: "Categories",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", nullable: false),
-                    Created = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -31,10 +31,10 @@ namespace DataAccessLayer.Migrations
                 name: "Manufacturers",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", nullable: false),
-                    Created = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -45,11 +45,11 @@ namespace DataAccessLayer.Migrations
                 name: "Users",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Username = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
-                    Password = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
-                    Created = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Username = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -60,15 +60,15 @@ namespace DataAccessLayer.Migrations
                 name: "Products",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", nullable: false),
-                    Price = table.Column<double>(type: "REAL", nullable: false),
-                    Description = table.Column<string>(type: "TEXT", nullable: true),
-                    Stock = table.Column<int>(type: "INTEGER", nullable: false),
-                    IsPublished = table.Column<bool>(type: "INTEGER", nullable: false),
-                    ManufacturerId = table.Column<int>(type: "INTEGER", nullable: false),
-                    Created = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Price = table.Column<double>(type: "float", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Stock = table.Column<int>(type: "int", nullable: false),
+                    IsPublished = table.Column<bool>(type: "bit", nullable: false),
+                    ManufacturerId = table.Column<int>(type: "int", nullable: false),
+                    Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -85,10 +85,10 @@ namespace DataAccessLayer.Migrations
                 name: "Orders",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    UserId = table.Column<int>(type: "INTEGER", nullable: false),
-                    Created = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -105,8 +105,8 @@ namespace DataAccessLayer.Migrations
                 name: "CategoryProduct",
                 columns: table => new
                 {
-                    CategoriesId = table.Column<int>(type: "INTEGER", nullable: false),
-                    ProductsId = table.Column<int>(type: "INTEGER", nullable: false)
+                    CategoriesId = table.Column<int>(type: "int", nullable: false),
+                    ProductsId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -129,10 +129,10 @@ namespace DataAccessLayer.Migrations
                 name: "OrderProducts",
                 columns: table => new
                 {
-                    OrderId = table.Column<int>(type: "INTEGER", nullable: false),
-                    ProductId = table.Column<int>(type: "INTEGER", nullable: false),
-                    Amount = table.Column<int>(type: "INTEGER", nullable: false),
-                    ProductPrice = table.Column<double>(type: "REAL", nullable: false)
+                    OrderId = table.Column<int>(type: "int", nullable: false),
+                    ProductId = table.Column<int>(type: "int", nullable: false),
+                    Amount = table.Column<int>(type: "int", nullable: false),
+                    ProductPrice = table.Column<double>(type: "float", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -191,9 +191,9 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(669), 1 },
-                    { 2, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(674), 1 },
-                    { 3, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(676), 2 }
+                    { 1, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2540), 1 },
+                    { 2, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2543), 1 },
+                    { 3, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2545), 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -201,12 +201,12 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "Description", "IsPublished", "ManufacturerId", "Name", "Price", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(681), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
-                    { 2, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(686), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
-                    { 3, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(688), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", true, 3, "YDP-144 Digital Piano", 799.0, 3 },
-                    { 4, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(690), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
-                    { 5, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(692), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
-                    { 6, new DateTime(2023, 11, 22, 14, 25, 58, 133, DateTimeKind.Local).AddTicks(694), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
+                    { 1, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2553), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2558), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2561), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", true, 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2563), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2565), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
+                    { 6, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2568), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
                 });
 
             migrationBuilder.InsertData(

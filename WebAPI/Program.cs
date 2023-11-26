@@ -45,15 +45,36 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var DBNAME = "musico_store.db";
+var mssqlDbName = "Musico-Store-Mssql.db";
 
 var folder = Environment.SpecialFolder.LocalApplicationData;
 var dbPath = Path.Join(Environment.GetFolderPath(folder), DBNAME);
-var dbConnectionString = $"Data Source={dbPath}";
+var sqliteConnectionString = $"Data Source={dbPath}";
+var mssqlConnectionString = $"Server=(localdb)\\mssqllocaldb;Integrated Security=True;MultipleActiveResultSets=True;Database={mssqlDbName};Trusted_Connection=True;";
+
+//for now only mssql works - migrations projects todo
+var useSQLite = false;
 
 builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
 {
+    if (useSQLite)
+    {
+        options
+            .UseSqlite(
+                sqliteConnectionString
+            )
+            ;
+    }
+    else
+    {
+        options
+            .UseSqlServer(
+                mssqlConnectionString
+            )
+            ;
+    }
+
     options
-        .UseSqlite(dbConnectionString)
         .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
         .UseLazyLoadingProxies()
         ;
