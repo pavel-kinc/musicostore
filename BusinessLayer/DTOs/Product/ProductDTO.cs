@@ -1,9 +1,9 @@
 ﻿using DataAccessLayer.Models;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace WebAPI.Models
+namespace BusinessLayer.DTOs
 {
-    public class ProductModel
+    public class ProductDTO
     {
         public required string Name { get; set; }
 

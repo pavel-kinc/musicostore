@@ -1,6 +1,6 @@
-﻿namespace WebAPI.Models
+﻿namespace BusinessLayer.DTOs
 {
-    public class ProductDetailModel
+    public class ProductDetailDTO
     {
 
         public required int Id { get; set; }
@@ -13,7 +13,7 @@
         public IEnumerable<int>? CategoryIds { get; set; }
         public IEnumerable<string>? CategoryNames { get; set; }
 
-        public int ManufacturerId { get; set; }
+        public int? ManufacturerId { get; set; }
 
         public string? ManufacturerName { get; set; }
 
