@@ -40,5 +40,19 @@ namespace TestUtilities.Data
                 },
             };
         }
+
+        public static List<User> GetFakeUsers()
+        {
+            return new List<User>()
+            {
+                new()
+                {
+                    Id = 1,
+                    Username = "Thomas Smith",
+                    Password = "z1im9zhvAtoRHxsJpwHi",
+                    Created = new DateTime(2023, 1, 17),
+                }
+            };
+        }
     }
 }
