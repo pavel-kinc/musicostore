@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace DataAccessLayer.Migrations
+namespace DAL.MSSQL.Migrations.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMssql : Migration
+    public partial class InitialMSSQL : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -191,9 +191,9 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2540), 1 },
-                    { 2, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2543), 1 },
-                    { 3, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2545), 2 }
+                    { 1, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(72), 1 },
+                    { 2, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(76), 1 },
+                    { 3, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(78), 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -201,12 +201,12 @@ namespace DataAccessLayer.Migrations
                 columns: new[] { "Id", "Created", "Description", "IsPublished", "ManufacturerId", "Name", "Price", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2553), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
-                    { 2, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2558), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
-                    { 3, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2561), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", true, 3, "YDP-144 Digital Piano", 799.0, 3 },
-                    { 4, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2563), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
-                    { 5, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2565), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
-                    { 6, new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2568), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
+                    { 1, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(82), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 5 },
+                    { 2, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(91), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 2 },
+                    { 3, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(94), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", true, 3, "YDP-144 Digital Piano", 799.0, 3 },
+                    { 4, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(96), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 4 },
+                    { 5, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(98), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 5 },
+                    { 6, new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(101), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 5 }
                 });
 
             migrationBuilder.InsertData(

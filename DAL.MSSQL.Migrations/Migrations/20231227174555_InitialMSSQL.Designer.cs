@@ -4,20 +4,23 @@ using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace DataAccessLayer.Migrations
+namespace DAL.MSSQL.Migrations.Migrations
 {
     [DbContext(typeof(SeminarDbContext))]
-    partial class SeminarDbContextModelSnapshot : ModelSnapshot
+    [Migration("20231227174555_InitialMSSQL")]
+    partial class InitialMSSQL
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.12")
+                .HasAnnotation("ProductVersion", "7.0.14")
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true)
@@ -200,19 +203,19 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(72),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2543),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(76),
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2545),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(78),
                             UserId = 2
                         });
                 });
@@ -322,7 +325,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2553),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(82),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             IsPublished = true,
                             ManufacturerId = 1,
@@ -333,7 +336,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2558),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(91),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
@@ -344,7 +347,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2561),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(94),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             IsPublished = true,
                             ManufacturerId = 3,
@@ -355,7 +358,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2563),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(96),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             IsPublished = true,
                             ManufacturerId = 4,
@@ -366,7 +369,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2565),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(98),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             IsPublished = true,
                             ManufacturerId = 5,
@@ -377,7 +380,7 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 11, 26, 12, 51, 26, 837, DateTimeKind.Local).AddTicks(2568),
+                            Created = new DateTime(2023, 12, 27, 18, 45, 55, 482, DateTimeKind.Local).AddTicks(101),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             IsPublished = false,
                             ManufacturerId = 2,
