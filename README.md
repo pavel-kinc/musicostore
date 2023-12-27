@@ -7,8 +7,9 @@ MusicoStore an electronic commerce platform for a company of the same name, whic
 2. Check that all NuGet packages are correctly installed.
 3. You can change database in appsettings.json -> ```SQLite``` or ```MSSQL```. If you want to use MSSQL, install it.
 4. Run migrations:
-   - dotnet ef database update -p DAL.MSSQL.Migrations -s WebAPI
-   - dotnet ef database update -p DAL.SQLite.Migrations -s WebAPI
+   - (```dotnet tool install --global dotnet-ef --version 7.*```)
+   - ```dotnet ef database update -p DAL.MSSQL.Migrations -s WebAPI```
+   - ```dotnet ef database update -p DAL.SQLite.Migrations -s WebAPI```
    - or do it through NPM console
 5. Run the project:
    - ```dotnet build```
