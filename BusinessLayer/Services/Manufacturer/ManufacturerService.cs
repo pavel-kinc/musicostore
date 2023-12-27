@@ -37,11 +37,8 @@ namespace BusinessLayer.Services
         {
 
             IQueryable<Manufacturer> query = _dbContext.Manufacturers;
-            if (manufacturerIds != null)
-            {
-                query = query.Where(a => manufacturerIds.Contains(a.Id));
-            }
             var manufacturers = await query
+                .Where(a => manufacturerIds == null || manufacturerIds.Contains(a.Id))
                 .Select(a => MapToManufacturer(a))
                 .ToListAsync();
             return manufacturers;
@@ -65,11 +62,7 @@ namespace BusinessLayer.Services
 
         public async Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO)
         {
-            if(manufacturerDTO.Id == null)
-            {
-                return null;
-            }
-            if (await GetManufacturerAsync((int)manufacturerDTO.Id) == null)
+            if(manufacturerDTO.Id == null || await GetManufacturerAsync((int)manufacturerDTO.Id) == null)
             {
                 return null;
             }

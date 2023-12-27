@@ -34,11 +34,8 @@ namespace BusinessLayer.Services
         {
 
             IQueryable<Category> query = _dbContext.Categories;
-            if (categoryIds != null)
-            {
-                query = query.Where(a => categoryIds.Contains(a.Id));
-            }
             var categories = await query
+                .Where(a => categoryIds == null || categoryIds.Contains(a.Id))
                 .Select(a => MapToCategory(a))
                 .ToListAsync();
             return categories;
@@ -62,11 +59,7 @@ namespace BusinessLayer.Services
 
         public async Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO)
         {
-            if(categoryDTO.Id == null)
-            {
-                return null;
-            }
-            if (await GetCategoryById((int)categoryDTO.Id) == null)
+            if(categoryDTO.Id == null || await GetCategoryById((int)categoryDTO.Id) == null)
             {
                 return null;
             }

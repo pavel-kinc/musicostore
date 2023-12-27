@@ -34,12 +34,9 @@ namespace BusinessLayer.Services
         {
 
             IQueryable<Product> query = _dbContext.Products;
-            if (productIds != null)
-            {
-                query = query.Where(a => productIds.Contains(a.Id));
-            }
             var products = await query
                 .Where(a => a.IsPublished)
+                .Where(a => productIds==null || productIds.Contains(a.Id))
                 .Select(a => MapToDetailProduct(a))
                 .ToListAsync();
             return products;
@@ -60,12 +57,8 @@ namespace BusinessLayer.Services
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO)
         {
-            if (await ManufacturerValidAsync(productDTO) == false)
-            {
-                return (null, ResponseEnum.Invalid);
-            }
-
-            if (await CategoryValidAsync(productDTO) == false)
+            if (await ManufacturerValidAsync(productDTO) == false 
+                || await CategoryValidAsync(productDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
             }
