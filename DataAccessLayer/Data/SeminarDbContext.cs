@@ -17,6 +17,8 @@ namespace DataAccessLayer.Data
         public virtual DbSet<Manufacturer> Manufacturers { get; set; }
         public virtual DbSet<Category> Categories { get; set; }
 
+        public virtual DbSet<LocalIdentityUser> IdentityUsers { get; set; }
+
         public SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options)
         {
         }
