@@ -31,7 +31,7 @@ namespace BusinessLayer.Tests.Services
 
             var result = await _userService.GetUserAsync(userId);
 
-            Assert.True(result != null);
+            Assert.NotNull(result);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace BusinessLayer.Tests.Services
         {
             var result = await _userService.GetUsersAsync();
 
-            Assert.True(result != null);
+            Assert.NotNull(result);
             Assert.Equal(5, result.Count);
         }
 
@@ -50,7 +50,7 @@ namespace BusinessLayer.Tests.Services
 
             var result = await _userService.GetUsersAsync(userIds);
 
-            Assert.True(result != null);
+            Assert.NotNull(result);
             Assert.Equal(userIds.Length, result.Count);
             Assert.All(result, user => Assert.Contains(user.Id, userIds));
         }
@@ -69,7 +69,7 @@ namespace BusinessLayer.Tests.Services
 
             var result = await _userService.CreateUserAsync(userPasswordDTO);
 
-            Assert.True(result != null);
+            Assert.NotNull(result);
             Assert.Equal(username, result.Username);
         }
 
@@ -86,7 +86,7 @@ namespace BusinessLayer.Tests.Services
 
             var result = await _userService.UpdateUserAsync(userId, userDTO);
 
-            Assert.True(result == null);
+            Assert.Null(result);
         }
 
         [Fact]
