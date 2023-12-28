@@ -18,7 +18,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> Read()
+        public async Task<IActionResult> Read(bool? convertToXml = false)
         {
             var orders = await _orderService.GetOrdersAsync();
 
@@ -27,7 +27,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> Get(int id)
+        public async Task<IActionResult> Get(int id, bool? convertToXml = false)
         {
             var order = await _orderService.GetOrderAsync(id);
 
@@ -41,7 +41,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> Create(OrderCreateDTO orderCreateDTO)
+        public async Task<IActionResult> Create(OrderCreateDTO orderCreateDTO, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -60,7 +60,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("{id}/update")]
-        public async Task<IActionResult> Update(int id, OrderCreateDTO orderCreateDTO)
+        public async Task<IActionResult> Update(int id, OrderCreateDTO orderCreateDTO, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -80,7 +80,7 @@ namespace WebAPI.Controllers
 
         [HttpDelete]
         [Route("{id}/delete")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(int id, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
