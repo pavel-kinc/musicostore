@@ -37,6 +37,7 @@ namespace TestUtilities.MockedObjects
         public static void PrepareData(SeminarDbContext dbContext)
         {
             dbContext.Manufacturers.AddRange(TestDataHelper.GetFakeManufacturers());
+            dbContext.Users.AddRange(TestDataHelper.GetFakeUsers());
 
             dbContext.SaveChanges();
         }

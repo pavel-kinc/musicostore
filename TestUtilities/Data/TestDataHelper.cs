@@ -51,7 +51,39 @@ namespace TestUtilities.Data
                     Username = "Thomas Smith",
                     Password = "z1im9zhvAtoRHxsJpwHi",
                     Created = new DateTime(2023, 1, 17),
-                }
+                },
+                new()
+                {
+                    Id = 2,
+                    Username = "EmilyJohnson",
+                    Password = "EmJ2023!#45",
+                    Created = new DateTime(2023, 5, 23),
+                },
+
+                new()
+                {
+                    Id = 3,
+                    Username = "MichaelBrown",
+                    Password = "MiBr!67$2023",
+                    Created = new DateTime(2023, 12, 24),
+                },
+
+                new()
+                {
+                    Id = 4,
+                    Username = "SarahDavis",
+                    Password = "SaDa2023&$53",
+                    Created = new DateTime(2023, 11, 11),
+                },
+
+                new()
+                {
+                    Id = 5,
+                    Username = "KevinMiller",
+                    Password = "KeMi#2023!90",
+                    Created = new DateTime(2022, 7, 27),
+                },
+
             };
         }
     }
