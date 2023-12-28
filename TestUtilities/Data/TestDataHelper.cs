@@ -40,5 +40,42 @@ namespace TestUtilities.Data
                 },
             };
         }
+        
+        public static List<Category> GetFakeCategories()
+        {
+            return new List<Category>()
+            {
+                new Category()
+                {
+                    Id = 1,
+                    Name = "Instruments",
+                    Created = new DateTime(2023, 2, 4),
+                },
+                new Category()
+                {
+                    Id = 2,
+                    Name = "Accessories",
+                    Created = new DateTime(2023, 3, 21),
+                },
+                new Category()
+                {
+                    Id = 3,
+                    Name = "Audio Equipment",
+                    Created = new DateTime(2023, 7, 14),
+                },
+                new Category()
+                {
+                    Id = 4,
+                    Name = "Music & Books",
+                    Created = new DateTime(2023, 3, 27),
+                },
+                new Category()
+                {
+                    Id = 5,
+                    Name = "DJ equipment",
+                    Created = new DateTime(2023, 8, 15),
+                },
+            };
+        }
     }
 }
