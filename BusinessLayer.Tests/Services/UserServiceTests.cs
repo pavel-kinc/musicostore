@@ -104,12 +104,12 @@ namespace BusinessLayer.Tests.Services
             var response = await _userService.DeleteUserByIdAsync(userId);
             Assert.Equal(Helpers.ResponseEnum.Ok, response);
 
-            var deleted_user = await _dbContext.Users
+            var deletedUser = await _dbContext.Users
                 .AsNoTracking()
                 .Where(x => x.Id == userId)
                 .FirstOrDefaultAsync();
 
-            Assert.Null(deleted_user);
+            Assert.Null(deletedUser);
         }
     }
 }

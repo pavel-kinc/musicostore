@@ -152,12 +152,12 @@ namespace BusinessLayer.Tests.Services
             var response = await _productService.DeleteProductByIdAsync(productId);
             Assert.Equal(Helpers.ResponseEnum.Ok, response);
 
-            var deleted_product = await _dbContext.Products
+            var deletedProduct = await _dbContext.Products
                 .AsNoTracking()
                 .Where(x => x.Id == productId)
                 .FirstOrDefaultAsync();
 
-            Assert.Null(deleted_product);
+            Assert.Null(deletedProduct);
         }
     }
 }
