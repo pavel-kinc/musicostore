@@ -112,7 +112,7 @@ public class OrderServiceTests
     {
         var orderCreateDTO = new OrderCreateDTO() { UserId = 10 };
 
-        var result = await _orderService.UpdateOrderAsync(10, orderCreateDTO);
+        var result = await _orderService.UpdateOrderAsync(3, orderCreateDTO);
 
         // Assert
         Assert.Null(result.Item1);

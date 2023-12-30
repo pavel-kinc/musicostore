@@ -40,6 +40,7 @@ namespace TestUtilities.MockedObjects
             dbContext.Manufacturers.AddRange(TestDataHelper.GetFakeManufacturers());
             dbContext.Categories.AddRange(TestDataHelper.GetFakeCategories());
             dbContext.Orders.AddRange(TestDataHelper.GetFakeOrders());
+            dbContext.UserProfiles.AddRange(TestDataHelper.GetFakeUsers());
             
             dbContext.SaveChanges();
         }
