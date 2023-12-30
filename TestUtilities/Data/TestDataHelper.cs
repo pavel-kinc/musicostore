@@ -56,6 +56,19 @@ namespace TestUtilities.Data
                     Id = 2,
                     Name = "Accessories",
                     Created = new DateTime(2023, 3, 21),
+                    Products = new List<Product>()
+                    {
+                        new Product()
+                        {
+                            Id = 1,
+                            Name = "Shure SM7B Cardioid Dynamic Microphone",
+                            Price = 399.0,
+                            Stock = 5,
+                            ManufacturerId = 1,
+                            IsPublished = true,
+                            Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                        },
+                    }
                 },
                 new Category()
                 {
@@ -74,6 +87,53 @@ namespace TestUtilities.Data
                     Id = 5,
                     Name = "DJ equipment",
                     Created = new DateTime(2023, 8, 15),
+                },
+            };
+        }
+        
+        public static List<Order> GetFakeOrders()
+        {
+            return new List<Order>()
+            {
+                new Order()
+                {
+                    Id = 1,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 2,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 3,
+                    UserId = 2,
+                },
+                new Order()
+                {
+                    Id = 4,
+                    UserId = 3,
+                },
+                new Order()
+                {
+                    Id = 5,
+                    UserId = 3,
+                },
+                new Order()
+                {
+                    Id = 6,
+                    UserId = 3,
+                    OrderProducts = new List<OrderProduct>()
+                    {
+                        new OrderProduct()
+                        {
+                            OrderId = 6,
+                            ProductId = 3,
+                            Amount = 3,
+                            ProductPrice = 5.01
+                        },
+                    }
                 },
             };
         }

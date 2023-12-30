@@ -60,14 +60,14 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("{id}/update")]
-        public async Task<IActionResult> Update(int id, OrderCreateDTO orderCreateDTO)
+        public async Task<IActionResult> Update(int orderId, OrderCreateDTO orderCreateDTO)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            (var order, var response) = await _orderService.UpdateOrderAsync(orderCreateDTO);
+            (var order, var response) = await _orderService.UpdateOrderAsync(orderId, orderCreateDTO);
 
             return response switch
             {

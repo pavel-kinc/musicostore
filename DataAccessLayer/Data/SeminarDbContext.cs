@@ -1,11 +1,6 @@
 using DataAccessLayer.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
@@ -62,10 +57,10 @@ namespace DataAccessLayer.Data
                 .WithMany(p => p.OrderProducts)
                 .HasForeignKey(op => op.ProductId);
 
-            modelBuilder.Entity<Order>()
-                .HasMany(order => order.Products)
-                .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>();
+            // modelBuilder.Entity<Order>()
+            //     .HasMany(order => order.Products)
+            //     .WithMany(product => product.Orders)
+            //     .UsingEntity<OrderProduct>();
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)

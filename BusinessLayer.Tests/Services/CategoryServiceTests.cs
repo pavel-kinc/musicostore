@@ -17,7 +17,6 @@ public class CategoryServiceTests
         _dbContextOptions = MockedDBContext.GenerateNewInMemoryDBContextOptons();
         _dbContext = MockedDBContext.CreateFromOptions(_dbContextOptions);
         _categoryService = new CategoryService(_dbContext);
-        Console.WriteLine("a");
     }
     
     [Fact]
@@ -47,6 +46,30 @@ public class CategoryServiceTests
     }
     
     [Fact]
+    public async Task GetCategory_InvalidId_ShouldReturnNull()
+    {
+        int categoryId = 10;
+
+        var result = await _categoryService.GetCategoryAsync(categoryId);
+
+        // Assert
+        Assert.Null(result);
+    }
+    
+    [Fact]
+    public async Task GetCategory_WithProduct_ShouldReturnTrue()
+    {
+        int categoryId = 2;
+
+        var result = await _categoryService.GetCategoryAsync(categoryId);
+
+        // Assert
+
+        Assert.True(result != null);
+        Assert.True(result.Name.Equals("Accessories"));
+    }
+    
+    [Fact]
     public async Task GetCategories_ShouldReturnList()
     {
         var result = await _categoryService.GetCategoriesAsync(null);
@@ -58,9 +81,9 @@ public class CategoryServiceTests
     }
     
     [Fact]
-    public async Task DeleteCategory_ShouldReturnTrue()
+    public async Task DeleteCategory_NoProducts_ShouldReturnTrue()
     {
-        var categoryId = 2;
+        var categoryId = 1;
         var category = await _dbContext.Categories
             .AsNoTracking()
             .Where(x => x.Id == categoryId)
@@ -79,27 +102,16 @@ public class CategoryServiceTests
     }
     
     [Fact]
-    public async Task UpdateCategory_InvalidId()
+    public async Task DeleteCategory_ProductsExist_ShouldReturnBadRequest()
     {
-        var categoryId = 10;
-        string name = "UpdatedCategory";
-
-        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
-        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
-        Assert.True(result == null);
+        int categoryIdWithProducts = 2;
+        
+        var result = await _categoryService.DeleteCategoryByIdAsync(categoryIdWithProducts);
+        
+        // Assert
+        Assert.Equal(Helpers.ResponseEnum.BadRequest, result);
     }
     
-    [Fact]
-    public async Task GetCategory_InvalidId_ShouldReturnNull()
-    {
-        int categoryId = 10;
-
-        var result = await _categoryService.GetCategoryAsync(categoryId);
-
-        // Assert
-        Assert.Null(result);
-    }
-
     [Fact]
     public async Task DeleteCategory_NonExistentId_ShouldReturnNotFound()
     {
@@ -112,15 +124,28 @@ public class CategoryServiceTests
     }
     
     [Fact]
-    public async Task DeleteCategory_ProductsExist_ShouldReturnBadRequest()
+    public async Task UpdateCategory_InvalidId()
     {
-        // Assuming there is a product associated with Category Id 1
-        // int categoryIdWithProducts = 1;
-        //
-        // var result = await _categoryService.DeleteCategoryByIdAsync(categoryIdWithProducts);
-        //
-        // // Assert
-        // Assert.Equal(Helpers.ResponseEnum.BadRequest, result);
-        // TODO
+        var categoryId = 10;
+        string name = "UpdatedCategory";
+
+        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        Assert.Null(result);
+    }
+    
+    [Fact]
+    public async Task UpdateCategory_ValidId_ShouldReturnTrue()
+    {
+        var categoryId = 3;
+        string name = "UpdatedCategory";
+        
+        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        
+        // Assert
+
+        Assert.NotNull(result);
+        Assert.Equal(name, result.Name);
     }
 }

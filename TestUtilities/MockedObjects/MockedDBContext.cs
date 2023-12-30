@@ -15,6 +15,7 @@ namespace TestUtilities.MockedObjects
         {
             var dbContextOptions = new DbContextOptionsBuilder<SeminarDbContext>()
                 .UseInMemoryDatabase(RandomDBName)
+                .EnableSensitiveDataLogging()
                 .Options;
 
             return dbContextOptions;
@@ -38,7 +39,8 @@ namespace TestUtilities.MockedObjects
         {
             dbContext.Manufacturers.AddRange(TestDataHelper.GetFakeManufacturers());
             dbContext.Categories.AddRange(TestDataHelper.GetFakeCategories());
-
+            dbContext.Orders.AddRange(TestDataHelper.GetFakeOrders());
+            
             dbContext.SaveChanges();
         }
     }
