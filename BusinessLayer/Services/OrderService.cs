@@ -71,7 +71,7 @@ namespace BusinessLayer.Services
                 return (null, ResponseEnum.NotFound);
             }
 
-            var aa = _dbContext.Users.ToList();
+            var aa = _dbContext.UserProfiles.ToList();
             var a = await IsUserValidAsync(orderCreateDTO);
 
             if (await IsUserValidAsync(orderCreateDTO) == false)
@@ -116,11 +116,11 @@ namespace BusinessLayer.Services
 
         private async Task<bool> IsUserValidAsync(OrderCreateDTO orderCreateDTO)
         {
-            // var user = await _dbContext.Users
+            // var user = await _dbContext.UserProfiles
             //     .Where(u => u.Id == orderCreateDTO.UserId)
             //     .FirstOrDefaultAsync();
 
-            var a = await _dbContext.Users.ToListAsync();
+            var a = await _dbContext.UserProfiles.ToListAsync();
 
             return false;
         }

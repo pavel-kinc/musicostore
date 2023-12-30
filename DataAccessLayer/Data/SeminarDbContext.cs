@@ -6,7 +6,7 @@ namespace DataAccessLayer.Data
 {
     public class SeminarDbContext : IdentityDbContext
     {
-        public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<User> UserProfiles { get; set; }
         public virtual DbSet<Order> Orders { get; set; }
         public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<OrderProduct> OrderProducts { get; set; }
