@@ -122,7 +122,7 @@ public class OrderServiceTests
     [Fact]
     public async Task DeleteOrder_ExistingId_ShouldReturnOk()
     {
-        int orderId = 1;
+        int orderId = 5;
 
         var result = await _orderService.DeleteOrderAsync(orderId);
 

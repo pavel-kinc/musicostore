@@ -183,5 +183,117 @@ namespace TestUtilities.Data
                 },
             };
         }
+
+        public static List<OrderProduct> GetFakeOrderProducts()
+        {
+            return new List<OrderProduct>()
+            {
+                new OrderProduct()
+                {
+                    OrderId = 1,
+                    ProductId = 1,
+                    Amount = 1,
+                    ProductPrice = 1200,
+                },
+                new OrderProduct()
+                {
+                    OrderId = 1,
+                    ProductId = 2,
+                    Amount = 1,
+                    ProductPrice = 2499.99,
+                },
+                new OrderProduct()
+                {
+                    OrderId = 2,
+                    ProductId = 3,
+                    Amount = 3,
+                    ProductPrice = 1150.0,
+                },
+                new OrderProduct()
+                {
+                    OrderId = 3,
+                    ProductId = 4,
+                    Amount = 1,
+                    ProductPrice = 799.99,
+                },
+                new OrderProduct()
+                {
+                    OrderId = 3,
+                    ProductId = 5,
+                    Amount = 4,
+                    ProductPrice = 1499.99,
+                },
+            };
+        }
+
+        public static List<Product> GetFakeProducts()
+        {
+            return new List<Product>()
+            {
+                new Product()
+                {
+                    Id = 2,
+                    Name = "Fender Stratocaster Electric Guitar",
+                    Price = 1200.0,
+                    Stock = 5,
+                    ManufacturerId = 1, // Fender
+                    IsPublished = true,
+                    Description =
+                        "A classic electric guitar known for its rich tone and versatility in various music genres.",
+                },
+                new Product()
+                {
+                    Id = 3,
+                    Name = "Gibson Les Paul Classic",
+                    Price = 2499.99,
+                    Stock = 2,
+                    ManufacturerId = 2, // Gibson
+                    IsPublished = true,
+                    Description = "Iconic guitar with a timeless design and exceptional sound quality.",
+                },
+                new Product()
+                {
+                    Id = 4,
+                    Name = "Roland RD-88 Stage Piano",
+                    Price = 1150.0,
+                    Stock = 3,
+                    ManufacturerId = 3, // Roland
+                    IsPublished = true,
+                    Description = "Portable stage piano with exceptional performance and professional sound.",
+                },
+                new Product()
+                {
+                    Id = 5,
+                    Name = "Cassio Roadshow 5-Piece Drum Set",
+                    Price = 799.99,
+                    Stock = 4,
+                    ManufacturerId = 5, // Cassio
+                    IsPublished = true,
+                    Description =
+                        "Complete 5-piece drum set for aspiring drummers and professionals alike, offering robust sound and durability.",
+                },
+                new Product()
+                {
+                    Id = 6,
+                    Name = "Gibson SG Standard Electric Guitar",
+                    Price = 1499.99,
+                    Stock = 5,
+                    ManufacturerId = 2, // Gibson
+                    IsPublished = false,
+                    Description = "A legendary guitar known for its distinctive sound and sleek, angular body shape.",
+                },
+                new Product()
+                {
+                    Id = 7,
+                    Name = "Casio Privia PX-S3000 Digital Piano",
+                    Price = 899.99,
+                    Stock = 5,
+                    ManufacturerId = 5, // Casio
+                    IsPublished = true,
+                    Description =
+                        "Slimline design with advanced technology for an authentic piano experience in a digital format.",
+                },
+            };
+        }
     }
 }
