@@ -26,7 +26,6 @@ namespace BusinessLayer.Tests.Services
 
             public ManufacturerServiceTests()
         {
-            
             _dbContextOptions = MockedDBContext.GenerateNewInMemoryDBContextOptons();
             _dbContext = MockedDBContext.CreateFromOptions(_dbContextOptions);
             _manufacturerService = new ManufacturerService(_dbContext);
@@ -41,11 +40,11 @@ namespace BusinessLayer.Tests.Services
 
             // Assert
 
-            Assert.True(result!=null);
+            Assert.NotNull(result);
             Assert.True(result.Name.Equals(name));
         }
         [Fact]
-        public async Task GetManufacturer_ShouldReturnTrue()
+        public async Task GetManufacturer_ShouldReturnObject()
         {
             int manufacturerId = 1;
 
@@ -53,7 +52,7 @@ namespace BusinessLayer.Tests.Services
 
             // Assert
 
-            Assert.True(result != null);
+            Assert.NotNull(result);
             Assert.True(result.Name.Equals("Fender"));
         }
 
@@ -69,36 +68,50 @@ namespace BusinessLayer.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteManufacturer_ShouldReturnTrue()
+        public async Task DeleteManufacturer_ShouldDelete()
         {
-            var man_id = 4;
+            var manId = 4;
             var manufacturer = await _dbContext.Manufacturers
                 .AsNoTracking()
-                .Where(x => x.Id == man_id)
+                .Where(x => x.Id == manId)
                 .FirstOrDefaultAsync();
 
-            Assert.True(manufacturer != null);
+            Assert.NotNull(manufacturer);
 
-            var result = await _manufacturerService.DeleteManufacturerByIdAsync(man_id);
+            var result = await _manufacturerService.DeleteManufacturerByIdAsync(manId);
             Assert.True(result == Helpers.ResponseEnum.Ok);
 
-            var manufacturer_deleted = await _dbContext.Manufacturers
+            var manufacturerDeleted = await _dbContext.Manufacturers
                 .AsNoTracking()
-                .Where(x => x.Id == man_id)
+                .Where(x => x.Id == manId)
                 .FirstOrDefaultAsync();
-            Assert.True(manufacturer_deleted == null);
+            Assert.Null(manufacturerDeleted);
+        }
+
+        [Fact]
+        public async Task UpdateManufacturer_ValidId()
+        {
+            var manId = 4;
+            string name = "UpdatedOne";
+
+            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
+            var manufacturer = updatedManufacturer.MapToManufacturerEntity(false);
+            _dbContext.Manufacturers
+                .Update(manufacturer);
+
+            await _dbContext.SaveChangesAsync();
+            //Assert.True(result == null);
         }
 
         [Fact]
         public async Task UpdateManufacturer_InvalidId()
         {
-            var man_id = 10;
+            var manId = 10;
             string name = "UpdatedOne";
 
-            var updated_manufacturer = new ManufacturerDTO() { Id = man_id, Name = name };
-            var result = await _manufacturerService.UpdateManufacturerAsync(updated_manufacturer);
+            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
+            var result = await _manufacturerService.UpdateManufacturerAsync(updatedManufacturer);
             Assert.True(result == null);
-
         }
     }
 }
