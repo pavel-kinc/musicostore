@@ -44,7 +44,7 @@ namespace BusinessLayer.Tests.Services
             Assert.True(result.Name.Equals(name));
         }
         [Fact]
-        public async Task GetManufacturer_ShouldReturnObject()
+        public async Task GetManufacturer_ShouldReturnManufacturer()
         {
             int manufacturerId = 1;
 
@@ -57,7 +57,7 @@ namespace BusinessLayer.Tests.Services
         }
 
         [Fact]
-        public async Task GetManufacturers_ShouldReturnList()
+        public async Task GetManufacturers_ShouldReturnManufacturerList()
         {
             var result = await _manufacturerService.GetManufacturersAsync(null);
 
@@ -68,7 +68,7 @@ namespace BusinessLayer.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteManufacturer_ShouldDelete()
+        public async Task DeleteManufacturer_ShouldDeleteManufacturer()
         {
             var manId = 4;
             var manufacturer = await _dbContext.Manufacturers
@@ -89,29 +89,29 @@ namespace BusinessLayer.Tests.Services
         }
 
         [Fact]
-        public async Task UpdateManufacturer_ValidId()
+        public async Task UpdateManufacturer_ValidId_ShouldReturnUpdatedManufacturer()
         {
             var manId = 4;
             string name = "UpdatedOne";
 
-            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
-            var manufacturer = updatedManufacturer.MapToManufacturerEntity(false);
-            _dbContext.Manufacturers
-                .Update(manufacturer);
+            Assert.False(await _dbContext.Manufacturers.AnyAsync(a => a.Name.Equals(name)));
 
-            await _dbContext.SaveChangesAsync();
-            //Assert.True(result == null);
+            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
+            var result = await _manufacturerService.UpdateManufacturerAsync(updatedManufacturer);
+            
+            Assert.NotNull(result);
+            Assert.True(result.Name == name);
         }
 
         [Fact]
-        public async Task UpdateManufacturer_InvalidId()
+        public async Task UpdateManufacturer_InvalidIdShouldReturnNull()
         {
             var manId = 10;
             string name = "UpdatedOne";
 
             var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
             var result = await _manufacturerService.UpdateManufacturerAsync(updatedManufacturer);
-            Assert.True(result == null);
+            Assert.Null(result);
         }
     }
 }
