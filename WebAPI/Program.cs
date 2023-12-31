@@ -4,6 +4,7 @@ using Microsoft.OpenApi.Models;
 using WebAPI.Middlewares;
 using BusinessLayer.Services;
 using WebAPI.Middleware;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +45,10 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+IConfigurationRoot configuration = new ConfigurationBuilder()
+    .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+    .AddJsonFile("appsettings.json")
+    .Build();
 
 var DBNAME = "musico_store.db";
 var mssqlDbName = "Musico-Store-Mssql.db";
@@ -53,16 +58,16 @@ var dbPath = Path.Join(Environment.GetFolderPath(folder), DBNAME);
 var sqliteConnectionString = $"Data Source={dbPath}";
 var mssqlConnectionString = $"Server=(localdb)\\mssqllocaldb;Integrated Security=True;MultipleActiveResultSets=True;Database={mssqlDbName};Trusted_Connection=True;";
 
-//for now only mssql works - migrations projects todo
-var useSQLite = false;
+var useSQLite = configuration["DatabaseType"];
 
 builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
 {
-    if (useSQLite)
+    if (useSQLite!.Equals("SQLite"))
     {
         options
             .UseSqlite(
-                sqliteConnectionString
+                sqliteConnectionString,
+                x => x.MigrationsAssembly("DAL.SQLite.Migrations")
             )
             ;
     }
@@ -70,7 +75,8 @@ builder.Services.AddDbContextFactory<SeminarDbContext>(options =>
     {
         options
             .UseSqlServer(
-                mssqlConnectionString
+                mssqlConnectionString,
+                x => x.MigrationsAssembly("DAL.MSSQL.Migrations")
             )
             ;
     }
@@ -87,6 +93,7 @@ builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IOrderProductService, OrderProductService>();
 builder.Services.AddScoped<IUserService, UserService>();
+
 
 var app = builder.Build();
 

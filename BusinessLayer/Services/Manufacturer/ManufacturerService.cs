@@ -19,10 +19,7 @@ namespace BusinessLayer.Services
         public async Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId)
         {
 
-            var manufacturer = await _dbContext.Manufacturers
-                .AsNoTracking()
-                .Where(x => x.Id == manufacturerId)
-                .FirstOrDefaultAsync();
+            var manufacturer = await GetManufacturerEntityAsync(manufacturerId);
 
             if (manufacturer == null)
             {
@@ -30,18 +27,14 @@ namespace BusinessLayer.Services
             }
 
             return MapToManufacturer(manufacturer);
-
         }
 
         public async Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null)
         {
 
             IQueryable<Manufacturer> query = _dbContext.Manufacturers;
-            if (manufacturerIds != null)
-            {
-                query = query.Where(a => manufacturerIds.Contains(a.Id));
-            }
             var manufacturers = await query
+                .Where(a => manufacturerIds == null || manufacturerIds.Contains(a.Id))
                 .Select(a => MapToManufacturer(a))
                 .ToListAsync();
             return manufacturers;
@@ -49,12 +42,8 @@ namespace BusinessLayer.Services
 
         public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO)
         {
-            var manufacturer = manufacturerDTO.MapToManufacturerEntity(true);
+            var manufacturer = manufacturerDTO.MapToManufacturerEntity(null);
 
-            if (manufacturer == null)
-            {
-                return null;
-            }
             _dbContext.Manufacturers
                 .Add(manufacturer);
 
@@ -69,16 +58,15 @@ namespace BusinessLayer.Services
             {
                 return null;
             }
-            if (await GetManufacturerAsync((int)manufacturerDTO.Id) == null)
+            var manEntity = await GetManufacturerEntityAsync((int)manufacturerDTO.Id);
+
+            if (manEntity == null)
             {
                 return null;
             }
 
-            var manufacturer = manufacturerDTO.MapToManufacturerEntity(false);
-            if (manufacturer == null)
-            {
-                return null;
-            }
+            var manufacturer = manufacturerDTO.MapToManufacturerEntity(manEntity);
+
             _dbContext.Manufacturers
                 .Update(manufacturer);
 
@@ -110,6 +98,22 @@ namespace BusinessLayer.Services
 
             await _dbContext.SaveChangesAsync();
             return ResponseEnum.Ok;
+        }
+
+        private async Task<Manufacturer?> GetManufacturerEntityAsync(int manufacturerId)
+        {
+
+            var manufacturer = await _dbContext.Manufacturers
+                .AsNoTracking()
+                .Where(x => x.Id == manufacturerId)
+                .FirstOrDefaultAsync();
+
+            if (manufacturer == null)
+            {
+                return null;
+            }
+
+            return manufacturer;
         }
     }
 }
