@@ -1,6 +1,11 @@
-﻿namespace WebMVC.Models.Category;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace WebMVC.Models.Category;
 
 public class CategoryUpdateViewModel
 {
-    public required string Name { get; set; }
+    public int CategoryId { get; set; }
+
+    [Required(ErrorMessage = "Name is required")]
+    public string Name { get; set; }
 }

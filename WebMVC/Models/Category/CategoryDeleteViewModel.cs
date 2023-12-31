@@ -2,6 +2,7 @@
 
 public class CategoryDeleteViewModel
 {
-    public required int Id { get; set; }
-    public required string Name { get; set; }
+    public int CategoryId { get; set; }
+
+    public string CategoryName { get; set; }
 }
