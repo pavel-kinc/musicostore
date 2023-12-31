@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Folder Include="Models\Account\" />
-    <Folder Include="Models\Product\" />
   </ItemGroup>
 
 </Project>
