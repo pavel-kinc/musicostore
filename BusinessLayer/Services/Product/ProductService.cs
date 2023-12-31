@@ -29,7 +29,7 @@ namespace BusinessLayer.Services
             return MapToDetailProduct(product);
 
         }
-
+            
         public async Task<List<ProductDetailDTO>> GetProductsAsync(int[]? productIds = null)
         {
 
