@@ -60,17 +60,17 @@ namespace BusinessLayer.Services
             return (MapToOrderDTO(order), ResponseEnum.Ok);
         }
 
-        public async Task<(OrderDTO?, ResponseEnum)> UpdateOrderAsync(OrderCreateDTO orderCreateDTO)
+        public async Task<(OrderDTO?, ResponseEnum)> UpdateOrderAsync(int orderId, OrderCreateDTO orderCreateDTO)
         {
             var order = await _dbContext.Orders
-                .Where(o => o.Id == orderCreateDTO.UserId)
+                .Where(o => o.Id == orderId)
                 .FirstOrDefaultAsync();
 
             if (order == null)
             {
                 return (null, ResponseEnum.NotFound);
             }
-
+            
             if (await IsUserValidAsync(orderCreateDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
@@ -113,15 +113,12 @@ namespace BusinessLayer.Services
 
         private async Task<bool> IsUserValidAsync(OrderCreateDTO orderCreateDTO)
         {
-            var user = await _dbContext.Users
+            var user = await _dbContext.UserProfiles
                 .Where(u => u.Id == orderCreateDTO.UserId)
                 .FirstOrDefaultAsync();
 
-            if (user == null)
-            {
-                return false;
-            }
-            return true;
+            return user != null;
         }
+
     }
 }

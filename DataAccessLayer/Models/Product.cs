@@ -12,7 +12,7 @@ public class Product : BaseEntity
     public int ManufacturerId { get; set; }
     [ForeignKey(nameof(ManufacturerId))] 
     public virtual Manufacturer? Manufacturer { get; set; }
-    public virtual IEnumerable<Order>? Orders { get; set; }
+    // public virtual IEnumerable<Order>? Orders { get; set; }
     public virtual ICollection<Category>? Categories { get; set; }
     public virtual ICollection<OrderProduct>? OrderProducts { get; set; }
 }
