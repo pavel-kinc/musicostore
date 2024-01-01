@@ -28,7 +28,7 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task GetProductAsync_ShouldReturnProductDTO()
         {
-            int productId = 6;
+            int productId = 5;
 
             var result = await _productService.GetProductAsync(productId);
 
@@ -49,7 +49,7 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task GetProductAsync_IsNotPublished_ShouldReturnNull()
         {
-            int productId = 5;
+            int productId = 6;
 
             var result = await _productService.GetProductAsync(productId);
 
@@ -63,13 +63,13 @@ namespace BusinessLayer.Tests.Services
 
             Assert.NotNull(result);
             // Only includes IsPublished products
-            Assert.Equal(5, result.Count);
+            Assert.Equal(6, result.Count);
         }
 
         [Fact]
         public async Task GetProductsAsync_WithProductIds_ShouldReturnFilteredList()
         {
-            int[] productIds = { 1, 3, 6 };
+            int[] productIds = { 1, 3, 7 };
             var result = await _productService.GetProductsAsync(productIds);
 
             Assert.NotNull(result);
@@ -87,7 +87,7 @@ namespace BusinessLayer.Tests.Services
             var result = await _productService.GetProductsParamsAsync(name, null, null, upperPrice, null, manufacturer);
 
             Assert.NotNull(result);
-            Assert.Equal(3, result.First().Id);
+            Assert.Equal(4, result.First().Id);
             Assert.Single(result);
         }
 
@@ -140,7 +140,8 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task DeleteProductByIdAsync_ShouldReturnOk()
         {
-            var productId = 1;
+            // this product isn't in any orders  -> can be deleted
+            var productId = 7;
 
             var product = await _dbContext.Products
                 .AsNoTracking()

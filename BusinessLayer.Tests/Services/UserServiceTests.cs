@@ -92,9 +92,10 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task DeleteUserByIdAsync_ShouldReturnOK()
         {
-            var userId = 1;
+            // this user has no orders -> can be deleted
+            var userId = 4;
 
-            var user = await _dbContext.Users
+            var user = await _dbContext.UserProfiles
                 .AsNoTracking()
                 .Where(x => x.Id == userId)
                 .FirstOrDefaultAsync();
@@ -104,7 +105,7 @@ namespace BusinessLayer.Tests.Services
             var response = await _userService.DeleteUserByIdAsync(userId);
             Assert.Equal(Helpers.ResponseEnum.Ok, response);
 
-            var deletedUser = await _dbContext.Users
+            var deletedUser = await _dbContext.UserProfiles
                 .AsNoTracking()
                 .Where(x => x.Id == userId)
                 .FirstOrDefaultAsync();
