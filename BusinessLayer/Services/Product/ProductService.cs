@@ -134,13 +134,7 @@ namespace BusinessLayer.Services
             {
                 return ResponseEnum.NotFound;
             }
-            
-            // TODO delete if changes in Product and Order models remain or revert
-            // if (await _dbContext.Orders.AnyAsync(o => o.Products!.Contains(product)))
-            // {
-            //     return ResponseEnum.BadRequest;
-            // }
-            
+
             if (await _dbContext.Orders.AnyAsync(o => o.OrderProducts!.Any(op => op.ProductId == productId)))
             {
                 return ResponseEnum.BadRequest;

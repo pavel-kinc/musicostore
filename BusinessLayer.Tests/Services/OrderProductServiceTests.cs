@@ -10,14 +10,12 @@ namespace BusinessLayer.Tests.Services;
 
 public class OrderProductServiceTests
 {
-    private readonly ITestOutputHelper _testOutputHelper;
     private DbContextOptions<SeminarDbContext> _dbContextOptions;
     private SeminarDbContext _dbContext;
     private IOrderProductService _orderProductService;
 
-    public OrderProductServiceTests(ITestOutputHelper testOutputHelper)
+    public OrderProductServiceTests()
     {
-        _testOutputHelper = testOutputHelper;
         _dbContextOptions = MockedDBContext.GenerateNewInMemoryDBContextOptons();
         _dbContext = MockedDBContext.CreateFromOptions(_dbContextOptions);
         _orderProductService = new OrderProductService(_dbContext);

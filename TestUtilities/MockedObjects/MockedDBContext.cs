@@ -15,7 +15,6 @@ namespace TestUtilities.MockedObjects
         {
             var dbContextOptions = new DbContextOptionsBuilder<SeminarDbContext>()
                 .UseInMemoryDatabase(RandomDBName)
-                .EnableSensitiveDataLogging()
                 .Options;
 
             return dbContextOptions;

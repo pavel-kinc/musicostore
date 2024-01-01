@@ -57,11 +57,6 @@ namespace DataAccessLayer.Data
                 .WithMany(p => p.OrderProducts)
                 .HasForeignKey(op => op.ProductId);
 
-            // modelBuilder.Entity<Order>()
-            //     .HasMany(order => order.Products)
-            //     .WithMany(product => product.Orders)
-            //     .UsingEntity<OrderProduct>();
-
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)
                 .WithMany(productCategory => productCategory.Products)
