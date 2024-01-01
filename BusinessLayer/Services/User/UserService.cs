@@ -65,11 +65,6 @@ public class UserService : BaseService, IUserService
 
     public async Task<UserResponseDTO?> UpdateUserAsync(int userId, UserPasswordDTO userDTO)
     {
-        if (userId == null)
-        {
-            return null;
-        }
-
         if (await GetUserAsync(userId) == null)
         {
             return null;

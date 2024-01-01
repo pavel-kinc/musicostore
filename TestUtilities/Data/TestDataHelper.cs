@@ -290,8 +290,7 @@ namespace TestUtilities.Data
                     Stock = 5,
                     ManufacturerId = 5, // Casio
                     IsPublished = true,
-                    Description =
-                        "Slimline design with advanced technology for an authentic piano experience in a digital format.",
+                    Description = "Slimline design with advanced technology for an authentic piano experience in a digital format.",
                 },
             };
         }
