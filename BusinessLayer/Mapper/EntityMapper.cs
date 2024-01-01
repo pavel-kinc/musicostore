@@ -24,21 +24,18 @@ public static class EntityMapper
         };
     }
     //not sure if manufacturer update should create new entity
-    public static Manufacturer? MapToManufacturerEntity(this ManufacturerDTO man, bool create)
+    public static Manufacturer MapToManufacturerEntity(this ManufacturerDTO man, Manufacturer? manEntity = null)
     {
-        var manufacturer = new Manufacturer
+        if (manEntity == null)
         {
-            Name = man.Name,
-        };
-        if (!create)
-        {
-            if (man.Id == null)
+            //name is required
+            manEntity = new Manufacturer
             {
-                return null;
-            }
-            manufacturer.Id= (int)man.Id;
+                Name = "",
+            };
         }
-        return manufacturer;
+        manEntity.Name = man.Name;
+        return manEntity;
     }
 
     //not sure if category update should create new entity

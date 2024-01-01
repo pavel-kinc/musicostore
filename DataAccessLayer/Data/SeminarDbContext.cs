@@ -1,21 +1,19 @@
 using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.Data
 {
-    public class SeminarDbContext : DbContext
+    public class SeminarDbContext : IdentityDbContext
     {
-        public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<User> UserProfiles { get; set; }
         public virtual DbSet<Order> Orders { get; set; }
         public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<OrderProduct> OrderProducts { get; set; }
         public virtual DbSet<Manufacturer> Manufacturers { get; set; }
         public virtual DbSet<Category> Categories { get; set; }
+
+        public virtual DbSet<LocalIdentityUser> IdentityUsers { get; set; }
 
         public SeminarDbContext(DbContextOptions<SeminarDbContext> options) : base(options)
         {
@@ -58,11 +56,6 @@ namespace DataAccessLayer.Data
                 .HasOne(op => op.Product)
                 .WithMany(p => p.OrderProducts)
                 .HasForeignKey(op => op.ProductId);
-
-            modelBuilder.Entity<Order>()
-                .HasMany(order => order.Products)
-                .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>();
 
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)

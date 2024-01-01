@@ -41,6 +41,104 @@ namespace TestUtilities.Data
             };
         }
 
+        public static List<Category> GetFakeCategories()
+        {
+            return new List<Category>()
+            {
+                new Category()
+                {
+                    Id = 1,
+                    Name = "Instruments",
+                    Created = new DateTime(2023, 2, 4),
+                },
+                new Category()
+                {
+                    Id = 2,
+                    Name = "Accessories",
+                    Created = new DateTime(2023, 3, 21),
+                    Products = new List<Product>()
+                    {
+                        new Product()
+                        {
+                            Id = 1,
+                            Name = "Shure SM7B Cardioid Dynamic Microphone",
+                            Price = 399.0,
+                            Stock = 5,
+                            ManufacturerId = 1,
+                            IsPublished = true,
+                            Description =
+                                "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                        },
+                    }
+                },
+                new Category()
+                {
+                    Id = 3,
+                    Name = "Audio Equipment",
+                    Created = new DateTime(2023, 7, 14),
+                },
+                new Category()
+                {
+                    Id = 4,
+                    Name = "Music & Books",
+                    Created = new DateTime(2023, 3, 27),
+                },
+                new Category()
+                {
+                    Id = 5,
+                    Name = "DJ equipment",
+                    Created = new DateTime(2023, 8, 15),
+                },
+            };
+        }
+
+        public static List<Order> GetFakeOrders()
+        {
+            return new List<Order>()
+            {
+                new Order()
+                {
+                    Id = 1,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 2,
+                    UserId = 1,
+                },
+                new Order()
+                {
+                    Id = 3,
+                    UserId = 2,
+                },
+                new Order()
+                {
+                    Id = 4,
+                    UserId = 3,
+                },
+                new Order()
+                {
+                    Id = 5,
+                    UserId = 3,
+                },
+                new Order()
+                {
+                    Id = 6,
+                    UserId = 3,
+                    OrderProducts = new List<OrderProduct>()
+                    {
+                        new OrderProduct()
+                        {
+                            OrderId = 6,
+                            ProductId = 3,
+                            Amount = 3,
+                            ProductPrice = 5.01
+                        },
+                    }
+                },
+            };
+        }
+
         public static List<User> GetFakeUsers()
         {
             return new List<User>()
@@ -83,44 +181,47 @@ namespace TestUtilities.Data
                     Password = "KeMi#2023!90",
                     Created = new DateTime(2022, 7, 27),
                 },
-
             };
         }
 
-        public static List<Category> GetFakeCategories()
+        public static List<OrderProduct> GetFakeOrderProducts()
         {
-            return new List<Category>()
+            return new List<OrderProduct>()
             {
-
-                new ()
+                new OrderProduct()
                 {
-                    Id = 1,
-                    Name = "Microphone",
-                    Created = new DateTime(2018, 6, 7),
+                    OrderId = 1,
+                    ProductId = 1,
+                    Amount = 1,
+                    ProductPrice = 1200,
                 },
-                new ()
+                new OrderProduct()
                 {
-                    Id = 2,
-                    Name = "DVD",
-                    Created = new DateTime(2020, 2, 8),
+                    OrderId = 1,
+                    ProductId = 2,
+                    Amount = 1,
+                    ProductPrice = 2499.99,
                 },
-                new ()
+                new OrderProduct()
                 {
-                    Id = 3,
-                    Name = "Instrument",
-                    Created = new DateTime(2014, 8, 4),
+                    OrderId = 2,
+                    ProductId = 3,
+                    Amount = 3,
+                    ProductPrice = 1150.0,
                 },
-                new ()
+                new OrderProduct()
                 {
-                    Id = 4,
-                    Name = "Headphones",
-                    Created = new DateTime(2016, 2, 5),
+                    OrderId = 3,
+                    ProductId = 4,
+                    Amount = 1,
+                    ProductPrice = 799.99,
                 },
-                new ()
+                new OrderProduct()
                 {
-                    Id = 5,
-                    Name = "Vinyl records",
-                    Created = new DateTime(2021, 8, 7),
+                    OrderId = 3,
+                    ProductId = 5,
+                    Amount = 4,
+                    ProductPrice = 1499.99,
                 },
             };
         }
@@ -129,19 +230,20 @@ namespace TestUtilities.Data
         {
             return new List<Product>()
             {
-                new()
+                new Product()
                 {
-                    Id = 1,
+                    Id = 2,
                     Name = "Fender Stratocaster Electric Guitar",
                     Price = 1200.0,
                     Stock = 5,
                     ManufacturerId = 1, // Fender
                     IsPublished = true,
-                    Description = "A classic electric guitar known for its rich tone and versatility in various music genres.",
+                    Description =
+                        "A classic electric guitar known for its rich tone and versatility in various music genres.",
                 },
-                new()
+                new Product()
                 {
-                    Id = 2,
+                    Id = 3,
                     Name = "Gibson Les Paul Classic",
                     Price = 2499.99,
                     Stock = 2,
@@ -149,9 +251,9 @@ namespace TestUtilities.Data
                     IsPublished = true,
                     Description = "Iconic guitar with a timeless design and exceptional sound quality.",
                 },
-                new()
+                new Product()
                 {
-                    Id = 3,
+                    Id = 4,
                     Name = "Roland RD-88 Stage Piano",
                     Price = 1150.0,
                     Stock = 3,
@@ -159,19 +261,20 @@ namespace TestUtilities.Data
                     IsPublished = true,
                     Description = "Portable stage piano with exceptional performance and professional sound.",
                 },
-                new()
-                {
-                    Id = 4,
-                    Name = "Pearl Roadshow 5-Piece Drum Set",
-                    Price = 799.99,
-                    Stock = 4,
-                    ManufacturerId = 4, // Pearl
-                    IsPublished = true,
-                    Description = "Complete 5-piece drum set for aspiring drummers and professionals alike, offering robust sound and durability.",
-                },
-                new()
+                new Product()
                 {
                     Id = 5,
+                    Name = "Cassio Roadshow 5-Piece Drum Set",
+                    Price = 799.99,
+                    Stock = 4,
+                    ManufacturerId = 5, // Cassio
+                    IsPublished = true,
+                    Description =
+                        "Complete 5-piece drum set for aspiring drummers and professionals alike, offering robust sound and durability.",
+                },
+                new Product()
+                {
+                    Id = 6,
                     Name = "Gibson SG Standard Electric Guitar",
                     Price = 1499.99,
                     Stock = 5,
@@ -179,9 +282,9 @@ namespace TestUtilities.Data
                     IsPublished = false,
                     Description = "A legendary guitar known for its distinctive sound and sleek, angular body shape.",
                 },
-                new()
+                new Product()
                 {
-                    Id = 6,
+                    Id = 7,
                     Name = "Casio Privia PX-S3000 Digital Piano",
                     Price = 899.99,
                     Stock = 5,

@@ -67,7 +67,7 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            (var order, var response) = await _orderService.UpdateOrderAsync(orderCreateDTO);
+            (var order, var response) = await _orderService.UpdateOrderAsync(id, orderCreateDTO);
 
             return response switch
             {
