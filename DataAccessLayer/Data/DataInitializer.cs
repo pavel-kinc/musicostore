@@ -13,6 +13,7 @@ namespace DataAccessLayer.Data
             var manufacturers = PrepareManufacturerModels();
             var categories = PrepareCategoriesModels();
             var orderProducts = PrepareOrderProductModels();
+            var categoryProduct = PrepareCategoryProductModels();
 
             modelBuilder.Entity<User>()
                 .HasData(users);
@@ -31,6 +32,9 @@ namespace DataAccessLayer.Data
 
             modelBuilder.Entity<OrderProduct>()
                 .HasData(orderProducts);
+
+            modelBuilder.Entity("CategoryProduct")
+                .HasData(categoryProduct);
         }
 
         private static List<User> PrepareUserModels()
@@ -244,6 +248,19 @@ namespace DataAccessLayer.Data
                     new OrderProduct { OrderId = 3, ProductId = 4, Amount = 1, ProductPrice = 349.99, },
                     new OrderProduct { OrderId = 3, ProductId = 5, Amount = 2, ProductPrice = 24.99, },
                     new OrderProduct { OrderId = 3, ProductId = 1, Amount = 5, ProductPrice = 399.0, }
+                };
+        }
+
+        private static List<object> PrepareCategoryProductModels()
+        {
+            return new List<object>
+                {
+                    new { CategoriesId = 1, ProductsId = 1 },
+                    new { CategoriesId = 2, ProductsId = 2 },
+                    new { CategoriesId = 3, ProductsId = 3 },
+                    new { CategoriesId = 4, ProductsId = 4 },
+                    new { CategoriesId = 5, ProductsId = 5 },
+                    new { CategoriesId = 2, ProductsId = 6 }
                 };
         }
     }

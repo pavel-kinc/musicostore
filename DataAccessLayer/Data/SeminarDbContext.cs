@@ -60,15 +60,7 @@ namespace DataAccessLayer.Data
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)
                 .WithMany(productCategory => productCategory.Products)
-                .UsingEntity(j => j.ToTable("CategoryProduct")
-                .HasData(
-                    new { CategoriesId = 1, ProductsId = 1 },
-                    new { CategoriesId = 2, ProductsId = 2 },
-                    new { CategoriesId = 3, ProductsId = 3 },
-                    new { CategoriesId = 4, ProductsId = 4 },
-                    new { CategoriesId = 5, ProductsId = 5 },
-                    new { CategoriesId = 2, ProductsId = 6 }
-                 ));
+                .UsingEntity(j => j.ToTable("CategoryProduct"));
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             {
