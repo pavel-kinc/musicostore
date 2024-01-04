@@ -3,6 +3,7 @@ using BusinessLayer.Helpers;
 using BusinessLayer.Mapper;
 using DataAccessLayer.Data;
 using DataAccessLayer.Models;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 
@@ -11,6 +12,7 @@ namespace BusinessLayer.Services
     public class ProductService : BaseService, IProductService
     {
         private readonly SeminarDbContext _dbContext;
+
         public ProductService(SeminarDbContext dBContext) : base(dBContext)
         {
             _dbContext = dBContext;
@@ -18,7 +20,6 @@ namespace BusinessLayer.Services
 
         public async Task<ProductDetailDTO?> GetProductAsync(int productId)
         {
-
             var product = await GetProductById(productId);
 
             if (product == null)
@@ -27,19 +28,29 @@ namespace BusinessLayer.Services
             }
 
             return MapToDetailProduct(product);
-
         }
 
-        public async Task<List<ProductDetailDTO>> GetProductsAsync(int[]? productIds = null)
+        public async Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
+            int pageSize = 10, int[]? productIds = null)
         {
-
             IQueryable<Product> query = _dbContext.Products;
+            
+            if (productIds != null && productIds.Any())
+            {
+                query = query
+                    .Where(a => productIds.Contains(a.Id))
+                    .Where(a => a.IsPublished);
+            }
+            
+            int totalCount = await query.CountAsync();
+
+            // Get the paginated list of posts
             var products = await query
-                .Where(a => a.IsPublished)
-                .Where(a => productIds==null || productIds.Contains(a.Id))
-                .Select(a => MapToDetailProduct(a))
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync();
-            return products;
+
+            return (products.Adapt<IList<ProductDetailDTO>>(), totalCount);
         }
 
         public async Task<List<ProductDetailDTO>> GetProductsParamsAsync(
@@ -47,7 +58,6 @@ namespace BusinessLayer.Services
             double? lowerPrice, double? upperPrice,
             string? category, string? manufacturer)
         {
-
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
             var products = await query
                 .Where(a => a.IsPublished == true)
@@ -57,14 +67,15 @@ namespace BusinessLayer.Services
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO)
         {
-            if (await ManufacturerValidAsync(productDTO) == false 
+            if (await ManufacturerValidAsync(productDTO) == false
                 || await CategoryValidAsync(productDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
             }
 
-            var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
-                Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+            var categories = productDTO.CategoryIds != null
+                ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync()
+                : new List<Category>();
 
             var product = productDTO.MapToProductEntity(null, categories);
 
@@ -88,6 +99,7 @@ namespace BusinessLayer.Services
             {
                 return (null, ResponseEnum.NotFound);
             }
+
             if (await ManufacturerValidAsync(productDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
@@ -97,10 +109,12 @@ namespace BusinessLayer.Services
             {
                 return (null, ResponseEnum.Invalid);
             }
+
             if (entity.Categories != null)
             {
                 entity.Categories.Clear();
             }
+
             //to get rid of entity and 2x update, CategoryProduct dbset must be introduced probably
             _dbContext.Products
                 .Update(entity);
@@ -108,8 +122,9 @@ namespace BusinessLayer.Services
             await _dbContext.SaveChangesAsync();
             _dbContext.ChangeTracker.Clear();
 
-            var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
-                Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
+            var categories = productDTO.CategoryIds != null
+                ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync()
+                : new List<Category>();
 
             var product = productDTO.MapToProductEntity(id, categories);
 
@@ -139,15 +154,17 @@ namespace BusinessLayer.Services
             {
                 return ResponseEnum.BadRequest;
             }
+
             //must be here because of FK constraint
             product.Categories?.Clear();
-            
+
             _dbContext.Products
                 .Remove(product);
 
             await _dbContext.SaveChangesAsync();
             return ResponseEnum.Ok;
         }
+
         private async Task<Product?> GetProductById(int id)
         {
             return await _dbContext.Products
@@ -158,7 +175,8 @@ namespace BusinessLayer.Services
                 .FirstOrDefaultAsync();
         }
 
-        private IQueryable<Product> BuildQuery(string? name, string? description, double? lower, double? upper, string? category, string? manufacturer)
+        private IQueryable<Product> BuildQuery(string? name, string? description, double? lower, double? upper,
+            string? category, string? manufacturer)
         {
             IQueryable<Product> query = _dbContext.Products
                 .Include(a => a.Categories)
@@ -171,7 +189,8 @@ namespace BusinessLayer.Services
 
             if (description is not null)
             {
-                query = query.Where(a => a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
+                query = query.Where(a =>
+                    a.Description != null && a.Description.ToLower().Contains(description.ToLower()));
             }
 
             if (lower != null)
@@ -192,8 +211,10 @@ namespace BusinessLayer.Services
 
             if (manufacturer is not null)
             {
-                query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
+                query = query.Where(a =>
+                    a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
             }
+
             return query;
         }
 
@@ -207,6 +228,7 @@ namespace BusinessLayer.Services
             {
                 return false;
             }
+
             return true;
         }
 
@@ -217,6 +239,7 @@ namespace BusinessLayer.Services
             {
                 return false;
             }
+
             var allIds = await _dbContext.Categories
                 .Select(category => category.Id).ToListAsync();
 
