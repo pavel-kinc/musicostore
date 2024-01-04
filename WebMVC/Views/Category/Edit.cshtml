@@ -1,0 +1,13 @@
+﻿@using WebMVC.Models.Category;
+@model CategoryUpdateViewModel
+
+@using (Html.BeginForm("Edit", "Category", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(model => model.Name)
+        @Html.EditorFor(model => model.Name)
+        @Html.ValidationMessageFor(model => model.Name)
+    </div>
+
+    <button type="submit">Update my Category</button>
+}
