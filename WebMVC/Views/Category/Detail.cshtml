@@ -1,0 +1,26 @@
+﻿@using WebMVC.Models.Category;
+@model CategoryDetailViewModel
+
+<div class="col-12">
+    <h2>@Model.Name</h2>
+    <!-- <script>alert('XSS Attack');</script> -->
+</div>
+
+<!-- Products Section -->
+<div class="col-6">
+    <h3>Products</h3>
+    @if (Model.AssociatedProducts != null && Model.AssociatedProducts.Any())
+    {
+        foreach (var product in Model.AssociatedProducts)
+        {
+            <div class="border-bottom mb-2">
+                <p>@product.Name</p>
+                <small>@product.Description</small>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No products in category.</p>
+    }
+</div>
