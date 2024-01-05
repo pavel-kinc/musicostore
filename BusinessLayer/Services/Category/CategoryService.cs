@@ -11,6 +11,7 @@ namespace BusinessLayer.Services
     public class CategoryService : BaseService, ICategoryService
     {
         private readonly SeminarDbContext _dbContext;
+
         public CategoryService(SeminarDbContext dBContext) : base(dBContext)
         {
             _dbContext = dBContext;
@@ -18,7 +19,6 @@ namespace BusinessLayer.Services
 
         public async Task<CategoryDTO?> GetCategoryAsync(int categoryId)
         {
-
             var category = await GetCategoryById(categoryId);
 
             if (category == null)
@@ -27,12 +27,10 @@ namespace BusinessLayer.Services
             }
 
             return MapToCategory(category);
-
         }
 
         public async Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null)
         {
-
             IQueryable<Category> query = _dbContext.Categories;
             var categories = await query
                 .Where(a => categoryIds == null || categoryIds.Contains(a.Id))
@@ -49,6 +47,7 @@ namespace BusinessLayer.Services
             {
                 return null;
             }
+
             _dbContext.Categories
                 .Add(category);
 
@@ -59,22 +58,25 @@ namespace BusinessLayer.Services
 
         public async Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO)
         {
-            if(categoryDTO.Id == null || await GetCategoryById((int)categoryDTO.Id) == null)
+            if (categoryDTO.Id == null)
+            {
+                return null;
+            }
+            
+            var result = await _dbContext.Categories
+                .Where(x => x.Id == categoryDTO.Id)
+                .FirstOrDefaultAsync();
+
+            if (result == null)
             {
                 return null;
             }
 
-            var category = categoryDTO.MapToCategoryEntity(false);
-            if (category == null)
-            {
-                return null;
-            }
-            _dbContext.Categories
-                .Update(category);
+            result.Name = categoryDTO.Name;
 
             await _dbContext.SaveChangesAsync();
 
-            return MapToCategory(category);
+            return MapToCategory(result);
         }
 
         public async Task<ResponseEnum> DeleteCategoryByIdAsync(int categoryId)
@@ -97,6 +99,7 @@ namespace BusinessLayer.Services
             await _dbContext.SaveChangesAsync();
             return ResponseEnum.Ok;
         }
+
         private async Task<Category?> GetCategoryById(int id)
         {
             return await _dbContext.Categories
@@ -105,5 +108,4 @@ namespace BusinessLayer.Services
                 .FirstOrDefaultAsync();
         }
     }
-    
 }

@@ -1,17 +1,12 @@
 using DataAccessLayer.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
     public class SeminarDbContext : IdentityDbContext
     {
-        public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<User> UserProfiles { get; set; }
         public virtual DbSet<Order> Orders { get; set; }
         public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<OrderProduct> OrderProducts { get; set; }
@@ -62,23 +57,10 @@ namespace DataAccessLayer.Data
                 .WithMany(p => p.OrderProducts)
                 .HasForeignKey(op => op.ProductId);
 
-            modelBuilder.Entity<Order>()
-                .HasMany(order => order.Products)
-                .WithMany(product => product.Orders)
-                .UsingEntity<OrderProduct>();
-
             modelBuilder.Entity<Product>()
                 .HasMany(product => product.Categories)
                 .WithMany(productCategory => productCategory.Products)
-                .UsingEntity(j => j.ToTable("CategoryProduct")
-                .HasData(
-                    new { CategoriesId = 1, ProductsId = 1 },
-                    new { CategoriesId = 2, ProductsId = 2 },
-                    new { CategoriesId = 3, ProductsId = 3 },
-                    new { CategoriesId = 4, ProductsId = 4 },
-                    new { CategoriesId = 5, ProductsId = 5 },
-                    new { CategoriesId = 2, ProductsId = 6 }
-                 ));
+                .UsingEntity(j => j.ToTable("CategoryProduct"));
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             {
