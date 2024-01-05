@@ -1,6 +1,8 @@
 ﻿using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Security.Cryptography;
 using WebMVC.Models;
 
@@ -18,8 +20,12 @@ namespace WebMVC.Controllers
             _signInManager = signInManager;
         }
 
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -57,8 +63,13 @@ namespace WebMVC.Controllers
             return View(model);
         }
 
-        public IActionResult Login()
+        public async Task<IActionResult> Login()
         {
+
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -91,6 +102,17 @@ namespace WebMVC.Controllers
         public IActionResult LoginSuccess()
         {
             return View();
+        }
+
+        private async Task<bool> IsUserAuthenticated()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }
