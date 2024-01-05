@@ -9,5 +9,7 @@ public class Order : BaseEntity
     [ForeignKey(nameof(UserId))]
     public virtual User? User { get; set; }
     // public virtual ICollection<Product>? Products { get; set; }
+
+    public virtual OrderStatusEnum Status { get; set; } = OrderStatusEnum.Opened;
     public virtual ICollection<OrderProduct>? OrderProducts { get; set; }
 }

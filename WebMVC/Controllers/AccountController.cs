@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography;
 using WebMVC.Models;
 
 namespace WebMVC.Controllers
@@ -26,7 +27,7 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Password = "shduyvsdusa", Orders=new List<Order>()} };
+                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
                 var result = await _userManager.CreateAsync(user, model.Password);
 
                 if (result.Succeeded)

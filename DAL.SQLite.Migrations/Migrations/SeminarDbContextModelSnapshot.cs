@@ -44,6 +44,11 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             CategoriesId = 2,
+                            ProductsId = 1
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
                             ProductsId = 2
                         },
                         new
@@ -177,6 +182,9 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
@@ -190,19 +198,22 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9266),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5005),
+                            Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9270),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5009),
+                            Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9272),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5011),
+                            Status = 1,
                             UserId = 2
                         });
                 });
@@ -297,6 +308,9 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("REAL");
 
+                    b.Property<int>("PrimaryCategoryId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Stock")
                         .HasColumnType("INTEGER");
 
@@ -310,67 +324,73 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9276),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5015),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
+                            PrimaryCategoryId = 1,
                             Stock = 5
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9282),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5021),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
+                            PrimaryCategoryId = 2,
                             Stock = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9284),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5024),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
+                            PrimaryCategoryId = 3,
                             Stock = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9287),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5026),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
+                            PrimaryCategoryId = 4,
                             Stock = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9289),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5028),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
+                            PrimaryCategoryId = 2,
                             Stock = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 12, 27, 20, 49, 18, 568, DateTimeKind.Local).AddTicks(9292),
+                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5033),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
+                            PrimaryCategoryId = 1,
                             Stock = 5
                         });
                 });
@@ -385,7 +405,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Password")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
@@ -396,7 +415,7 @@ namespace DAL.SQLite.Migrations.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("UserProfiles");
 
                     b.HasData(
                         new
