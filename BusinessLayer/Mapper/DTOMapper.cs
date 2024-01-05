@@ -33,7 +33,7 @@ namespace BusinessLayer.Mapper
                 Description = a.Description,
                 CategoryIds = a.Categories != null ? a.Categories.Select(pc => pc.Id).ToList() : new List<int>(),
                 CategoryNames = a.Categories != null ? a.Categories.Select(pc => pc.Name).ToList() : new List<string>(),
-                ManufacturerId = a.Manufacturer != null ? a.Manufacturer.Id: null,
+                ManufacturerId = a.ManufacturerId,
                 ManufacturerName = a.Manufacturer != null ? a.Manufacturer.Name : "",
             };
         }
