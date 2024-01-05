@@ -161,6 +161,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 1,
                     IsPublished = true,
                     Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                    PrimaryCategoryId = 1,
                 },
                 new Product()
                 {
@@ -171,6 +172,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 2,
                     IsPublished = true,
                     Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
+                    PrimaryCategoryId = 2,
                 },
                 new Product()
                 {
@@ -181,6 +183,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 3,
                     IsPublished = true,
                     Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                    PrimaryCategoryId = 3,
                 },
                 new Product()
                 {
@@ -191,6 +194,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 4,
                     IsPublished = true,
                     Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                    PrimaryCategoryId = 4,
                 },
                 new Product()
                 {
@@ -201,6 +205,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 5,
                     IsPublished = true,
                     Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                    PrimaryCategoryId = 2,
                 },
                 new Product()
                 {
@@ -211,6 +216,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 2,
                     IsPublished = false,
                     Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                    PrimaryCategoryId = 1,
                 },
 
             };
@@ -224,16 +230,19 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     UserId = 1,
+                    Status = OrderStatusEnum.Opened
                 },
                 new Order()
                 {
                     Id = 2,
                     UserId = 1,
+                    Status = OrderStatusEnum.Opened
                 },
                 new Order()
                 {
                     Id = 3,
                     UserId = 2,
+                    Status = OrderStatusEnum.Finished
                 },
             };
         }
@@ -256,6 +265,7 @@ namespace DataAccessLayer.Data
             return new List<object>
                 {
                     new { CategoriesId = 1, ProductsId = 1 },
+                    new { CategoriesId = 2, ProductsId = 1 },
                     new { CategoriesId = 2, ProductsId = 2 },
                     new { CategoriesId = 3, ProductsId = 3 },
                     new { CategoriesId = 4, ProductsId = 4 },

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DAL.MSSQL.Migrations.Migrations
 {
     [DbContext(typeof(SeminarDbContext))]
-    [Migration("20231227195023_IdentityMSSQLMigration")]
-    partial class IdentityMSSQLMigration
+    [Migration("20240105002503_InitialMSSQL")]
+    partial class InitialMSSQL
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -46,6 +46,11 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             CategoriesId = 1,
+                            ProductsId = 1
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
                             ProductsId = 1
                         },
                         new
@@ -190,6 +195,9 @@ namespace DAL.MSSQL.Migrations.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -203,19 +211,22 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2031),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5916),
+                            Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2035),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5920),
+                            Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2037),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5922),
+                            Status = 1,
                             UserId = 2
                         });
                 });
@@ -312,6 +323,9 @@ namespace DAL.MSSQL.Migrations.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("float");
 
+                    b.Property<int>("PrimaryCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Stock")
                         .HasColumnType("int");
 
@@ -325,67 +339,73 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2041),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5925),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
                             Price = 399.0,
+                            PrimaryCategoryId = 1,
                             Stock = 5
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2046),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5932),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
+                            PrimaryCategoryId = 2,
                             Stock = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2049),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5935),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
+                            PrimaryCategoryId = 3,
                             Stock = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2051),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5938),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
+                            PrimaryCategoryId = 4,
                             Stock = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2053),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5940),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
+                            PrimaryCategoryId = 2,
                             Stock = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2023, 12, 27, 20, 50, 23, 393, DateTimeKind.Local).AddTicks(2056),
+                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5944),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
+                            PrimaryCategoryId = 1,
                             Stock = 5
                         });
                 });
@@ -402,7 +422,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Password")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
@@ -413,7 +432,7 @@ namespace DAL.MSSQL.Migrations.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("UserProfiles");
 
                     b.HasData(
                         new

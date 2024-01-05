@@ -12,7 +12,7 @@ namespace DataAccessLayer.Models
         [MinLength(1)] [MaxLength(20)]
         public required string Username { get; set; }
         [MinLength(1)] [MaxLength(20)]
-        public required string Password { get; set; }
+        public string? Password { get; set; }
         public virtual IEnumerable<Order>? Orders { get; set; }
     }
 }
