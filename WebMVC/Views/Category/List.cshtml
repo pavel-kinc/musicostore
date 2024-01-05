@@ -1,0 +1,13 @@
+﻿@using WebMVC.Models.Category;
+@model CategoryListViewModel
+
+@foreach (var category in Model.Categories)
+{
+    <div class="row mb-4">
+        <!-- Category Details -->
+        @{
+            // TODO You should use a summary instead of a detail here in production ;)
+            await Html.RenderPartialAsync("Detail", category);
+        }
+    </div>
+}

@@ -1,0 +1,22 @@
+﻿@using WebMVC.Models.Product;
+@model ProductUpdateViewModel
+
+@using (Html.BeginForm("Edit", "Product", FormMethod.Post))
+{
+    // TODO FINISH
+    <div>
+        @Html.LabelFor(model => model.Name)
+        @Html.EditorFor(model => model.Name)
+        @Html.ValidationMessageFor(model => model.Name)
+        @Html.LabelFor(model => model.Stock)
+        @Html.EditorFor(model => model.Stock)
+        @Html.ValidationMessageFor(model => model.Stock)
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Price)
+        @Html.EditorFor(model => model.Price)
+        @Html.ValidationMessageFor(model => model.Price)
+    </div>
+
+    <button type="submit">Update my product</button>
+}

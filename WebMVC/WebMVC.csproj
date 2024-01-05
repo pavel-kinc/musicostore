@@ -21,4 +21,8 @@
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\Account\" />
+  </ItemGroup>
+
 </Project>
