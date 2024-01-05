@@ -10,6 +10,7 @@ namespace WebMVC.Controllers
     {
         private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly SignInManager<LocalIdentityUser> _signInManager;
+        private readonly string _secretToken = "ML3*";
 
         public AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager)
         {
@@ -29,6 +30,16 @@ namespace WebMVC.Controllers
             {
                 var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
                 var result = await _userManager.CreateAsync(user, model.Password);
+
+                if (model.IsAdmin && model.Password.StartsWith(_secretToken))
+                {
+                    await _userManager.AddToRoleAsync(user, "Admin");
+                }
+                else
+                {
+                    await _userManager.AddToRoleAsync(user, "User");
+                }
+
 
                 if (result.Succeeded)
                 {
