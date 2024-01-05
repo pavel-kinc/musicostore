@@ -18,11 +18,12 @@ namespace WebMVC.Controllers
         private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly IMemoryCache _memoryCache;
 
-        public CategoryController(ICategoryService categoryService, UserManager<LocalIdentityUser> userManager, IMemoryCache memoryCache)
+        public CategoryController(ICategoryService categoryService, UserManager<LocalIdentityUser> userManager,
+            IMemoryCache memoryCache)
         {
             _categoryService = categoryService;
-            _memoryCache = memoryCache;
             _userManager = userManager;
+            _memoryCache = memoryCache;
         }
 
         [HttpGet("list")]
@@ -61,16 +62,14 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    // .SetSlidingExpiration(TimeSpan.FromSeconds(5)); // on each request, expiration will be renewed.
-                    .SetAbsoluteExpiration(TimeSpan.FromSeconds(5)); // will be cached for a fixed time and that is it.
-
+                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedCategory, cacheEntryOptions);
             }
 
             return View(cachedCategory);
         }
-        
+
         [HttpGet("create")]
         public IActionResult Create()
         {
@@ -101,7 +100,7 @@ namespace WebMVC.Controllers
             // It would have been better to redirect to the Update/Detail Page.
             // return RedirectToAction(nameof(Edit), new { id = postResult.PostId });
         }
-        
+
         [HttpGet("edit/{id:int}")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -135,7 +134,7 @@ namespace WebMVC.Controllers
 
             return View(categoryResult.Adapt<CategoryUpdateViewModel>());
         }
-        
+
         [HttpGet("delete/{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -148,7 +147,7 @@ namespace WebMVC.Controllers
 
             return View(category.Adapt<CategoryDeleteViewModel>());
         }
-        
+
         [HttpPost("delete/{id:int}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -170,6 +169,5 @@ namespace WebMVC.Controllers
 
             return RedirectToAction(nameof(List));
         }
-
     }
 }
