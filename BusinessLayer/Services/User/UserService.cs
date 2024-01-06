@@ -32,12 +32,41 @@ public class UserService : BaseService, IUserService
         return MapToUserResponseDTO(user);
     }
 
+    public async Task<UserResponseDTO?> GetIdentityUserAsync(int userId)
+    {
+        var user = await _dbContext.IdentityUsers
+            .AsNoTracking()
+            .Where(x => x.UserId == userId)
+            .FirstOrDefaultAsync();
+
+        if (user == null)
+        {
+            return null;
+        }
+
+        return MapToUserResponseDTO(user);
+    }
+
     public async Task<List<UserResponseDTO>> GetUsersAsync(int[]? userIds = null)
     {
         IQueryable<User> query = _dbContext.UserProfiles;
         if (userIds != null)
         {
             query = query.Where(a => userIds.Contains(a.Id));
+        }
+
+        var users = await query
+            .Select(a => MapToUserResponseDTO(a))
+            .ToListAsync();
+        return users;
+    }
+
+    public async Task<List<UserResponseDTO>> GetIdentityUsersAsync(int[]? userIds = null)
+    {
+        IQueryable<LocalIdentityUser> query = _dbContext.IdentityUsers;
+        if (userIds != null)
+        {
+            query = query.Where(a => userIds.Contains(a.UserId));
         }
 
         var users = await query

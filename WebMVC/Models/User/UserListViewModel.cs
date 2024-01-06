@@ -1,4 +1,4 @@
-﻿namespace WebMVC.Models.Category;
+﻿namespace WebMVC.Models.User;
 
 public class UserListViewModel
 {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebMVC.Models.Category;
+namespace WebMVC.Models.User;
 
 public class UserResetPasswordViewModel
 {

@@ -66,7 +66,11 @@ MapsterConfig.Setup();
 
 // Add Identity
 // This line adds the default identity system configuration for the specified user and role types to the service container.
-builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
+builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>(options =>
+{
+    // Configure other identity options as needed
+    options.User.RequireUniqueEmail = true;
+})
     .AddEntityFrameworkStores<SeminarDbContext>()
     .AddDefaultTokenProviders();
 

@@ -1,12 +1,9 @@
 ﻿using WebMVC.Models.Product;
 
-namespace WebMVC.Models.Category;
+namespace WebMVC.Models.User;
 
 public class UserDetailViewModel
 {
-    public required string Name { get; set; }
-
-    public required string Email { get; set; }
-
-    public List<ProductDetailViewModel>? AssociatedProducts { get; set; }
+    public required int Id { get; set; }
+    public required string Username { get; set; }
 }
