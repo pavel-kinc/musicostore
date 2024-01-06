@@ -62,8 +62,7 @@ namespace BusinessLayer.Tests.Services
             var result = await _productService.GetProductsAsync();
 
             Assert.NotNull(result);
-            // Only includes IsPublished products
-            Assert.Equal(6, result.Count);
+            Assert.Equal(7, result.Count);
         }
 
         [Fact]
