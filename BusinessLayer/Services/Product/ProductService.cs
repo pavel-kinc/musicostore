@@ -66,6 +66,11 @@ namespace BusinessLayer.Services
             var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
                 Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
 
+            if(productDTO.PrimaryCategoryId != null && (productDTO.PrimaryCategoryId < 0 || productDTO.PrimaryCategoryId >= categories.Count))
+            {
+                return (null, ResponseEnum.Invalid);
+            }
+
             var product = productDTO.MapToProductEntity(null, categories);
 
             if (product == null)
@@ -97,21 +102,21 @@ namespace BusinessLayer.Services
             {
                 return (null, ResponseEnum.Invalid);
             }
+
             if (entity.Categories != null)
             {
                 entity.Categories.Clear();
             }
-            //to get rid of entity and 2x update, CategoryProduct dbset must be introduced probably
-            _dbContext.Products
-                .Update(entity);
-
-            await _dbContext.SaveChangesAsync();
-            _dbContext.ChangeTracker.Clear();
 
             var categories = productDTO.CategoryIds != null ? await _dbContext.Categories.
                 Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync() : new List<Category>();
 
-            var product = productDTO.MapToProductEntity(id, categories);
+            if (productDTO.PrimaryCategoryId != null && (productDTO.PrimaryCategoryId < 0 || productDTO.PrimaryCategoryId >= categories.Count))
+            {
+                return (null, ResponseEnum.Invalid);
+            }
+
+            var product = productDTO.MapToProductEntity(entity, categories);
 
             if (product == null)
             {

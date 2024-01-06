@@ -40,7 +40,7 @@ namespace BusinessLayer.Services
             return manufacturers;
         }
 
-        public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO)
+        public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerRequestDTO manufacturerDTO)
         {
             var manufacturer = manufacturerDTO.MapToManufacturerEntity(null);
 
@@ -52,13 +52,9 @@ namespace BusinessLayer.Services
             return MapToManufacturer(manufacturer);
         }
 
-        public async Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO)
+        public async Task<ManufacturerDTO?> UpdateManufacturerAsync(int id, ManufacturerRequestDTO manufacturerDTO)
         {
-            if(manufacturerDTO.Id == null)
-            {
-                return null;
-            }
-            var manEntity = await GetManufacturerEntityAsync((int)manufacturerDTO.Id);
+            var manEntity = await GetManufacturerEntityAsync(id);
 
             if (manEntity == null)
             {

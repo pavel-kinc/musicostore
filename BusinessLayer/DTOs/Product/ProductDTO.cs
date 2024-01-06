@@ -15,5 +15,7 @@ namespace BusinessLayer.DTOs
 
         public int ManufacturerId { get; set; }
 
+        public int? PrimaryCategoryId { get; set; }
+
     }
 }

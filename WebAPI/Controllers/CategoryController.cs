@@ -45,7 +45,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateCategory(CategoryDTO model, bool? convertToXml = false)
+        public async Task<IActionResult> CreateCategory(CategoryRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -58,15 +58,15 @@ namespace WebAPI.Controllers
         }
 
         [HttpPut]
-        [Route("update")]
-        public async Task<IActionResult> UpdateCategory(CategoryDTO model, bool? convertToXml = false)
+        [Route("{id}/update")]
+        public async Task<IActionResult> UpdateCategory(int id, CategoryRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var category = await _categoryService.UpdateCategoryAsync(model);
+            var category = await _categoryService.UpdateCategoryAsync(id,model);
 
             if (category == null)
             {

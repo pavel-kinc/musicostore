@@ -15,8 +15,8 @@ public class Product : BaseEntity
     // public virtual IEnumerable<Order>? Orders { get; set; }
     public virtual ICollection<Category>? Categories { get; set; }
 
-    public int PrimaryCategoryId { get; set; }
-    public virtual Category? PrimaryCategory => Categories?.ElementAtOrDefault(PrimaryCategoryId);
+    public int? PrimaryCategoryId { get; set; }
+    public virtual Category? PrimaryCategory => PrimaryCategoryId != null ? Categories?.ElementAtOrDefault((int)PrimaryCategoryId) : null;
 
     public virtual ICollection<OrderProduct>? OrderProducts { get; set; }
 }

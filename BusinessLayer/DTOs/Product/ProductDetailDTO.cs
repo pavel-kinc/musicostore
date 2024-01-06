@@ -10,12 +10,11 @@
 
         public string? Description { get; set; }
 
-        public IEnumerable<int>? CategoryIds { get; set; }
-        public IEnumerable<string>? CategoryNames { get; set; }
+        public IEnumerable<CategoryDTO>? Categories { get; set; }
 
-        public int? ManufacturerId { get; set; }
+        public CategoryDTO? PrimaryCategory { get; set; }
 
-        public string? ManufacturerName { get; set; }
+        public ManufacturerDTO? Manufacturer { get; set; }
 
     }
 }

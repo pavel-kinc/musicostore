@@ -9,9 +9,9 @@ namespace BusinessLayer.Services
 
         public Task<CategoryDTO?> GetCategoryAsync(int categoryId);
 
-        public Task<CategoryDTO?> CreateCategoryAsync(CategoryDTO categoryDTO);
+        public Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO);
 
-        public Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO);
+        public Task<CategoryDTO?> UpdateCategoryAsync(int id, CategoryRequestDTO categoryDTO);
 
         public Task<ResponseEnum> DeleteCategoryByIdAsync(int categoryId);
     }
