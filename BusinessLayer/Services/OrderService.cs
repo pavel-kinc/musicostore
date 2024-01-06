@@ -4,6 +4,7 @@ using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.Models;
 
 namespace BusinessLayer.Services
 {
@@ -84,6 +85,27 @@ namespace BusinessLayer.Services
             await _dbContext.SaveChangesAsync();
 
             return (MapToOrderDTO(order), ResponseEnum.Ok);
+        }
+
+        public async Task<ResponseEnum> SetStatusOrderAsync(int orderId, OrderStatusEnum status)
+        {
+            var order = await _dbContext.Orders
+                .Where(o => o.Id == orderId)
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+            {
+                return ResponseEnum.NotFound;
+            }
+
+            order.Status = status;
+
+            _dbContext.Orders
+                .Update(order);
+
+            await _dbContext.SaveChangesAsync();
+
+            return ResponseEnum.Ok;
         }
 
         public async Task<ResponseEnum> DeleteOrderAsync(int orderId)

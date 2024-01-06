@@ -130,6 +130,24 @@ namespace BusinessLayer.Services
             return (MapToDetailProduct(product), ResponseEnum.Ok);
         }
 
+        public async Task<ResponseEnum> PublishProductAsync(int id, bool publish)
+        {
+            var entity = await GetProductById(id);
+            if (entity == null)
+            {
+                return (ResponseEnum.NotFound);
+            }
+
+            entity.IsPublished = publish;
+
+            _dbContext.Products
+                .Update(entity);
+
+            await _dbContext.SaveChangesAsync();
+
+            return (ResponseEnum.Ok);
+        }
+
         public async Task<ResponseEnum> DeleteProductByIdAsync(int productId)
         {
             var product = await GetProductById(productId);
