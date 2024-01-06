@@ -19,7 +19,7 @@ public class UserService : BaseService, IUserService
 
     public async Task<UserResponseDTO?> GetUserAsync(int userId)
     {
-        var user = await _dbContext.Users
+        var user = await _dbContext.UserProfiles
             .AsNoTracking()
             .Where(x => x.Id == userId)
             .FirstOrDefaultAsync();
@@ -34,7 +34,7 @@ public class UserService : BaseService, IUserService
 
     public async Task<List<UserResponseDTO>> GetUsersAsync(int[]? userIds = null)
     {
-        IQueryable<User> query = _dbContext.Users;
+        IQueryable<User> query = _dbContext.UserProfiles;
         if (userIds != null)
         {
             query = query.Where(a => userIds.Contains(a.Id));
@@ -55,7 +55,7 @@ public class UserService : BaseService, IUserService
             return null;
         }
 
-        _dbContext.Users
+        _dbContext.UserProfiles
             .Add(user);
 
         await _dbContext.SaveChangesAsync();
@@ -65,11 +65,6 @@ public class UserService : BaseService, IUserService
 
     public async Task<UserResponseDTO?> UpdateUserAsync(int userId, UserPasswordDTO userDTO)
     {
-        if (userId == null)
-        {
-            return null;
-        }
-
         if (await GetUserAsync(userId) == null)
         {
             return null;
@@ -81,7 +76,7 @@ public class UserService : BaseService, IUserService
             return null;
         }
 
-        _dbContext.Users
+        _dbContext.UserProfiles
             .Update(user);
 
         await _dbContext.SaveChangesAsync();
@@ -91,7 +86,7 @@ public class UserService : BaseService, IUserService
 
     public async Task<ResponseEnum> DeleteUserByIdAsync(int userId)
     {
-        var user = await _dbContext.Users
+        var user = await _dbContext.UserProfiles
             .AsNoTracking()
             .Where(x => x.Id == userId)
             .FirstOrDefaultAsync();
@@ -106,7 +101,7 @@ public class UserService : BaseService, IUserService
             return ResponseEnum.BadRequest;
         }
 
-        _dbContext.Users
+        _dbContext.UserProfiles
             .Remove(user);
 
         await _dbContext.SaveChangesAsync();

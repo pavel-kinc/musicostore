@@ -33,15 +33,15 @@ namespace BusinessLayer.Services
         public async Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
             int pageSize = 10, int[]? productIds = null)
         {
-            IQueryable<Product> query = _dbContext.Products;
-            
+            IQueryable<Product> query = _dbContext.Products
+                .Where(a => a.IsPublished);
+
             if (productIds != null && productIds.Any())
             {
                 query = query
-                    .Where(a => productIds.Contains(a.Id))
-                    .Where(a => a.IsPublished);
+                    .Where(a => productIds.Contains(a.Id));
             }
-            
+
             int totalCount = await query.CountAsync();
 
             // Get the paginated list of posts
@@ -150,7 +150,7 @@ namespace BusinessLayer.Services
                 return ResponseEnum.NotFound;
             }
 
-            if (await _dbContext.Orders.AnyAsync(o => o.Products!.Contains(product)))
+            if (await _dbContext.Orders.AnyAsync(o => o.OrderProducts!.Any(op => op.ProductId == productId)))
             {
                 return ResponseEnum.BadRequest;
             }

@@ -18,7 +18,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> Read()
+        public async Task<IActionResult> Read(bool? convertToXml = false)
         {
             var orderProductDTOs = await _orderProductService.GetProductOrdersAsync();
 
@@ -27,7 +27,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("get")]
-        public async Task<IActionResult> Get(int orderId, int productId)
+        public async Task<IActionResult> Get(int orderId, int productId, bool? convertToXml = false)
         {
             var orderProduct = await _orderProductService.GetOrderProductAsync(orderId, productId);
 
@@ -41,7 +41,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> Create(OrderProductCreateDTO orderProductCreateDTO)
+        public async Task<IActionResult> Create(OrderProductCreateDTO orderProductCreateDTO, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -61,7 +61,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("update")]
-        public async Task<IActionResult> Update(int orderId, int productId, OrderProductCreateDTO orderProductCreateDTO)
+        public async Task<IActionResult> Update(int orderId, int productId, OrderProductCreateDTO orderProductCreateDTO, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -81,7 +81,7 @@ namespace WebAPI.Controllers
 
         [HttpDelete]
         [Route("delete")]
-        public async Task<IActionResult> Delete(int orderId, int productId)
+        public async Task<IActionResult> Delete(int orderId, int productId, bool? convertToXml = false)
         {
             var response = await _orderProductService.DeleteOrderProductAsync(orderId, productId);
 

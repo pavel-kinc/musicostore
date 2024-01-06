@@ -18,7 +18,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetUserList()
+        public async Task<IActionResult> GetUserList(bool? convertToXml = false)
         {
             var users = await _userService.GetUsersAsync(null);
             return Ok(users);
@@ -26,7 +26,7 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> GetUser(int id)
+        public async Task<IActionResult> GetUser(int id, bool? convertToXml = false)
         {
             var user = await _userService.GetUserAsync(id);
             if (user == null)
@@ -38,7 +38,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateUser(UserPasswordDTO model)
+        public async Task<IActionResult> CreateUser(UserPasswordDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -52,7 +52,7 @@ namespace WebAPI.Controllers
     
         [HttpPut]
         [Route("update")]
-        public async Task<IActionResult> UpdateUser(int userId, UserPasswordDTO model)
+        public async Task<IActionResult> UpdateUser(int userId, UserPasswordDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -71,7 +71,7 @@ namespace WebAPI.Controllers
 
         [HttpDelete]
         [Route("{id}/delete")]
-        public async Task<IActionResult> Delete([BindRequired] int id)
+        public async Task<IActionResult> Delete([BindRequired] int id, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {

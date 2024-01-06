@@ -2,5 +2,5 @@
 
 public class OrderListViewModel
 {
-
+    public IEnumerable<OrderDetailViewModel> Orders { get; set; }
 }
