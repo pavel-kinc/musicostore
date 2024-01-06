@@ -18,7 +18,7 @@ namespace BusinessLayer.Tests.Services
         private SeminarDbContext _dbContext;
         private IProductService _productService;
 
-        public ProductServiceTests() 
+        public ProductServiceTests()
         {
             _dbContextOptions = MockedDBContext.GenerateNewInMemoryDBContextOptons();
             _dbContext = MockedDBContext.CreateFromOptions(_dbContextOptions);
@@ -59,21 +59,28 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task GetProductsAsync_ShouldReturnList()
         {
-            var result = await _productService.GetProductsAsync();
+            var (result, totalCount) = await _productService.GetProductsAsync();
 
             Assert.NotNull(result);
+<<<<<<< HEAD
             Assert.Equal(7, result.Count);
+=======
+            // Only includes IsPublished products
+            Assert.Equal(6, result.Count);
+            Assert.Equal(totalCount, result.Count);
+>>>>>>> ML-3-MVC-Models-Controllers
         }
 
         [Fact]
         public async Task GetProductsAsync_WithProductIds_ShouldReturnFilteredList()
         {
             int[] productIds = { 1, 3, 7 };
-            var result = await _productService.GetProductsAsync(productIds);
+            var (result, totalCount) = await _productService.GetProductsAsync(1, productIds.Length, productIds);
 
             Assert.NotNull(result);
             Assert.All(result, product => Assert.Contains(product.Id, productIds));
             Assert.Equal(3, result.Count);
+            Assert.Equal(totalCount, result.Count);
         }
 
         [Fact]
@@ -100,7 +107,8 @@ namespace BusinessLayer.Tests.Services
                 Stock = 3,
                 ManufacturerId = 1, // Fender
                 IsPublished = true,
-                Description = "Fender American Ultra Jazz Bass: A top-of-the-line bass guitar offering versatile tones suitable for all music genres, with advanced features for supreme playability and comfort.",
+                Description =
+                    "Fender American Ultra Jazz Bass: A top-of-the-line bass guitar offering versatile tones suitable for all music genres, with advanced features for supreme playability and comfort.",
                 CategoryIds = new[] { 3 },
             };
 
@@ -124,7 +132,8 @@ namespace BusinessLayer.Tests.Services
                 Stock = 5,
                 ManufacturerId = 1, // Fender
                 IsPublished = true,
-                Description = "A classic electric guitar known for its rich tone and versatility in various music genres.",
+                Description =
+                    "A classic electric guitar known for its rich tone and versatility in various music genres.",
                 CategoryIds = new[] { 3 },
             };
 
