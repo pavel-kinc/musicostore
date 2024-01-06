@@ -55,10 +55,9 @@ namespace WebMVC.Controllers
             {
                 return NotFound();
             }
+            ViewBag.Username = user.Username;
 
-            var view = user.Adapt<UserResetPasswordViewModel>();
-
-            return View(view);
+            return View();
         }
 
         [HttpPost("reset/{id:int}")]
@@ -77,10 +76,18 @@ namespace WebMVC.Controllers
                     return BadRequest();
                 }
             }
+            
 
-            var user = await _UserService.GetIdentityUserAsync(id);
+            var userDTO = await _UserService.GetIdentityUserAsync(id);
+            var user = await _userManager.FindByEmailAsync(userDTO.Username);
+            ViewBag.Username = userDTO.Username;
+            var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
 
-            var changePasswordResult = await _userManager.ChangePasswordAsync(await _userManager.FindByEmailAsync(user.Username), model.Password, model.ConfirmPassword);
+            var result = await _userManager.ResetPasswordAsync(user, resetToken, model.Password);
+            if (result.Succeeded)
+            {
+                return RedirectToAction(nameof(HomeController.Index), "Home");
+            }
 
             return View();
         }
