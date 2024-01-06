@@ -34,7 +34,7 @@
                     @if (SignInManager.IsSignedIn(User))
                     {
                         <li>
-                            <a asp-area="" class="nav-link text-dark">Hello @UserManager.GetUserName(User)!</a>
+                            <a asp-area="" class="nav-link text-dark">@UserManager.GetUserName(User)</a>
                         </li>
 
                         var user = await UserManager.GetUserAsync(User);
@@ -60,6 +60,7 @@
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="ListAllOrders">Manage orders</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Manufacturer" asp-action="List">Manage manufacturers</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Category" asp-action="List">Manage categories</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="User" asp-action="List">Manage users</a></li>
                                 </ul>
                             </li>
                         }
