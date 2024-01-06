@@ -33,11 +33,12 @@
 
                     @if (SignInManager.IsSignedIn(User))
                     {
+                        var user = await UserManager.GetUserAsync(User);
                         <li>
-                            <a asp-area="" class="nav-link text-dark">@UserManager.GetUserName(User)</a>
+                                <a asp-area="" asp-controller="User" asp-action="Detail" asp-route-id="@user.UserId" class="nav-link text-dark">@user.UserName</a>
                         </li>
 
-                        var user = await UserManager.GetUserAsync(User);
+                        
                         @if (user != null && (await UserManager.IsInRoleAsync(user, "User")))
                         {
                             // USER PART

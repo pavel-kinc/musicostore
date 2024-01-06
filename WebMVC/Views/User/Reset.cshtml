@@ -15,6 +15,6 @@
         <input asp-for="ConfirmPassword" type="password" />
         <span asp-validation-for="ConfirmPassword"></span>
     </div>
-    <button type="submit">Reset password</button>
+    <button onclick="showConfirmation(event)" type="submit">Reset password</button>
     @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 </form>
