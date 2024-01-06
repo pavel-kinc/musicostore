@@ -46,13 +46,9 @@ namespace BusinessLayer.Services
 
             // Get the paginated list of posts
             var products = await query
-<<<<<<< HEAD
                 .Where(a => productIds==null || productIds.Contains(a.Id))
-                .Select(a => MapToDetailProduct(a))
-=======
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
->>>>>>> ML-3-MVC-Models-Controllers
                 .ToListAsync();
 
             return (products.Adapt<IList<ProductDetailDTO>>(), totalCount);
@@ -124,16 +120,6 @@ namespace BusinessLayer.Services
             {
                 entity.Categories.Clear();
             }
-<<<<<<< HEAD
-=======
-
-            //to get rid of entity and 2x update, CategoryProduct dbset must be introduced probably
-            _dbContext.Products
-                .Update(entity);
-
-            await _dbContext.SaveChangesAsync();
-            _dbContext.ChangeTracker.Clear();
->>>>>>> ML-3-MVC-Models-Controllers
 
             var categories = productDTO.CategoryIds != null
                 ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync()

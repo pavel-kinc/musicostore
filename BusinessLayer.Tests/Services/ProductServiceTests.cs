@@ -62,13 +62,9 @@ namespace BusinessLayer.Tests.Services
             var (result, totalCount) = await _productService.GetProductsAsync();
 
             Assert.NotNull(result);
-<<<<<<< HEAD
-            Assert.Equal(7, result.Count);
-=======
             // Only includes IsPublished products
-            Assert.Equal(6, result.Count);
+            Assert.Equal(7, result.Count);
             Assert.Equal(totalCount, result.Count);
->>>>>>> ML-3-MVC-Models-Controllers
         }
 
         [Fact]

@@ -12,11 +12,6 @@ namespace BusinessLayer.DTOs
         public string? Description { get; set; }
         public IEnumerable<int>? CategoryIds { get; set; }
         public int ManufacturerId { get; set; }
-<<<<<<< HEAD
-
         public int? PrimaryCategoryId { get; set; }
-
-=======
->>>>>>> ML-3-MVC-Models-Controllers
     }
 }
