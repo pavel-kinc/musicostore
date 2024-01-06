@@ -1,10 +1,6 @@
-﻿using DataAccessLayer.Data;
-using DataAccessLayer.Models;
+﻿using BusinessLayer.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using WebAPI.Helpers;
-using WebAPI.Models;
-using static WebAPI.Helpers.DTOMapper;
+using BusinessLayer.DTOs;
 
 namespace WebAPI.Controllers
 {
@@ -12,22 +8,29 @@ namespace WebAPI.Controllers
     [Route("api/[controller]")]
     public class ManufacturerController : ControllerBase
     {
-        private readonly SeminarDbContext _dbContext;
+        private readonly IManufacturerService _manufacturerService;
 
-        public ManufacturerController(SeminarDbContext dbContext)
+        public ManufacturerController(IManufacturerService manufacturerService)
         {
-            _dbContext = dbContext;
+            _manufacturerService = manufacturerService;
         }
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetManufacturerList()
+        public async Task<IActionResult> GetManufacturerList(bool? convertToXml=false)
         {
             //if this is too slow, just select needed columns
             //or select only needed columns into new object
-            var manufacturer = await _dbContext.Manufacturers
-                .Select(a => MapToManufacturer(a))
-                .ToListAsync();
+            var manufacturers = await _manufacturerService.GetManufacturersAsync(null);
+
+            return Ok(manufacturers);
+        }
+
+        [HttpGet]
+        [Route("{id}")]
+        public async Task<IActionResult> GetManufacturer(int id, bool? convertToXml = false)
+        {
+            var manufacturer = await _manufacturerService.GetManufacturerAsync(id);
 
             if (manufacturer == null)
             {
@@ -37,64 +40,37 @@ namespace WebAPI.Controllers
             return Ok(manufacturer);
         }
 
-        [HttpGet]
-        [Route("{id}")]
-        public async Task<IActionResult> GetManufacturer(int id)
-        {
-            var manufacturer = await GetManufacturerById(id);
-
-            if (manufacturer == null)
-            {
-                return NotFound("No Manufacturer was found.");
-            }
-
-            return Ok(MapToManufacturer(manufacturer));
-        }
-
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateManufacturer(ManufacturerDTO model)
+        public async Task<IActionResult> CreateManufacturer(ManufacturerDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var manufacturer = new Manufacturer()
-            {
-                Name = model.Name,
-            };
+            var manufacturer = await _manufacturerService.CreateManufacturerAsync(model);
 
-            _dbContext.Manufacturers
-                .Add(manufacturer);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToManufacturer(manufacturer));
+            return Ok(manufacturer);
         }
 
         [HttpPut]
-        [Route("{id}/update")]
-        public async Task<IActionResult> UpdateManufacturer(int id, ManufacturerDTO model)
+        [Route("update")]
+        public async Task<IActionResult> UpdateManufacturer(ManufacturerDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var manufacturer = await GetManufacturerById(id);
+            var manufacturer = await _manufacturerService.UpdateManufacturerAsync(model);
 
             if (manufacturer == null)
             {
                 return NotFound("No Manufacturer was found.");
             }
 
-            _dbContext.Manufacturers
-                .Update(manufacturer);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok(MapToManufacturer(manufacturer));
+            return Ok(manufacturer);
         }
 
         [HttpDelete]
@@ -106,33 +82,18 @@ namespace WebAPI.Controllers
                 return BadRequest(ModelState);
             }
 
-            var manufacturer = await GetManufacturerById(id);
-
-            if (manufacturer == null)
+            switch (await _manufacturerService.DeleteManufacturerByIdAsync(id))
             {
-                return NotFound("No Manufacturer was found.");
+                case BusinessLayer.Helpers.ResponseEnum.Ok:
+                    return Ok();
+                case BusinessLayer.Helpers.ResponseEnum.BadRequest:
+                    return BadRequest("Manufacturer cannot be deleted, reference in product exists.");
+                case BusinessLayer.Helpers.ResponseEnum.NotFound:
+                    return NotFound("No Manufacturer was found.");
+                default:
+                    return StatusCode(500);
             }
-
-            if (_dbContext.Products.Any(p => p.ManufacturerId == manufacturer.Id))
-            {
-
-                return BadRequest("Manufacturer cannot be deleted, reference in product exists.");
-            }
-
-            _dbContext.Manufacturers
-                .Remove(manufacturer);
-
-            await _dbContext.SaveChangesAsync();
-
-            return Ok();
         }
 
-        private async Task<Manufacturer?> GetManufacturerById(int id)
-        {
-            return await _dbContext.Manufacturers
-                .AsNoTracking()
-                .Where(x => x.Id == id)
-                .FirstOrDefaultAsync();
-        }
     }
 }

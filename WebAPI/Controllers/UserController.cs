@@ -1,112 +1,94 @@
-﻿using DataAccessLayer.Data;
-using static WebAPI.Helpers.DTOMapper;
-using static WebAPI.Helpers.EntityMapper;
+﻿using BusinessLayer.Services;
 using Microsoft.AspNetCore.Mvc;
+using BusinessLayer.DTOs;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.EntityFrameworkCore;
-using WebAPI.Models;
 
 namespace WebAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class UserController : Controller
+    public class UserController : ControllerBase
     {
-        private readonly SeminarDbContext _dBContext;
+        private readonly IUserService _userService;
 
-        public UserController(SeminarDbContext dBContext)
+        public UserController(IUserService userService)
         {
-            _dBContext = dBContext;
+            _userService = userService;
         }
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> Read()
+        public async Task<IActionResult> GetUserList(bool? convertToXml = false)
         {
-            var users = await _dBContext.Users.ToListAsync();
-
-            if (users == null)
-            {
-                return NotFound();
-            }
-
-            List<UserResponseDTO> userResponseDtos = users.Select(user => MapToUserResponseDTO(user)).ToList();
-
-            return Ok(userResponseDtos);
+            var users = await _userService.GetUsersAsync(null);
+            return Ok(users);
         }
 
         [HttpGet]
         [Route("{id}")]
-        public async Task<IActionResult> GetUser(int id)
+        public async Task<IActionResult> GetUser(int id, bool? convertToXml = false)
         {
-            var user = await _dBContext.Users.FindAsync(id);
+            var user = await _userService.GetUserAsync(id);
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User not found");
             }
-
-            UserResponseDTO userResponseDto = MapToUserResponseDTO(user);
-            return Ok(userResponseDto);
+            return Ok(user);
         }
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> Create(UserPasswordDTO model)
-        {
-            var user = MapToUser(model);
-
-            _dBContext.Users.Add(user);
-            await _dBContext.SaveChangesAsync();
-
-            return base.Ok(MapToUserResponseDTO(user));
-        }
-    
-        [HttpPatch]
-        [Route("{id}/update")]
-        public async Task<IActionResult> Update([BindRequired] int id, UserPasswordDTO model)
+        public async Task<IActionResult> CreateUser(UserPasswordDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var user = await _dBContext.Users
-                .Where(a => a.Id == id)
-                .FirstOrDefaultAsync();
+            var user = await _userService.CreateUserAsync(model);
+
+            return Ok(user);
+        }
+    
+        [HttpPut]
+        [Route("update")]
+        public async Task<IActionResult> UpdateUser(int userId, UserPasswordDTO model, bool? convertToXml = false)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var user = await _userService.UpdateUserAsync(userId, model);
 
             if (user == null)
             {
-                return BadRequest();
+                return NotFound("No user was found.");
             }
 
-            user.Username = model.Username;
-            user.Password = model.Password;
-
-            _dBContext.Users
-                .Update(user);
-
-            await _dBContext.SaveChangesAsync();
-
-            return Ok(MapToUserResponseDTO(user));
+            return Ok(user);
         }
 
         [HttpDelete]
         [Route("{id}/delete")]
-        public async Task<IActionResult> Delete([BindRequired] int id)
+        public async Task<IActionResult> Delete([BindRequired] int id, bool? convertToXml = false)
         {
-            var user = await _dBContext.Users
-                .Where(a => a.Id == id)
-                .FirstOrDefaultAsync();
-
-            if (user == null)
+            if (!ModelState.IsValid)
             {
-                return BadRequest();
+                return BadRequest(ModelState);
             }
 
-            // you can also delete some related data here.
-            _dBContext.Users.Remove(user);
-            await _dBContext.SaveChangesAsync();
-            return Ok();
+            switch (await _userService.DeleteUserByIdAsync(id))
+            {
+                case BusinessLayer.Helpers.ResponseEnum.Ok:
+                    return Ok();
+                case BusinessLayer.Helpers.ResponseEnum.BadRequest:
+                    return BadRequest("User cannot be deleted, reference in orders exists.");
+                case BusinessLayer.Helpers.ResponseEnum.NotFound:
+                    return NotFound("No user was found.");
+                default:
+                    return StatusCode(500);
+            }
         }
     }
 }
