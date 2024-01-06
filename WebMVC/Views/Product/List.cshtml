@@ -6,8 +6,7 @@
     <div class="row mb-4">
         <!-- Product Details -->
         @{
-            // TODO You should use a summary instead of a detail here in production ;)
-            await Html.RenderPartialAsync("Detail", product);
+            await Html.RenderPartialAsync("Summary", product);
         }
     </div>
 }

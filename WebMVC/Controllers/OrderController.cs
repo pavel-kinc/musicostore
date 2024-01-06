@@ -23,31 +23,28 @@ namespace WebMVC.Controllers
             _memoryCache = memoryCache;
         }
 
-        [HttpGet("list")]
-        [Authorize(Roles = "Admin")]
+        [HttpGet("/admin/list")]
+        // [Authorize(Roles = "Admin")] TODO UNCOMMENT
         public async Task<IActionResult> ListAllOrders()
+        {
+            return await ListOrders(null);
+        }
+
+        [HttpGet("list/{userId}")]
+        [Authorize(Roles = "User, Admin")]
+        public async Task<IActionResult> ListUserOrders(int userId)
+        {
+            return await ListOrders(userId);
+        }
+
+        private async Task<IActionResult> ListOrders(int? userId)
         {
             var orders = await _orderService.GetOrdersAsync();
 
-            if (!orders.Any())
+            if (userId.HasValue)
             {
-                return NotFound();
+                orders = orders.Where(a => a.UserId == userId.Value).ToList();
             }
-
-            var viewModel = new OrderListViewModel
-            {
-                Orders = orders.Adapt<List<OrderDetailViewModel>>()
-            };
-
-            return View("List", viewModel);
-        }
-
-        [HttpGet("list")]
-        [Authorize(Roles = "user")]
-        public async Task<IActionResult> ListUserOrders(int userId)
-        {
-            var orders = (await _orderService.GetOrdersAsync())
-                .Where(a => a.UserId == userId).ToList();
 
             if (!orders.Any())
             {

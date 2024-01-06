@@ -1,1 +1,12 @@
-﻿
+﻿@using WebMVC.Models.Manufacturer;
+@model ManufacturerListViewModel
+
+@foreach (var manufacturer in Model.Manufacturers)
+{
+    <div class="row mb-4">
+        <!-- Manufacturer Details -->
+        @{
+            await Html.RenderPartialAsync("Summary", manufacturer);
+        }
+    </div>
+}
