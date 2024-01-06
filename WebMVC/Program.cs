@@ -18,7 +18,7 @@ IConfigurationRoot configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json")
     .Build();
 
-var DBNAME = "my_musico_store.db";
+var DBNAME = "musico_store.db";
 var mssqlDbName = "Musico-Store-Mssql.db";
 
 var folder = Environment.SpecialFolder.LocalApplicationData;
