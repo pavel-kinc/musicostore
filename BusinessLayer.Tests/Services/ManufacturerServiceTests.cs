@@ -35,7 +35,7 @@ namespace BusinessLayer.Tests.Services
         public async Task CreateManufacturer_ShouldReturnManufacturer()
         {
             string name = "NewOne";
-            var manufacturer = new ManufacturerDTO() { Name = name };
+            var manufacturer = new ManufacturerRequestDTO() { Name = name };
             var result = await _manufacturerService.CreateManufacturerAsync(manufacturer);
 
             // Assert
@@ -96,8 +96,8 @@ namespace BusinessLayer.Tests.Services
 
             Assert.False(await _dbContext.Manufacturers.AnyAsync(a => a.Name.Equals(name)));
 
-            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
-            var result = await _manufacturerService.UpdateManufacturerAsync(updatedManufacturer);
+            var updatedManufacturer = new ManufacturerRequestDTO() { Name = name };
+            var result = await _manufacturerService.UpdateManufacturerAsync(manId,updatedManufacturer);
             
             Assert.NotNull(result);
             Assert.True(result.Name == name);
@@ -109,8 +109,8 @@ namespace BusinessLayer.Tests.Services
             var manId = 10;
             string name = "UpdatedOne";
 
-            var updatedManufacturer = new ManufacturerDTO() { Id = manId, Name = name };
-            var result = await _manufacturerService.UpdateManufacturerAsync(updatedManufacturer);
+            var updatedManufacturer = new ManufacturerRequestDTO() { Name = name };
+            var result = await _manufacturerService.UpdateManufacturerAsync(manId,updatedManufacturer);
             Assert.Null(result);
         }
     }

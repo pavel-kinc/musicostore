@@ -34,7 +34,7 @@ namespace BusinessLayer.Mapper
                 Description = a.Description,
                 Categories = a.Categories != null ? a.Categories.Select(MapToCategory).ToList() : new List<CategoryDTO>(),
                 Manufacturer = a.Manufacturer != null ? MapToManufacturer(a.Manufacturer) : null,
-                PrimaryCategory = a.PrimaryCategoryId != null && a.Categories != null ? MapToCategory(a.Categories.ToList().ElementAt(0)) : null,
+                PrimaryCategory = a.PrimaryCategoryId != null && a.Categories != null ? MapToCategory(a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId)) : null,
             };
         }
 
