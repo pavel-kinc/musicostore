@@ -10,6 +10,8 @@
 
         public string? Description { get; set; }
 
+        public bool IsPublished { get; set; }
+
         public IEnumerable<CategoryDTO>? Categories { get; set; }
 
         public CategoryDTO? PrimaryCategory { get; set; }

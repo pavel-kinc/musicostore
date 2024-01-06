@@ -32,6 +32,7 @@ namespace BusinessLayer.Mapper
                 Name = a.Name,
                 Price = a.Price,
                 Description = a.Description,
+                IsPublished = a.IsPublished,
                 Categories = a.Categories != null ? a.Categories.Select(MapToCategory).ToList() : new List<CategoryDTO>(),
                 Manufacturer = a.Manufacturer != null ? MapToManufacturer(a.Manufacturer) : null,
                 PrimaryCategory = a.PrimaryCategoryId != null && a.Categories != null ? MapToCategory(a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId)) : null,

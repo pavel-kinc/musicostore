@@ -35,7 +35,6 @@ namespace BusinessLayer.Services
 
             IQueryable<Product> query = _dbContext.Products;
             var products = await query
-                .Where(a => a.IsPublished)
                 .Where(a => productIds==null || productIds.Contains(a.Id))
                 .Select(a => MapToDetailProduct(a))
                 .ToListAsync();
