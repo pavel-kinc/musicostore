@@ -14,8 +14,12 @@ namespace WebMVC.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(bool showPopup = false)
         {
+            if (showPopup)
+            {
+                ViewBag.ShowPopup = true;
+            }
             return View();
         }
 

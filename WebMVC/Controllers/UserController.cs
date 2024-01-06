@@ -86,7 +86,7 @@ namespace WebMVC.Controllers
             var result = await _userManager.ResetPasswordAsync(user, resetToken, model.Password);
             if (result.Succeeded)
             {
-                return RedirectToAction(nameof(HomeController.Index), "Home");
+                return RedirectToAction(nameof(HomeController.Index), "Home", new {showPopup = true});
             }
 
             return View();
