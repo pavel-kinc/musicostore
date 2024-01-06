@@ -158,7 +158,6 @@ namespace BusinessLayer.Services
         {
             return await _dbContext.Products
                 .Where(x => x.Id == id)
-                .Where(x => x.IsPublished)
                 .Include(x => x.Categories)
                 .Include(x => x.Manufacturer)
                 .FirstOrDefaultAsync();
