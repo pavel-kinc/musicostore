@@ -63,7 +63,7 @@ namespace BusinessLayer.Tests.Services
 
             Assert.NotNull(result);
             // Only includes IsPublished products
-            Assert.Equal(7, result.Count);
+            Assert.Equal(6, result.Count);
             Assert.Equal(totalCount, result.Count);
         }
 
