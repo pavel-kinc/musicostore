@@ -7,6 +7,7 @@ using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models;
 using WebMVC.Models.Category;
 using WebMVC.Models.Manufacturer;
+using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers
 {
@@ -35,11 +36,13 @@ namespace WebMVC.Controllers
         {
             var manufacturers = await _manufacturerService.GetManufacturersByNameAsync(query);
             var categories = await _categoryService.GetCategoriesByNameAsync(query);
+            var products = await _productService.GetProductsByNameAsync(query);
 
             var viewModel = new SearchViewModel
             {
                 Manufacturers = manufacturers.Adapt<List<ManufacturerSearchViewModel>>(),
                 Categories = categories.Adapt<List<CategorySearchViewModel>>(),
+                Products = products.Adapt<List<ProductSearchViewModel>>(),
             };
 
             return View("Search", viewModel);

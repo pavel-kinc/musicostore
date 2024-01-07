@@ -10,11 +10,22 @@
 @if (Model != null)
 {
     <div>
-        @* <h2>Products</h2>
-        @foreach (var product in Model.Products)
+        <h2>Products</h2>
+        @if (Model.Products != null && Model.Products.Any())
         {
-            <p>@product.Name</p>
-        } *@
+            @foreach (var product in Model.Products)
+            {
+                <p>
+                    <a asp-controller="Product" asp-action="Detail" asp-route-id="@product.Id">
+                        @product.Name
+                    </a>
+                </p>
+            }
+        }
+        else
+        {
+            <p>No products match your search criteria.</p>
+        }
 
         <h2>Categories</h2>
         @if (Model.Categories != null && Model.Categories.Any())
