@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using WebMVC.Models;
 using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers
@@ -83,6 +84,19 @@ namespace WebMVC.Controllers
             }
 
             return View(cachedProduct);
+        }
+
+        [HttpGet("publish/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Publish(int id)
+        {
+            var result = await _productService.PublishProductAsync(id, true);
+            if(result != BusinessLayer.Helpers.ResponseEnum.Ok)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
+            }
+
+            return RedirectToAction(nameof(Detail), new { id });
         }
 
         [HttpPost("create")]
