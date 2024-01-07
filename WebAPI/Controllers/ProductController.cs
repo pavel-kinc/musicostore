@@ -43,7 +43,7 @@ namespace WebAPI.Controllers
             string? category, string? manufacturer,
             bool? convertToXml = false)
         {
-            var products = await _productService.GetProductsParamsAsync(
+            var (products,_) = await _productService.GetProductsParamsAsync(
                 name, description, lowerPrice, upperPrice, category, manufacturer);
 
             if (products == null)
