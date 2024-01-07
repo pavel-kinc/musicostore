@@ -1,0 +1,35 @@
+﻿@model SearchViewModel
+
+<!-- Search Box -->
+<form action="/Search/Search" method="get">
+    <input type="text" name="query" placeholder="Search products, categories, manufacturers..."/>
+    <input type="submit" value="Search" />
+</form>
+
+<!-- Display Results -->
+@if (Model != null && Model.Manufacturers != null)
+{
+    <div>
+        @* <h2>Products</h2>
+    @foreach (var product in Model.Products)
+    {
+        <p>@product.Name</p>
+    }
+
+    <h2>Categories</h2>
+    @foreach (var category in Model.Categories)
+    {
+        <p>@category.Name</p>
+    } *@
+
+        <h2>Manufacturers</h2>
+        @foreach (var manufacturer in Model.Manufacturers)
+        {
+            <p>
+                <a asp-controller="Manufacturer" asp-action="Detail" asp-route-id="@manufacturer.Id">
+                    @manufacturer.Name
+                </a>
+            </p>
+        }
+    </div>
+}
