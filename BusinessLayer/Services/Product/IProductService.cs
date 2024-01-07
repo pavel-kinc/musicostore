@@ -16,7 +16,7 @@ namespace BusinessLayer.Services
             string? category, string? manufacturer);
 
         public Task<List<ProductDetailDTO>> GetProductsByIdsParamsAsync(
-            int? categoryId, int? manufacturerId, bool isPublished = false);
+            int? categoryId, int? manufacturerId, bool hideUnpublished = false);
 
         public Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO);
 

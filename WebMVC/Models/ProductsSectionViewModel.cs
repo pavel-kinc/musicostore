@@ -4,7 +4,7 @@ namespace WebMVC.Models
 {
     public class ProductsSectionViewModel
     {
-        public List<ProductDetailViewModel>? AssociatedProducts { get; set; }
+        public List<ProductSummaryViewModel>? Products { get; set; }
 
         public string Keyword { get; set; } = "";
     }

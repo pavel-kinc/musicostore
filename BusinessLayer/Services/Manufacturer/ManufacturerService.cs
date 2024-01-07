@@ -16,7 +16,7 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId)
+        public async Task<ManufacturerDetailDTO?> GetManufacturerAsync(int manufacturerId)
         {
 
             var manufacturer = await GetManufacturerEntityAsync(manufacturerId);
@@ -26,7 +26,7 @@ namespace BusinessLayer.Services
                 return null;
             }
 
-            return MapToManufacturer(manufacturer);
+            return MapToDetailManufacturer(manufacturer);
         }
 
         public async Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null)
@@ -100,6 +100,7 @@ namespace BusinessLayer.Services
         {
 
             var manufacturer = await _dbContext.Manufacturers
+                .Include(a => a.Products)
                 .AsNoTracking()
                 .Where(x => x.Id == manufacturerId)
                 .FirstOrDefaultAsync();

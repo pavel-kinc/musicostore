@@ -3,13 +3,16 @@
 <!-- Products Section -->
 <div class="col-6">
     <h3>Products</h3>
-    @if (Model.AssociatedProducts != null && Model.AssociatedProducts.Any())
+    @if (Model.Products != null && Model.Products.Any())
     {
-        foreach (var product in Model.AssociatedProducts)
+        foreach (var product in Model.Products)
         {
             <div class="border-bottom mb-2">
-                <p>@product.Name</p>
-                <small>@product.Description</small>
+                <p><b>Name: </b>@product.Name</p>
+                <p><b>Primary Category: </b>@product.PrimaryCategory</p>
+                <p><b>Price: </b>@product.Price</p>
+                <p><b>Stock: </b>@product.Stock</p>
+
             </div>
         }
     }

@@ -6,5 +6,5 @@ public class ManufacturerDetailViewModel
 {
     public required int Id { get; set; }
     public required string Name { get; set; }
-    public List<ProductDetailViewModel>? AssociatedProducts { get; set; }
+    public List<ProductSummaryViewModel>? Products { get; set; }
 }

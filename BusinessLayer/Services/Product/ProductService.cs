@@ -66,8 +66,8 @@ namespace BusinessLayer.Services
             return products;
         }
 
-        public Task<List<ProductDetailDTO>> GetProductsByIdsParamsAsync(
-            int? categoryId, int? manufacturerId, bool isPublished = false)
+        public async Task<List<ProductDetailDTO>> GetProductsByIdsParamsAsync(
+            int? categoryId, int? manufacturerId, bool hideUnpublished = false)
         {
             IQueryable<Product> query = _dbContext.Products
                 .Include(a => a.Categories)
@@ -75,9 +75,20 @@ namespace BusinessLayer.Services
 
             if(categoryId != null)
             {
-                query = query.Where(a => a.Categories.Any(c => c.Id = categoryId))
+                query = query.Where(a => a.Categories!.Any(c => c.Id == categoryId));
             }
 
+            if (manufacturerId != null)
+            {
+                query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Id == manufacturerId);
+            }
+
+            if (hideUnpublished)
+            {
+                query = query.Where(a=> a.IsPublished == true);
+            }
+            var products = await query.Select(a => MapToDetailProduct(a)).ToListAsync();
+            return products;
         }
 
         public async Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO)

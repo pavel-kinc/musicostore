@@ -1,13 +1,14 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace BusinessLayer.Services
 {
     public interface ICategoryService : IBaseService
     {
-        public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null);
+        public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null, bool hideUnpublished = false);
 
-        public Task<CategoryDTO?> GetCategoryAsync(int categoryId);
+        public Task<CategoryDetailDTO?> GetCategoryAsync(int categoryId, bool hideUnpublished = false);
 
         public Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO);
 
