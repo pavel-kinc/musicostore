@@ -16,13 +16,15 @@ namespace WebMVC.Controllers
     public class OrderController : Controller
     {
         private readonly IOrderService _orderService;
+        private readonly IOrderProductService _orderProductService;
         private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly IMemoryCache _memoryCache;
 
-        public OrderController(IOrderService orderService, UserManager<LocalIdentityUser> userManager,
+        public OrderController(IOrderService orderService, IOrderProductService orderProductService, UserManager<LocalIdentityUser> userManager,
             IMemoryCache memoryCache)
         {
             _orderService = orderService;
+            _orderProductService = orderProductService;
             _userManager = userManager;
             _memoryCache = memoryCache;
         }
@@ -122,6 +124,8 @@ namespace WebMVC.Controllers
                 return NotFound();
             }
 
+            var a = order.Adapt<OrderUpdateViewModel>();
+
             return View(order.Adapt<OrderUpdateViewModel>());
         }
 
@@ -135,9 +139,14 @@ namespace WebMVC.Controllers
                 // return BadRequest(ModelState);
             }
 
-            var order = model.Adapt<OrderCreateDTO>();
-
-            var orderResult = await _orderService.UpdateOrderAsync(id, order);
+            foreach (var orderProduct in model.OrderProducts)
+            {
+                var orderProductDTO = orderProduct.Adapt<OrderProductCreateDTO>();
+                orderProductDTO.OrderId = id;
+                await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
+            }
+            
+            await _orderService.SetStatusOrderAsync(id, model.Status);
 
             return RedirectToAction(nameof(List));
         }
