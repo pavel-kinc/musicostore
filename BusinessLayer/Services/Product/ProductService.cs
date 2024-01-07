@@ -30,7 +30,7 @@ namespace BusinessLayer.Services
             return MapToDetailProduct(product);
         }
 
-        public async Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
+        public async Task<(IList<ProductSummaryDTO>, int totalCount)> GetProductsAsync(int page = 1,
             int pageSize = 10, int[]? productIds = null, bool hideUnpublished = false)
         {
             IQueryable<Product> query = _dbContext.Products
@@ -49,12 +49,12 @@ namespace BusinessLayer.Services
                 .Where(a => productIds==null || productIds.Contains(a.Id))
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .ToListAsync();
+                .Select(a => MapToSummaryProduct(a)).ToListAsync();
 
-            return (products.Adapt<IList<ProductDetailDTO>>(), totalCount);
+            return (products.Adapt<IList<ProductSummaryDTO>>(), totalCount);
         }
 
-        public async Task<List<ProductDetailDTO>> GetProductsParamsAsync(
+        public async Task<List<ProductSummaryDTO>> GetProductsParamsAsync(
             string? name, string? description,
             double? lowerPrice, double? upperPrice,
             string? category, string? manufacturer, bool hideUnpublished = false)
@@ -62,11 +62,11 @@ namespace BusinessLayer.Services
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
             var products = await query
                 .Where(a => !hideUnpublished || a.IsPublished)
-                .Select(a => MapToDetailProduct(a)).ToListAsync();
+                .Select(a => MapToSummaryProduct(a)).ToListAsync();
             return products;
         }
 
-        public async Task<List<ProductDetailDTO>> GetProductsByIdsParamsAsync(
+        public async Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
             int? categoryId, int? manufacturerId, bool hideUnpublished = false)
         {
             IQueryable<Product> query = _dbContext.Products
@@ -83,7 +83,7 @@ namespace BusinessLayer.Services
             {
                 query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Id == manufacturerId);
             }
-            var products = await query.Select(a => MapToDetailProduct(a)).ToListAsync();
+            var products = await query.Select(a => MapToSummaryProduct(a)).ToListAsync();
             return products;
         }
 

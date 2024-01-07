@@ -8,5 +8,7 @@
         public int? Stock { get; set; }
         public bool IsPublished { get; set; }
         public string? PrimaryCategory { get; set; }
+
+        public string? Manufacturer { get; set; }
     }
 }

@@ -1,15 +1,66 @@
 ﻿@using WebMVC.Models.Product;
 @model ProductListViewModel
 
-@foreach (var product in Model.Products)
-{
-    <div class="row mb-4">
-        <!-- Product Details -->
-        @{
-            await Html.RenderPartialAsync("Summary", product);
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/css/bootstrap-slider.min.css" integrity="sha256-hR1SLfM2DD7KVzdkkFzPmYH6XE+j2QFkQUKChdFvGqA=" crossorigin="anonymous" />
+
+<!-- Bootstrap-slider JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/bootstrap-slider.min.js" integrity="sha256-6adH5fTXc6wM5EmBuK5ekppnxmS6Ogjs+s9w28Cpl4I=" crossorigin="anonymous"></script>
+
+<div class="container">
+    <form asp-action="List" method="get">
+        <div class="form-group">
+            <label asp-for="SearchForm.Name">Name:</label>
+            <input asp-for="SearchForm.Name" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SearchForm.LowerPrice">Price - lower bound:</label>
+            <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="any" />
+            <label asp-for="SearchForm.HigherPrice">Price - upper bound:</label>
+            <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="any" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SearchForm.Description">Description:</label>
+            <input asp-for="SearchForm.Description" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SearchForm.ManufacturerName">Manufacturer:</label>
+            <input asp-for="SearchForm.ManufacturerName" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SearchForm.CategoryName">Category:</label>
+            <input asp-for="SearchForm.CategoryName" class="form-control" />
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="form-group">
+                <div class="form-check">
+                    <input asp-for="SearchForm.IsPublished" class="form-check-input" />
+                    <label class="form-check-label" asp-for="SearchForm.IsPublished">Is Published</label>
+                </div>
+            </div>
         }
-    </div>
+
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+
+@{
+    var productsSectionViewModel = new ProductsSectionViewModel
+            {
+                Products = Model.Products,
+                Keyword = "here"
+            };
 }
+
+@await Html.PartialAsync("ProductsSection", productsSectionViewModel)
+
+
 
 <!-- Pagination Controls -->
 <div class="pagination">

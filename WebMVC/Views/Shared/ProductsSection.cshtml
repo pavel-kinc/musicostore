@@ -7,15 +7,7 @@
     {
         foreach (var product in Model.Products)
         {
-            <div>
-                <b>Name: </b>@product.Name<br>
-                <b>Primary Category: </b>@product.PrimaryCategory<br>
-                <b>Price: </b>@product.Price<br>
-                <b>Stock: </b>@product.Stock<br>
-                <form asp-action="Detail" asp-controller="Product" asp-route-id="@product.Id" method="get">
-                    <button type="submit" class="btn btn-success">Product details</button>
-                </form>
-            </div>
+            await Html.RenderPartialAsync("Summary", product);
             <hr>
         }
     }

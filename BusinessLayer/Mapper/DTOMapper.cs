@@ -71,6 +71,7 @@ namespace BusinessLayer.Mapper
                 IsPublished = a.IsPublished,
                 PrimaryCategory =a.PrimaryCategoryId != null && a.Categories != null ? 
                 a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId).Name : "No category",
+                Manufacturer = a.Manufacturer != null ? a.Manufacturer.Name : "No manufacturer",
             };
         }
 

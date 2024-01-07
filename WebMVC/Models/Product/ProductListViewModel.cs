@@ -2,7 +2,9 @@
 
 public class ProductListViewModel
 {
-    public List<ProductDetailViewModel> Products { get; set; }
+    public List<ProductSummaryViewModel> Products { get; set; }
     public int CurrentPage { get; set; }
     public int TotalPages { get; set; }
+
+    public ProductSearchFormViewModel SearchForm { get; set; }
 }
