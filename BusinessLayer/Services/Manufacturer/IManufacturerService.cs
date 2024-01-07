@@ -7,6 +7,8 @@ namespace BusinessLayer.Services
     {
         public Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null);
 
+        public Task<List<ManufacturerDTO>> GetManufacturersByNameAsync(string manufacturerName);
+
         public Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId);
 
         public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerRequestDTO manufacturerDTO);
@@ -14,6 +16,5 @@ namespace BusinessLayer.Services
         public Task<ManufacturerDTO?> UpdateManufacturerAsync(int id, ManufacturerRequestDTO manufacturerDTO);
 
         public Task<ResponseEnum> DeleteManufacturerByIdAsync(int manufacturerId);
-        public Task<List<ManufacturerDTO>> GetManufacturersByNameAsync(string manufacturerName);
     }
 }

@@ -102,5 +102,13 @@ namespace BusinessLayer.Services
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
         }
+
+        public async Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName)
+        {
+            return await _dbContext.Categories
+                .Where(x => x.Name.Contains(categoryName))
+                .Select(x => MapToCategory(x))
+                .ToListAsync();
+        }
     }
 }

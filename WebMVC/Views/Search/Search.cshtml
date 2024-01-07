@@ -7,29 +7,47 @@
 </form>
 
 <!-- Display Results -->
-@if (Model != null && Model.Manufacturers != null)
+@if (Model != null)
 {
     <div>
         @* <h2>Products</h2>
-    @foreach (var product in Model.Products)
-    {
-        <p>@product.Name</p>
-    }
+        @foreach (var product in Model.Products)
+        {
+            <p>@product.Name</p>
+        } *@
 
-    <h2>Categories</h2>
-    @foreach (var category in Model.Categories)
-    {
-        <p>@category.Name</p>
-    } *@
+        <h2>Categories</h2>
+        @if (Model.Categories != null && Model.Categories.Any())
+        {
+            @foreach (var category in Model.Categories)
+            {
+                <p>
+                    <a asp-controller="Category" asp-action="Detail" asp-route-id="@category.Id">
+                        @category.Name
+                    </a>
+                </p>
+            }
+        }
+        else
+        {
+            <p>No categories match your search criteria.</p>
+        }
 
         <h2>Manufacturers</h2>
-        @foreach (var manufacturer in Model.Manufacturers)
+        @if (Model.Manufacturers != null && Model.Manufacturers.Any())
         {
-            <p>
-                <a asp-controller="Manufacturer" asp-action="Detail" asp-route-id="@manufacturer.Id">
-                    @manufacturer.Name
-                </a>
-            </p>
+            @foreach (var manufacturer in Model.Manufacturers)
+            {
+                <p>
+                    <a asp-controller="Manufacturer" asp-action="Detail" asp-route-id="@manufacturer.Id">
+                        @manufacturer.Name
+                    </a>
+                </p>
+            }
+        } 
+        else 
+        {
+            <p>No manufacturers match your search criteria.</p>
         }
     </div>
 }

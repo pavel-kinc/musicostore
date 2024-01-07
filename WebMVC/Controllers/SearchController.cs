@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models;
+using WebMVC.Models.Category;
 using WebMVC.Models.Manufacturer;
 
 namespace WebMVC.Controllers
@@ -33,10 +34,12 @@ namespace WebMVC.Controllers
         public async Task<ActionResult> Search(string query)
         {
             var manufacturers = await _manufacturerService.GetManufacturersByNameAsync(query);
+            var categories = await _categoryService.GetCategoriesByNameAsync(query);
 
             var viewModel = new SearchViewModel
             {
-                Manufacturers = manufacturers.Adapt<List<ManufacturerSearchViewModel>>()
+                Manufacturers = manufacturers.Adapt<List<ManufacturerSearchViewModel>>(),
+                Categories = categories.Adapt<List<CategorySearchViewModel>>(),
             };
 
             return View("Search", viewModel);

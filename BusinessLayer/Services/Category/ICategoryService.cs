@@ -7,6 +7,8 @@ namespace BusinessLayer.Services
     {
         public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null);
 
+        public Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName);
+
         public Task<CategoryDTO?> GetCategoryAsync(int categoryId);
 
         public Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO);
