@@ -30,7 +30,7 @@ namespace BusinessLayer.Services
             return MapToDetailCategory(category);
         }
 
-        public async Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null, bool hideUnpublished = false)
+        public async Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null)
         {
             IQueryable<Category> query = _dbContext.Categories;
             var categories = await query
@@ -99,7 +99,7 @@ namespace BusinessLayer.Services
         private async Task<Category?> GetCategoryById(int id, bool hideUnpublished = false)
         {
             return await _dbContext.Categories
-                .Include(a => a.Products.Where(hideUnpublished && ))
+                .Include(a => a.Products!.Where(p => hideUnpublished && p.IsPublished))
                 .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();

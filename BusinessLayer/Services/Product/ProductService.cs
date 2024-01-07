@@ -18,7 +18,7 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<ProductDetailDTO?> GetProductAsync(int productId)
+        public async Task<ProductDetailDTO?> GetProductAsync(int productId, bool hideUnpublished = false)
         {
             var product = await GetProductById(productId);
 
@@ -31,10 +31,10 @@ namespace BusinessLayer.Services
         }
 
         public async Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
-            int pageSize = 10, int[]? productIds = null)
+            int pageSize = 10, int[]? productIds = null, bool hideUnpublished = false)
         {
             IQueryable<Product> query = _dbContext.Products
-                .Where(a => a.IsPublished);
+                .Where(a => hideUnpublished && a.IsPublished);
 
             if (productIds != null && productIds.Any())
             {
@@ -57,11 +57,11 @@ namespace BusinessLayer.Services
         public async Task<List<ProductDetailDTO>> GetProductsParamsAsync(
             string? name, string? description,
             double? lowerPrice, double? upperPrice,
-            string? category, string? manufacturer)
+            string? category, string? manufacturer, bool hideUnpublished = false)
         {
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
             var products = await query
-                .Where(a => a.IsPublished == true)
+                .Where(a => hideUnpublished && a.IsPublished)
                 .Select(a => MapToDetailProduct(a)).ToListAsync();
             return products;
         }
@@ -71,7 +71,8 @@ namespace BusinessLayer.Services
         {
             IQueryable<Product> query = _dbContext.Products
                 .Include(a => a.Categories)
-                .Include(a => a.Manufacturer);
+                .Include(a => a.Manufacturer)
+                .Where(a => hideUnpublished && a.IsPublished);
 
             if(categoryId != null)
             {
@@ -81,11 +82,6 @@ namespace BusinessLayer.Services
             if (manufacturerId != null)
             {
                 query = query.Where(a => a.Manufacturer != null && a.Manufacturer.Id == manufacturerId);
-            }
-
-            if (hideUnpublished)
-            {
-                query = query.Where(a=> a.IsPublished == true);
             }
             var products = await query.Select(a => MapToDetailProduct(a)).ToListAsync();
             return products;
@@ -212,10 +208,11 @@ namespace BusinessLayer.Services
             return ResponseEnum.Ok;
         }
 
-        private async Task<Product?> GetProductById(int id)
+        private async Task<Product?> GetProductById(int id, bool hideUnpublished = false)
         {
             return await _dbContext.Products
                 .Where(x => x.Id == id)
+                .Where(a => hideUnpublished && a.IsPublished)
                 .Include(x => x.Categories)
                 .Include(x => x.Manufacturer)
                 .FirstOrDefaultAsync();

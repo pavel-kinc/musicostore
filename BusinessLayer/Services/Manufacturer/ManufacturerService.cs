@@ -16,7 +16,7 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<ManufacturerDetailDTO?> GetManufacturerAsync(int manufacturerId)
+        public async Task<ManufacturerDetailDTO?> GetManufacturerAsync(int manufacturerId, bool hideUnpublished = false)
         {
 
             var manufacturer = await GetManufacturerEntityAsync(manufacturerId);
@@ -96,11 +96,11 @@ namespace BusinessLayer.Services
             return ResponseEnum.Ok;
         }
 
-        private async Task<Manufacturer?> GetManufacturerEntityAsync(int manufacturerId)
+        private async Task<Manufacturer?> GetManufacturerEntityAsync(int manufacturerId, bool hideUnpublished = false)
         {
 
             var manufacturer = await _dbContext.Manufacturers
-                .Include(a => a.Products)
+                .Include(a => a.Products!.Where(p => hideUnpublished && p.IsPublished))
                 .AsNoTracking()
                 .Where(x => x.Id == manufacturerId)
                 .FirstOrDefaultAsync();

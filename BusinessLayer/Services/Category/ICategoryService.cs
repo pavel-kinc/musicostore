@@ -6,7 +6,7 @@ namespace BusinessLayer.Services
 {
     public interface ICategoryService : IBaseService
     {
-        public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null, bool hideUnpublished = false);
+        public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null);
 
         public Task<CategoryDetailDTO?> GetCategoryAsync(int categoryId, bool hideUnpublished = false);
 
