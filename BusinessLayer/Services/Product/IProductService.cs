@@ -5,7 +5,8 @@ namespace BusinessLayer.Services
 {
     public interface IProductService : IBaseService
     {
-        public Task<List<ProductDetailDTO>> GetProductsAsync(int[]? productIds = null);
+        public Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
+            int pageSize = 10, int[]? productIds = null);
 
         public Task<ProductDetailDTO?> GetProductAsync(int productId);
 

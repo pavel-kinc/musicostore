@@ -1,0 +1,20 @@
+﻿@using WebMVC.Models.Product;
+@model ProductListViewModel
+
+@foreach (var product in Model.Products)
+{
+    <div class="row mb-4">
+        <!-- Product Details -->
+        @{
+            await Html.RenderPartialAsync("Summary", product);
+        }
+    </div>
+}
+
+<!-- Pagination Controls -->
+<div class="pagination">
+    @for (int i = 1; i <= Model.TotalPages; i++)
+    {
+        <a asp-action="List" asp-route-page="@i" class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
+    }
+</div>
