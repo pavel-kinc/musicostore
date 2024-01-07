@@ -70,7 +70,7 @@ namespace BusinessLayer.Mapper
                 Stock = a.Stock,
                 IsPublished = a.IsPublished,
                 PrimaryCategory =a.PrimaryCategoryId != null && a.Categories != null ? 
-                a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId-1).Name : "No category",
+                a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId).Name : "No category",
             };
         }
 
