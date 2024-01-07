@@ -8,33 +8,49 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/bootstrap-slider.min.js" integrity="sha256-6adH5fTXc6wM5EmBuK5ekppnxmS6Ogjs+s9w28Cpl4I=" crossorigin="anonymous"></script>
 
 <div class="container">
-    <form asp-action="List" method="get">
-        <div class="form-group">
-            <label asp-for="SearchForm.Name">Name:</label>
-            <input asp-for="SearchForm.Name" class="form-control" />
+    <form asp-action="List" method="get" class="search-form">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="SearchForm.Name">Name:</label>
+                    <input asp-for="SearchForm.Name" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label asp-for="SearchForm.LowerPrice">Price - Lower:</label>
+                    <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="any" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label asp-for="SearchForm.HigherPrice">Price - Upper:</label>
+                    <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="any" />
+                </div>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label asp-for="SearchForm.LowerPrice">Price - lower bound:</label>
-            <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="any" />
-            <label asp-for="SearchForm.HigherPrice">Price - upper bound:</label>
-            <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="any" />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="SearchForm.ManufacturerName">Manufacturer:</label>
+                    <input asp-for="SearchForm.ManufacturerName" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="SearchForm.CategoryName">Category:</label>
+                    <input asp-for="SearchForm.CategoryName" class="form-control" />
+                </div>
+            </div>
         </div>
-
         <div class="form-group">
             <label asp-for="SearchForm.Description">Description:</label>
             <input asp-for="SearchForm.Description" class="form-control" />
         </div>
 
-        <div class="form-group">
-            <label asp-for="SearchForm.ManufacturerName">Manufacturer:</label>
-            <input asp-for="SearchForm.ManufacturerName" class="form-control" />
-        </div>
 
-        <div class="form-group">
-            <label asp-for="SearchForm.CategoryName">Category:</label>
-            <input asp-for="SearchForm.CategoryName" class="form-control" />
-        </div>
+
         @if (User.IsInRole("Admin"))
         {
             <div class="form-group">
@@ -45,11 +61,10 @@
             </div>
         }
 
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" style="margin-top: 10px;" class="btn btn-primary">Search</button>
     </form>
 </div>
-
-
+<br>
 @{
     var productsSectionViewModel = new ProductsSectionViewModel
             {
@@ -61,11 +76,28 @@
 @await Html.PartialAsync("ProductsSection", productsSectionViewModel)
 
 
-
+<!-- Not very pretty mapping on form, but didnt manage otherways -->
 <!-- Pagination Controls -->
 <div class="pagination">
     @for (int i = 1; i <= Model.TotalPages; i++)
     {
-        <a asp-action="List" asp-route-page="@i" class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
+        <a asp-action="List" asp-route-page="@i"
+           asp-route-SearchForm.Name="@Model.SearchForm.Name"
+           asp-route-SearchForm.LowerPrice="@Model.SearchForm.LowerPrice"
+           asp-route-SearchForm.HigherPrice="@Model.SearchForm.HigherPrice"
+           asp-route-SearchForm.Description="@Model.SearchForm.Description"
+           asp-route-SearchForm.IsPublished="@Model.SearchForm.IsPublished"
+           asp-route-SearchForm.ManufacturerName="@Model.SearchForm.ManufacturerName"
+           asp-route-SearchForm.CategoryName="@Model.SearchForm.CategoryName"
+        class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
     }
 </div>
+
+<style>
+    .search-form {
+        background-color: #D3D3D3;
+        padding: 10px;
+        border-radius: 4px; 
+        margin-top: 10px;
+    }
+</style>

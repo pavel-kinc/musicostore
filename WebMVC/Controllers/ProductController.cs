@@ -30,20 +30,25 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10)
         {
-            var (products, totalCount) = await _productService.GetProductsAsync(page, pageSize);
+            model.SearchForm ??= new ProductSearchFormViewModel();
+
+            var searchModel = model.SearchForm;
+
+            if (!User.IsInRole("Admin"))
+            {
+                searchModel.IsPublished = true;
+            }
+
+            var (products, totalCount) = await _productService.GetProductsParamsAsync(
+                searchModel.Name, searchModel.Description,
+                searchModel.LowerPrice, searchModel.HigherPrice,
+                searchModel.CategoryName, searchModel.ManufacturerName,
+                searchModel.IsPublished, page: page, pageSize: pageSize);
 
             if (!products.Any())
             {
                 return NotFound();
             }
-            model.SearchForm ??= new ProductSearchFormViewModel
-                {
-                    LowerPrice = 0,
-                    HigherPrice = 1000,
-                    IsPublished = true // Set default values
-                    // ... set other default values for ProductSearchFormViewModel
-                };
-            var searchModel = model.SearchForm;
             var viewModel = new ProductListViewModel
             {
                 Products = products.Adapt<List<ProductSummaryViewModel>>(),
@@ -51,7 +56,6 @@ namespace WebMVC.Controllers
                 TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
                 SearchForm = searchModel.Adapt<ProductSearchFormViewModel>(),
             };
-
             return View(viewModel);
         }
 

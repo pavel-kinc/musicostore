@@ -4,8 +4,8 @@ public class ProductSearchFormViewModel
 {
     public string? Name { get; set; }
 
-    public double LowerPrice { get; set; }
-    public double HigherPrice { get; set; }
+    public double? LowerPrice { get; set; }
+    public double? HigherPrice { get; set; }
 
     public string? Description { get; set; }
 
