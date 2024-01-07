@@ -10,10 +10,11 @@ namespace BusinessLayer.Services
 
         public Task<ProductDetailDTO?> GetProductAsync(int productId, bool hideUnpublished = false);
 
-        public Task<List<ProductSummaryDTO>> GetProductsParamsAsync(
-            string? name, string? description, 
-            double? lowerPrice, double? upperPrice, 
-            string? category, string? manufacturer, bool hideUnpublished = false);
+        public Task<(List<ProductSummaryDTO>, int totalCount)> GetProductsParamsAsync(
+            string? name = null, string? description = null, 
+            double? lowerPrice = null, double? upperPrice = null, 
+            string? category = null, string? manufacturer = null, bool hideUnpublished = false,
+            int page = 1, int pageSize = 10, int[]? productIds = null);
 
         public Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
             int? categoryId, int? manufacturerId, bool hideUnpublished = false);

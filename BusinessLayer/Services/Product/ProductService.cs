@@ -54,16 +54,21 @@ namespace BusinessLayer.Services
             return (products.Adapt<IList<ProductSummaryDTO>>(), totalCount);
         }
 
-        public async Task<List<ProductSummaryDTO>> GetProductsParamsAsync(
-            string? name, string? description,
-            double? lowerPrice, double? upperPrice,
-            string? category, string? manufacturer, bool hideUnpublished = false)
+        public async Task<(List<ProductSummaryDTO>, int totalCount)> GetProductsParamsAsync(
+            string? name = null, string? description = null,
+            double? lowerPrice = null, double? upperPrice = null,
+            string? category = null, string? manufacturer = null, bool hideUnpublished = false,
+            int page = 1, int pageSize = 10, int[]? productIds = null)
         {
-            var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
+            var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer, productIds, hideUnpublished);
+
+            int totalCount = await query.CountAsync();
             var products = await query
-                .Where(a => !hideUnpublished || a.IsPublished)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(a => MapToSummaryProduct(a)).ToListAsync();
-            return products;
+            
+            return (products, totalCount);
         }
 
         public async Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
@@ -219,11 +224,18 @@ namespace BusinessLayer.Services
         }
 
         private IQueryable<Product> BuildQuery(string? name, string? description, double? lower, double? upper,
-            string? category, string? manufacturer)
+            string? category, string? manufacturer, int[]? productIds, bool hideUnpublished)
         {
             IQueryable<Product> query = _dbContext.Products
+                .Where(a => !hideUnpublished || a.IsPublished)
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer);
+
+            if (productIds != null && productIds.Any())
+            {
+                query = query
+                    .Where(a => productIds.Contains(a.Id));
+            }
 
             if (name is not null)
             {
