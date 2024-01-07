@@ -27,33 +27,18 @@ namespace WebMVC.Controllers
             _memoryCache = memoryCache;
         }
 
-        private async Task<bool> IsUserAdmin()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            return (await _userManager.GetRolesAsync(user!)).Contains("Admin");
-        }
-
-        [HttpGet("/admin/list")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> ListAllOrders()
-        {
-            return await ListOrders(null);
-        }
-
-        [HttpGet("list/{userId}")]
+        [HttpGet("list")]
         [Authorize(Roles = "User, Admin")]
-        public async Task<IActionResult> ListUserOrders(int userId)
-        {
-            return await ListOrders(userId);
-        }
-
-        private async Task<IActionResult> ListOrders(int? userId)
+        public async Task<IActionResult> List()
         {
             var orders = await _orderService.GetOrdersAsync();
+            
+            var user = await _userManager.GetUserAsync(User);
+            var isAdmin = (await _userManager.GetRolesAsync(user!)).Contains("Admin");
 
-            if (userId.HasValue)
+            if (!(isAdmin))
             {
-                orders = orders.Where(a => a.UserId == userId.Value).ToList();
+                orders = orders.Where(a => a.UserId == user!.UserId).ToList();
             }
 
             if (!orders.Any())
@@ -123,12 +108,7 @@ namespace WebMVC.Controllers
 
             var postResult = await _orderService.CreateOrderAsync(order);
 
-            if (await IsUserAdmin())
-            {
-                return RedirectToAction(nameof(ListAllOrders));
-            }
-
-            return RedirectToAction(nameof(ListUserOrders));
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("edit/{id:int}")]
@@ -159,12 +139,7 @@ namespace WebMVC.Controllers
 
             var orderResult = await _orderService.UpdateOrderAsync(id, order);
 
-            if (await IsUserAdmin())
-            {
-                return RedirectToAction(nameof(ListAllOrders));
-            }
-
-            return RedirectToAction(nameof(ListUserOrders));
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("delete/{id:int}")]
@@ -190,7 +165,7 @@ namespace WebMVC.Controllers
             var res = await _orderService.DeleteOrderAsync(id);
 
             // Remove the cached item, if applicable
-            string cacheKey = $"orderDetail_{id}";
+            string cacheKey = $"OrderDetail_{id}";
             _memoryCache.Remove(cacheKey);
 
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)

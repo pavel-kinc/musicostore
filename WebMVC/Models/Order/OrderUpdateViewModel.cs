@@ -5,5 +5,5 @@ namespace WebMVC.Models.Order;
 
 public class OrderUpdateViewModel
 {
-
+    public IEnumerable<OrderProductDetailViewModel>? OrderProducts { get; set; }
 }
