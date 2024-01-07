@@ -99,7 +99,7 @@ namespace BusinessLayer.Services
         private async Task<Category?> GetCategoryById(int id, bool hideUnpublished = false)
         {
             return await _dbContext.Categories
-                .Include(a => a.Products!.Where(p => hideUnpublished && p.IsPublished))
+                .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
                 .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();

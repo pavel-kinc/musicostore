@@ -34,7 +34,7 @@ namespace BusinessLayer.Services
             int pageSize = 10, int[]? productIds = null, bool hideUnpublished = false)
         {
             IQueryable<Product> query = _dbContext.Products
-                .Where(a => hideUnpublished && a.IsPublished);
+                .Where(a => !hideUnpublished || a.IsPublished);
 
             if (productIds != null && productIds.Any())
             {
@@ -61,7 +61,7 @@ namespace BusinessLayer.Services
         {
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer);
             var products = await query
-                .Where(a => hideUnpublished && a.IsPublished)
+                .Where(a => !hideUnpublished || a.IsPublished)
                 .Select(a => MapToDetailProduct(a)).ToListAsync();
             return products;
         }
@@ -72,7 +72,7 @@ namespace BusinessLayer.Services
             IQueryable<Product> query = _dbContext.Products
                 .Include(a => a.Categories)
                 .Include(a => a.Manufacturer)
-                .Where(a => hideUnpublished && a.IsPublished);
+                .Where(a => !hideUnpublished || a.IsPublished);
 
             if(categoryId != null)
             {
@@ -212,7 +212,7 @@ namespace BusinessLayer.Services
         {
             return await _dbContext.Products
                 .Where(x => x.Id == id)
-                .Where(a => hideUnpublished && a.IsPublished)
+                .Where(a => !hideUnpublished || a.IsPublished)
                 .Include(x => x.Categories)
                 .Include(x => x.Manufacturer)
                 .FirstOrDefaultAsync();
