@@ -1,13 +1,19 @@
 ﻿@using WebMVC.Models.Category;
 @model CategoryListViewModel
 
+<form asp-action="Create" asp-controller="Category" method="get">
+    <button type="submit" class="btn btn-primary">Create new category</button>
+</form>
+
+<hr>
+
 @foreach (var category in Model.Categories)
 {
     <div class="row mb-4">
         <!-- Category Details -->
         @{
-            // TODO You should use a summary instead of a detail here in production ;)
-            await Html.RenderPartialAsync("Detail", category);
+
+            await Html.RenderPartialAsync("Summary", category);
         }
     </div>
 }

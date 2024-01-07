@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using WebMVC.Models;
 using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers
@@ -71,12 +72,14 @@ namespace WebMVC.Controllers
         }
 
         [HttpGet("create")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         [HttpPost("create")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(CategoryCreateViewModel model)
         {
             if (!ModelState.IsValid)
@@ -96,12 +99,11 @@ namespace WebMVC.Controllers
 
             var postResult = await _categoryService.CreateCategoryAsync(category);
 
-            return RedirectToAction(nameof(HomeController.Index), "Home");
-            // It would have been better to redirect to the Update/Detail Page.
-            // return RedirectToAction(nameof(Edit), new { id = postResult.PostId });
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var category = await _categoryService.GetCategoryAsync(id);
@@ -115,6 +117,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, CategoryUpdateViewModel model)
         {
             if (!ModelState.IsValid)
@@ -123,19 +126,15 @@ namespace WebMVC.Controllers
                 // return BadRequest(ModelState);
             }
 
-            // if (!await IsUserThePostOwner(id))
-            // {
-            //     return BadRequest();
-            // }
-
             var category = model.Adapt<CategoryRequestDTO>();
 
             var categoryResult = await _categoryService.UpdateCategoryAsync(id, category);
 
-            return View(categoryResult.Adapt<CategoryUpdateViewModel>());
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var category = await _categoryService.GetCategoryAsync(id);
@@ -149,25 +148,22 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Check if the category exists
-            var category = await _categoryService.GetCategoryAsync(id);
-
-            if (category == null)
-            {
-                return NotFound();
-            }
-
             // Perform the deletion
-            await _categoryService.DeleteCategoryByIdAsync(id);
+            var res = await _categoryService.DeleteCategoryByIdAsync(id);
 
             // Remove the cached item, if applicable
             string cacheKey = $"CategoryDetail_{id}";
             _memoryCache.Remove(cacheKey);
 
-            return RedirectToAction(nameof(List));
+            if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
+            {
+                return View();
+            }
+            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted"});
         }
     }
 }
