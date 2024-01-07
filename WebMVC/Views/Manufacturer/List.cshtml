@@ -1,9 +1,12 @@
 ﻿@using WebMVC.Models.Manufacturer;
 @model ManufacturerListViewModel
 
-<form asp-action="Create" asp-controller="Manufacturer" method="get">
-    <button type="submit" class="btn btn-primary">Create new Manufacturer</button>
-</form>
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" asp-controller="Manufacturer" method="get">
+        <button type="submit" class="btn btn-primary">Create new Manufacturer</button>
+    </form>
+}
 
 <hr>
 

@@ -1,9 +1,12 @@
 ﻿@using WebMVC.Models.Category;
 @model CategoryListViewModel
 
-<form asp-action="Create" asp-controller="Category" method="get">
-    <button type="submit" class="btn btn-primary">Create new category</button>
-</form>
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" asp-controller="Category" method="get">
+        <button type="submit" class="btn btn-primary">Create new category</button>
+    </form>
+}
 
 <hr>
 
