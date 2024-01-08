@@ -152,18 +152,29 @@ namespace WebMVC.Controllers
 
         [HttpPost("pay-order")]
         [Authorize(Roles = "User, Admin")]
-        public async Task<IActionResult> PayOrder(int orderId, List<OrderProductDetailViewModel> orderProducts)
+        public async Task<IActionResult> PayOrder(int orderId)
         {
-            var status = await _orderService.SetStatusOrderAsync(orderId, OrderStatusEnum.Paid);
-            if (status != ResponseEnum.Ok)
+            var orderStatus = await _orderService.SetStatusOrderAsync(orderId, OrderStatusEnum.Paid);
+            if (orderStatus != ResponseEnum.Ok)
             {
                 return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
             }
 
-            //foreach (var orderProduct in orderProducts)
-            //{
-            //    _productService.LowerStockOrderProductAsync()
-            //}
+            var order = await _orderService.GetOrderAsync(orderId);
+
+            if (order == null || order.OrderProducts == null || !order.OrderProducts.Any())
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
+            }
+
+            foreach (var orderProduct in order.OrderProducts)
+            {
+                var productStatus = await _productService.UpdateProductStockAsync(orderProduct.Product.Id, orderProduct.Amount);
+                if (productStatus != ResponseEnum.Ok)
+                {
+                    return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
+                }
+            }
 
             return RedirectToAction("List", "Order");
         }

@@ -41,7 +41,6 @@
     @using (Html.BeginForm("PayOrder", "Cart", FormMethod.Post))
     {
         <input type="hidden" name="orderId" value="@Model.Id" />
-        <input type="hidden" name="orderProducts" value="@Model.OrderProducts" />
         <input type="submit" value="Pay order" />
     }
 }
