@@ -19,14 +19,14 @@
                 <td>@item.Amount</td>
                 <td>@item.ProductPrice</td>
                 <td>
-                    @using (Html.BeginForm("UpdateAmount", "Cart", FormMethod.Post))
+                    @using (Html.BeginForm("UpdateAmount", "Order", FormMethod.Post))
                     {
                         <input type="hidden" name="orderId" value="@Model.Id" />
                         <input type="hidden" name="productId" value="@item.Product.Id" />
                         <input type="number" name="newAmount" value="@item.Amount" min="1" max="@item.Product.Stock"/>
                         <input type="submit" value="Update" />
                     }
-                    @using (Html.BeginForm("DeleteProduct", "Cart", FormMethod.Post))
+                    @using (Html.BeginForm("DeleteProduct", "Order", FormMethod.Post))
                     {
                         <input type="hidden" name="orderId" value="@Model.Id" />
                         <input type="hidden" name="productId" value="@item.Product.Id" />
@@ -37,10 +37,10 @@
         }
     </table>
 
-    @using (Html.BeginForm("ConfirmOrder", "Cart", FormMethod.Post))
+    @using (Html.BeginForm("PayOrder", "Order", FormMethod.Post))
     {
         <input type="hidden" name="orderId" value="@Model.Id" />
-        <input type="submit" value="Confirm Order" />
+        <input type="submit" value="Pay order" />
     }
 }
 else

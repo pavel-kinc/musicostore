@@ -204,7 +204,7 @@ namespace WebMVC.Controllers
             return View(cartOrder.Adapt<OrderDetailViewModel>());
         }
 
-        [HttpPost("add-to-cart")]
+        [HttpPost("cart/add-to-cart")]
         [Authorize(Roles = "User, Admin")]
         public async Task<IActionResult> AddToCart(int productId, int quantity, double productPrice)
         {
@@ -282,11 +282,12 @@ namespace WebMVC.Controllers
         //    return RedirectToAction("Cart");
         //}
 
-        //[HttpPost("confirmorder")]
-        //public async Task<IActionResult> ConfirmOrder(int orderId)
-        //{
-        //    await _orderService.ConfirmOrderAsync(orderId);
-        //    return RedirectToAction("Cart");
-        //}
+        [HttpPost("cart/pay-order")]
+        [Authorize(Roles = "User, Admin")]
+        public async Task<IActionResult> PayOrder(int orderId)
+        {
+            await _orderService.SetStatusOrderAsync(orderId, OrderStatusEnum.Paid);
+            return RedirectToAction("List");
+        }
     }
 }
