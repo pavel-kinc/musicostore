@@ -1,0 +1,15 @@
+﻿@using WebMVC.Models.Product;
+@model ProductSummaryViewModel
+
+<div class="row">
+    <div class="col-md-6">
+        <h2 class="product-name">@Model.Name</h2>
+    </div>
+    <div class="col-md-6">
+        <div class="btn-group">
+            <form asp-action="Detail" asp-controller="Product" asp-route-id="@Model.Id" method="get">
+                <button type="submit" class="btn btn-info">View Product Details</button>
+            </form>
+        </div>
+    </div>
+</div>

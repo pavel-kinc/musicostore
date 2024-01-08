@@ -43,11 +43,6 @@ namespace WebMVC.Controllers
                 orders = orders.Where(a => a.UserId == user!.UserId).ToList();
             }
 
-            if (!orders.Any())
-            {
-                return NotFound();
-            }
-
             var viewModel = new OrderListViewModel
             {
                 Orders = orders.Adapt<List<OrderDetailViewModel>>()
@@ -123,9 +118,7 @@ namespace WebMVC.Controllers
             {
                 return NotFound();
             }
-
-            var a = order.Adapt<OrderUpdateViewModel>();
-
+            
             return View(order.Adapt<OrderUpdateViewModel>());
         }
 
@@ -139,7 +132,7 @@ namespace WebMVC.Controllers
                 // return BadRequest(ModelState);
             }
 
-            foreach (var orderProduct in model.OrderProducts)
+            foreach (var orderProduct in model.OrderProducts!)
             {
                 if (orderProduct.Amount < 1)
                 {

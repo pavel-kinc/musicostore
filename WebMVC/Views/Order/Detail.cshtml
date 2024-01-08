@@ -17,7 +17,7 @@
 
 <!-- Product Section -->
 <div class="col-6">
-    <h2>Products in order:</h2>
+    <h2 class="mb-4">Products in order:</h2>
     @if (Model.OrderProducts != null && Model.OrderProducts.Any())
     {
         @foreach (var product in Model.OrderProducts)
@@ -25,7 +25,7 @@
             <div class="row mb-4">
                 <!-- Product Details -->
                 @{
-                    await Html.RenderPartialAsync("../Product/Summary", product.Product);
+                    await Html.RenderPartialAsync("../Product/SummaryForOrder", product.Product);
                 }
                 <p>
                     <strong>Quantity:</strong> @product.Amount
