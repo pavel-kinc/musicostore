@@ -2,5 +2,20 @@
 @model OrderDetailViewModel
 
 <div class="col-12">
-    <link Objedkavka/>
+    <h2>Order #@Model.Id</h2>
+    <!-- <script>alert('XSS Attack');</script> -->
+</div>
+
+<div class="btn-group">
+    <form asp-action="Detail" asp-controller="Order" asp-route-id="@Model.Id" method="get">
+        <button type="submit" class="btn btn-info">View Details</button>
+    </form>
+
+    <form asp-action="Edit" asp-controller="Order" asp-route-id="@Model.Id" method="get">
+        <button type="submit" class="btn btn-success">Edit</button>
+    </form>
+
+    <form asp-action="Delete" asp-controller="Order" asp-route-id="@Model.Id" method="get">
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
 </div>

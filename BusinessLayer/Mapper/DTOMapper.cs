@@ -81,6 +81,7 @@ namespace BusinessLayer.Mapper
             {
                 Id = o.Id,
                 UserId = o.UserId,
+                Created = o.Created,
                 OrderProducts = o.OrderProducts?.Select(op => MapToOrderProductDTO(op)).ToList(),
             };
         }
@@ -90,7 +91,7 @@ namespace BusinessLayer.Mapper
             return new OrderProductDTO
             {
                 ProductId = orderProduct.ProductId,
-                ProductName = orderProduct.Product?.Name,
+                Product = MapToDetailProduct(orderProduct.Product!),
                 Amount = orderProduct.Amount,
                 ProductPrice = orderProduct.ProductPrice,
             };
