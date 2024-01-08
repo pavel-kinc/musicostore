@@ -71,7 +71,7 @@ namespace BusinessLayer.Services
             {
                 return (null, ResponseEnum.NotFound);
             }
-            
+
             if (await IsUserValidAsync(orderCreateDTO) == false)
             {
                 return (null, ResponseEnum.Invalid);
@@ -121,8 +121,13 @@ namespace BusinessLayer.Services
 
             try
             {
+                if (order.OrderProducts != null)
+                {
+                    _dbContext.OrderProducts.RemoveRange(order.OrderProducts);
+                }
+
                 _dbContext.Orders
-                .Remove(order);
+                    .Remove(order);
                 await _dbContext.SaveChangesAsync();
             }
             catch (DbUpdateException)
@@ -141,6 +146,5 @@ namespace BusinessLayer.Services
 
             return user != null;
         }
-
     }
 }

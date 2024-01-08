@@ -31,9 +31,12 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
 
-                    @if (SignInManager.IsSignedIn(User))
-                    {
+                    @{
                         var user = await UserManager.GetUserAsync(User);
+                    }
+
+                    @if (SignInManager.IsSignedIn(User) && user != null)
+                    {
                         <li>
                                 <a asp-area="" asp-controller="User" asp-action="Detail" asp-route-id="@user.UserId" class="nav-link text-dark">@user.UserName</a>
                         </li>
@@ -43,10 +46,19 @@
                         {
                             // USER PART
                             <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Order" asp-action="ListUserOrders">My orders</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
                             </li>
                             <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="List">Categories</a>
+                            </li>
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Manufacturer" asp-action="List">Manufacturers</a>
+                            </li>
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Order" asp-action="List">Order history</a>
+                            </li>
+                            <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Order" asp-action="ShowOrder">Cart</a>
                             </li>
 
                             <!-- Search Box -->
@@ -64,7 +76,7 @@
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="List">Manage products</a></li>
-                                    <li><a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="ListAllOrders">Manage orders</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="List">Manage orders</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Manufacturer" asp-action="List">Manage manufacturers</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Category" asp-action="List">Manage categories</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="User" asp-action="List">Manage users</a></li>
@@ -72,7 +84,7 @@
                             </li>
                         }
                         <li>
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Log off</a>
+                                <a class="nav-link text-dark right-aligned-list-item" asp-area="" asp-controller="Account" asp-action="Logout">Log off</a>
                         </li>
                     }
                     else

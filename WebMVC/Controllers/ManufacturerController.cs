@@ -1,11 +1,14 @@
-﻿using BusinessLayer.Services;
+﻿using BusinessLayer.DTOs;
+using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using WebMVC.Models;
 using WebMVC.Models.Manufacturer;
+using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers
 {
@@ -50,7 +53,8 @@ namespace WebMVC.Controllers
             string cacheKey = $"ManufacturerDetail_{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out ManufacturerDetailViewModel? cachedManufacturer))
             {
-                var manufacturer = await _manufacturerService.GetManufacturerAsync(id);
+                bool hideUnpublished = !User.IsInRole("Admin");
+                var manufacturer = await _manufacturerService.GetManufacturerAsync(id, hideUnpublished);
                 if (manufacturer == null)
                 {
                     return NotFound();
@@ -66,6 +70,101 @@ namespace WebMVC.Controllers
             }
 
             return View(cachedManufacturer);
+        }
+        
+        [HttpGet("create")]
+        [Authorize(Roles = "Admin")]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost("create")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create(ManufacturerCreateViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                // return View(model);
+                return BadRequest(ModelState);
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            var manufacturer = model.Adapt<ManufacturerRequestDTO>();
+
+            var postResult = await _manufacturerService.CreateManufacturerAsync(manufacturer);
+
+            return RedirectToAction(nameof(List));
+        }
+
+        [HttpGet("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var manufacturer = await _manufacturerService.GetManufacturerAsync(id);
+
+            if (manufacturer == null)
+            {
+                return NotFound();
+            }
+
+            return View(manufacturer.Adapt<ManufacturerUpdateViewModel>());
+        }
+
+        [HttpPost("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int id, ManufacturerUpdateViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+                // return BadRequest(ModelState);
+            }
+
+            var manufacturer = model.Adapt<ManufacturerRequestDTO>();
+
+            var manufacturerResult = await _manufacturerService.UpdateManufacturerAsync(id, manufacturer);
+
+            return RedirectToAction(nameof(List));
+        }
+
+        [HttpGet("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var manufacturer = await _manufacturerService.GetManufacturerAsync(id);
+
+            if (manufacturer == null)
+            {
+                return NotFound();
+            }
+
+            return View(manufacturer.Adapt<ManufacturerDeleteViewModel>());
+        }
+
+        [HttpPost("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            // Perform the deletion
+            var res = await _manufacturerService.DeleteManufacturerByIdAsync(id);
+
+            // Remove the cached item, if applicable
+            string cacheKey = $"manufacturerDetail_{id}";
+            _memoryCache.Remove(cacheKey);
+
+            if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
+            {
+                return View();
+            }
+            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted"});
         }
     }
 }

@@ -13,7 +13,7 @@ public class ProductCreateViewModel
     public double Price { get; set; }
 
     [MaxLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
-    public string Description { get; set; }
+    public string? Description { get; set; } = "";
 
     [Required(ErrorMessage = "Stock is required")]
     [Range(0, int.MaxValue, ErrorMessage = "Stock must be non-negative")]
@@ -27,8 +27,12 @@ public class ProductCreateViewModel
     public int ManufacturerId { get; set; }
 
     [Display(Name = "Category")]
-    public List<int> SelectedCategoryIds { get; set; }
+    [Range(0, 100, ErrorMessage = "Must be index of category")]
+    public List<int>? CategoryIds { get; set; }
 
-    public List<SelectListItem> ManufacturerOptions { get; set; }
-    public List<SelectListItem> CategoryOptions { get; set; }
+    [Display(Name = "PrimaryCategory")]
+    public int? PrimaryCategoryId { get; set; }
+
+    public List<SelectListItem>? ManufacturerOptions { get; set; }
+    public List<SelectListItem>? CategoryOptions { get; set; }
 }

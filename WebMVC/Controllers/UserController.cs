@@ -13,13 +13,15 @@ namespace WebMVC.Controllers
     [Route("users")]
     public class UserController : Controller
     {
-        private readonly IUserService _UserService;
+        private readonly IUserService _userService;
         private readonly UserManager<LocalIdentityUser> _userManager;
+        private readonly IMemoryCache _memoryCache;
 
-        public UserController(IUserService UserService, UserManager<LocalIdentityUser> userManager)
+        public UserController(IUserService userService, UserManager<LocalIdentityUser> userManager, IMemoryCache memoryCache)
         {
-            _UserService = UserService;
+            _userService = userService;
             _userManager = userManager;
+            _memoryCache = memoryCache;
         }
 
         [HttpGet("list")]
@@ -33,15 +35,26 @@ namespace WebMVC.Controllers
         [Authorize(Roles = "Admin, User")]
         public async Task<IActionResult> Detail(int id)
         {
-            var user = await _UserService.GetIdentityUserAsync(id);
-            if (user == null)
+            string cacheKey = $"UserDetail_{id}";
+            if (!_memoryCache.TryGetValue(cacheKey, out UserDetailViewModel? cachedUser))
             {
-                return NotFound();
+                var user = await _userService.GetIdentityUserAsync(id);
+                if (user == null)
+                {
+                    return NotFound();
+                }
+
+                cachedUser = user.Adapt<UserDetailViewModel>();
+
+                // Set cache options
+                var cacheEntryOptions = new MemoryCacheEntryOptions()
+                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+
+                // Save data in cache.
+                _memoryCache.Set(cacheKey, cachedUser, cacheEntryOptions);
             }
 
-            var view = user.Adapt<UserDetailViewModel>();
-
-            return View(view);
+            return View(cachedUser);
         }
 
                     
@@ -50,7 +63,7 @@ namespace WebMVC.Controllers
         [Authorize(Roles = "Admin, User")]
         public async Task<IActionResult> Reset(int id)
         {
-            var user = await _UserService.GetIdentityUserAsync(id);
+            var user = await _userService.GetIdentityUserAsync(id);
             if (user == null)
             {
                 return NotFound();
@@ -78,7 +91,7 @@ namespace WebMVC.Controllers
             }
             
 
-            var userDTO = await _UserService.GetIdentityUserAsync(id);
+            var userDTO = await _userService.GetIdentityUserAsync(id);
             var user = await _userManager.FindByEmailAsync(userDTO.Username);
             ViewBag.Username = userDTO.Username;
             var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
@@ -94,7 +107,7 @@ namespace WebMVC.Controllers
 
         private async Task<IActionResult> ListUsers(int? userId)
         {
-            var Users = await _UserService.GetIdentityUsersAsync();
+            var Users = await _userService.GetIdentityUsersAsync();
 
             if (userId.HasValue)
             {

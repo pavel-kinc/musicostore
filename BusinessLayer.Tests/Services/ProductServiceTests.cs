@@ -59,7 +59,7 @@ namespace BusinessLayer.Tests.Services
         [Fact]
         public async Task GetProductsAsync_ShouldReturnList()
         {
-            var (result, totalCount) = await _productService.GetProductsAsync();
+            var (result, totalCount) = await _productService.GetProductsAsync(hideUnpublished: true);
 
             Assert.NotNull(result);
             // Only includes IsPublished products
@@ -85,8 +85,7 @@ namespace BusinessLayer.Tests.Services
             var name = "Piano";
             var upperPrice = 1200.00;
             var manufacturer = "Roland";
-
-            var result = await _productService.GetProductsParamsAsync(name, null, null, upperPrice, null, manufacturer);
+            var (result, _) = await _productService.GetProductsParamsAsync(name, null, null, upperPrice, null, manufacturer);
 
             Assert.NotNull(result);
             Assert.Equal(4, result.First().Id);
