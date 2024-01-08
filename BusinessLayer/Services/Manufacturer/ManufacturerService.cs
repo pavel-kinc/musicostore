@@ -101,7 +101,6 @@ namespace BusinessLayer.Services
 
             var manufacturer = await _dbContext.Manufacturers
                 .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
-                .AsNoTracking()
                 .Where(x => x.Id == manufacturerId)
                 .FirstOrDefaultAsync();
 

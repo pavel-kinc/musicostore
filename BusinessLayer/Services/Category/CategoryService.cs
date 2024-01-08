@@ -100,7 +100,6 @@ namespace BusinessLayer.Services
         {
             return await _dbContext.Categories
                 .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
-                .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
         }
