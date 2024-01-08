@@ -148,6 +148,9 @@ namespace WebMVC.Controllers
                 return NotFound();
             }
             var model = product.Adapt<ProductUpdateViewModel>();
+            model.CategoryIds = product.Categories != null ? product.Categories.Select(c => c.Id).ToList() : new List<int>();
+            model.PrimaryCategoryId = product.PrimaryCategory != null && product.Categories != null ? 
+                product.Categories.ToList().FindIndex(c => c.Name == product.PrimaryCategory.Name) : null;
             model.CategoryOptions = await GetCategoryOptions();
             model.ManufacturerOptions = await GetManufacturerOptions();
 
