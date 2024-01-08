@@ -6,6 +6,7 @@ using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace BusinessLayer.Services
 {
@@ -307,6 +308,17 @@ namespace BusinessLayer.Services
             }
 
             return true;
+        }
+
+        public async Task<List<ProductDetailDTO>> GetProductsByNameAsync(string productName, int resultLimit)
+        {
+            productName = productName.ToLower().Trim();
+
+            return await _dbContext.Products
+                .Where(a => a.IsPublished && a.Name.ToLower().Contains(productName))
+                .Select(a => MapToDetailProduct(a))
+                .Take(resultLimit)
+                .ToListAsync();
         }
     }
 }

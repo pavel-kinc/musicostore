@@ -126,6 +126,8 @@ using (var scope = app.Services.CreateScope())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.UseMiddleware<WebAPI.Middlewares.RequestLoggingMiddleware>("MVC");
+
 app.UseRouting();
 
 app.UseAuthorization();

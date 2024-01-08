@@ -60,6 +60,12 @@
                             <li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Order" asp-action="ShowOrder">Cart</a>
                             </li>
+
+                            <!-- Search Box -->
+                            <form action="/Search/Search" method="get">
+                                <input type="text" name="query" placeholder="Search, e.g. headphones..." />
+                                <input type="submit" value="Search" />
+                            </form>
                         }
                         else
                         {

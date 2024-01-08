@@ -19,6 +19,8 @@ namespace BusinessLayer.Services
         public Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
             int? categoryId, int? manufacturerId, bool hideUnpublished = false);
 
+        public Task<List<ProductDetailDTO>> GetProductsByNameAsync(string productName, int resultLimit);
+
         public Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO);
 
         public Task<(ProductDetailDTO?, ResponseEnum)> UpdateProductAsync(int id, ProductDTO productDTO);
