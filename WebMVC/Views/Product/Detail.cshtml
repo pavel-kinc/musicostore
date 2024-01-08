@@ -58,8 +58,6 @@
 
 @if (User.IsInRole("Admin"))
 {
-    @if (User.IsInRole("Admin"))
-    {
         <div class="btn-group">
             <form asp-action="Edit" asp-controller="Product" asp-route-id="@Model.Id" method="get">
                 <button type="submit" class="btn btn-success">Edit</button>
@@ -75,6 +73,4 @@
             </form>
             }
         </div>
-    }
-    
 }
