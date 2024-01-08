@@ -3,14 +3,12 @@
 <!-- Products Section -->
 <div class="col-6">
     <h3>Products</h3>
-    @if (Model.AssociatedProducts != null && Model.AssociatedProducts.Any())
+    @if (Model.Products != null && Model.Products.Any())
     {
-        foreach (var product in Model.AssociatedProducts)
+        foreach (var product in Model.Products)
         {
-            <div class="border-bottom mb-2">
-                <p>@product.Name</p>
-                <small>@product.Description</small>
-            </div>
+            await Html.RenderPartialAsync("Summary", product);
+            <hr>
         }
     }
     else

@@ -7,7 +7,7 @@ namespace BusinessLayer.Services
     {
         public Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null);
 
-        public Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId);
+        public Task<ManufacturerDetailDTO?> GetManufacturerAsync(int manufacturerId, bool hideUnpublished = false);
 
         public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerRequestDTO manufacturerDTO);
 

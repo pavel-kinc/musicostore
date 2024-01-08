@@ -53,7 +53,9 @@ namespace WebMVC.Controllers
             string cacheKey = $"CategoryDetail_{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out CategoryDetailViewModel? cachedCategory))
             {
-                var category = await _categoryService.GetCategoryAsync(id);
+                bool hideUnpublished = !User.IsInRole("Admin");
+                
+                var category = await _categoryService.GetCategoryAsync(id, hideUnpublished);
                 if (category == null)
                 {
                     return NotFound();

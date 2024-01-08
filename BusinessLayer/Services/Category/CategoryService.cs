@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 using BusinessLayer.Helpers;
+using System.Linq;
 
 namespace BusinessLayer.Services
 {
@@ -17,16 +18,16 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<CategoryDTO?> GetCategoryAsync(int categoryId)
+        public async Task<CategoryDetailDTO?> GetCategoryAsync(int categoryId, bool hideUnpublished = false)
         {
-            var category = await GetCategoryById(categoryId);
+            var category = await GetCategoryById(categoryId, hideUnpublished);
 
             if (category == null)
             {
                 return null;
             }
 
-            return MapToCategory(category);
+            return MapToDetailCategory(category);
         }
 
         public async Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null)
@@ -95,9 +96,10 @@ namespace BusinessLayer.Services
             return ResponseEnum.Ok;
         }
 
-        private async Task<Category?> GetCategoryById(int id)
+        private async Task<Category?> GetCategoryById(int id, bool hideUnpublished = false)
         {
             return await _dbContext.Categories
+                .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
                 .AsNoTracking()
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();

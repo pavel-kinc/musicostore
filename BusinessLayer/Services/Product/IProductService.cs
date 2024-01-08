@@ -5,15 +5,19 @@ namespace BusinessLayer.Services
 {
     public interface IProductService : IBaseService
     {
-        public Task<(IList<ProductDetailDTO>, int totalCount)> GetProductsAsync(int page = 1,
-            int pageSize = 10, int[]? productIds = null);
+        public Task<(IList<ProductSummaryDTO>, int totalCount)> GetProductsAsync(int page = 1,
+            int pageSize = 10, int[]? productIds = null, bool hideUnpublished = false);
 
-        public Task<ProductDetailDTO?> GetProductAsync(int productId);
+        public Task<ProductDetailDTO?> GetProductAsync(int productId, bool hideUnpublished = false);
 
-        public Task<List<ProductDetailDTO>> GetProductsParamsAsync(
-            string? name, string? description, 
-            double? lowerPrice, double? upperPrice, 
-            string? category, string? manufacturer);
+        public Task<(List<ProductSummaryDTO>, int totalCount)> GetProductsParamsAsync(
+            string? name = null, string? description = null, 
+            double? lowerPrice = null, double? upperPrice = null, 
+            string? category = null, string? manufacturer = null, bool hideUnpublished = false,
+            int page = 1, int pageSize = 10, int[]? productIds = null);
+
+        public Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
+            int? categoryId, int? manufacturerId, bool hideUnpublished = false);
 
         public Task<(ProductDetailDTO?, ResponseEnum)> CreateProductAsync(ProductDTO productDTO);
 

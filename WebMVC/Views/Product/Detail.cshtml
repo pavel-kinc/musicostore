@@ -2,32 +2,66 @@
 @model ProductDetailViewModel
 
 <div class="col-12">
-    <h2>@Model.Name</h2>
-    <!-- <script>alert('XSS Attack');</script> -->
-    <p>@Html.Raw(Model.Price)</p>
-    <p>@Html.Raw(Model.Description)</p>
-    <p>@Html.Raw(Model.Stock)</p>
-</div>
+    <h4>@Model.Name</h4>
+    <b>Primary Category: </b>@(Model.PrimaryCategory != null ? Model.PrimaryCategory.Name : "No primary category")<br>
 
-<!-- Manufacturer Details -->
-<div class="col-12 text-right">
-    <strong>Manufactured by: </strong>@Model.ManufacturerName
-</div>
+    <div class="col-6">
+        <b>Categories: </b>
 
-<!-- Categories Section -->
-<div class="col-6">
-    <h3>Categories</h3>
-    @if (Model.CategoryNames != null && Model.CategoryNames.Any())
-    {
-        foreach (var category in Model.CategoryNames)
+        @if (Model.Categories != null && Model.Categories.Any())
         {
-            <div class="border-bottom mb-2">
-                <p>@category</p>
-            </div>
+
+            @foreach (var category in Model.Categories)
+            {
+                @category.Name
+
+                @if (category.Name != Model.Categories.Last().Name)
+                {
+                    @Html.Raw(" | ")
+                }
+            }
         }
-    }
-    else
+        else
+        {
+            <p>No categories assigned.</p>
+        }
+    </div>
+
+    <b>Price: </b>@Model.Price<br>
+    <b>Stock: </b>@Model.Stock<br>
+    <b>Description: </b>@Model.Description<br>
+
+
+    @if (User.IsInRole("Admin"))
     {
-        <p>No categories assigned.</p>
+        <b>IsPublished: </b>@Model.IsPublished<br>
     }
+
 </div>
+
+<div class="col-12 text-right">
+    <strong>Manufactured by: </strong>@Model.Manufacturer!.Name
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="btn-group">
+            <form asp-action="Edit" asp-controller="Product" asp-route-id="@Model.Id" method="get">
+                <button type="submit" class="btn btn-success">Edit</button>
+            </form>
+
+            <form asp-action="Delete" asp-controller="Product" asp-route-id="@Model.Id" method="get">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+            @if (!@Model.IsPublished)
+            {
+            <form asp-action="Publish" asp-controller="Product" asp-route-id="@Model.Id" method="get">
+                <button type="submit" class="btn btn-info">Publish Product</button>
+            </form>
+            }
+        </div>
+    }
+    
+}

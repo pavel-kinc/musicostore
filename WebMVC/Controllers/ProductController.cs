@@ -1,11 +1,14 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
+using WebMVC.Models;
 using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers
@@ -15,35 +18,51 @@ namespace WebMVC.Controllers
     public class ProductController : Controller
     {
         private readonly IProductService _productService;
+        private readonly IManufacturerService _manufacturerService;
+        private readonly ICategoryService _categoryService;
         private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly IMemoryCache _memoryCache;
 
         public ProductController(IProductService productService, UserManager<LocalIdentityUser> userManager,
-            IMemoryCache memoryCache)
+            IMemoryCache memoryCache, ICategoryService categoryService, IManufacturerService manufacturerService)
         {
             _productService = productService;
             _userManager = userManager;
             _memoryCache = memoryCache;
+            _categoryService = categoryService;
+            _manufacturerService = manufacturerService;
         }
 
         [HttpGet("list")]
         [AllowAnonymous]
-        public async Task<IActionResult> List(int page = 1, int pageSize = 10)
+        public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10)
         {
-            var (products, totalCount) = await _productService.GetProductsAsync(page, pageSize);
+            model.SearchForm ??= new ProductSearchFormViewModel();
+
+            var searchModel = model.SearchForm;
+
+            if (!User.IsInRole("Admin"))
+            {
+                searchModel.IsPublished = true;
+            }
+
+            var (products, totalCount) = await _productService.GetProductsParamsAsync(
+                searchModel.Name, searchModel.Description,
+                searchModel.LowerPrice, searchModel.HigherPrice,
+                searchModel.CategoryName, searchModel.ManufacturerName,
+                searchModel.IsPublished, page: page, pageSize: pageSize);
 
             if (!products.Any())
             {
                 return NotFound();
             }
-
             var viewModel = new ProductListViewModel
             {
-                Products = products.Adapt<List<ProductDetailViewModel>>(),
+                Products = products.Adapt<List<ProductSummaryViewModel>>(),
                 CurrentPage = page,
-                TotalPages = (int)Math.Ceiling((double)totalCount / pageSize)
+                TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
+                SearchForm = searchModel.Adapt<ProductSearchFormViewModel>(),
             };
-
             return View(viewModel);
         }
 
@@ -73,7 +92,32 @@ namespace WebMVC.Controllers
             return View(cachedProduct);
         }
 
+        [HttpGet("publish/{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Publish(int id)
+        {
+            var result = await _productService.PublishProductAsync(id, true);
+            if(result != BusinessLayer.Helpers.ResponseEnum.Ok)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
+            }
+
+            return RedirectToAction(nameof(Detail), new { id });
+        }
+
+        [HttpGet("create")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create()
+        {
+            ProductCreateViewModel model = new ProductCreateViewModel();
+            model.CategoryOptions = await GetCategoryOptions();
+            model.ManufacturerOptions = await GetManufacturerOptions();
+
+            return View(model);
+        }
+
         [HttpPost("create")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(ProductCreateViewModel model)
         {
             if (!ModelState.IsValid)
@@ -82,33 +126,35 @@ namespace WebMVC.Controllers
                 return BadRequest(ModelState);
             }
 
-            var user = await _userManager.GetUserAsync(User);
-
-            if (user == null)
-            {
-                return Unauthorized();
-            }
-
             var product = model.Adapt<ProductDTO>();
 
-            var postResult = await _productService.CreateProductAsync(product);
+            var (postResult, response) = await _productService.CreateProductAsync(product);
 
-            return RedirectToAction(nameof(HomeController.Index), "Home");
-            // It would have been better to redirect to the Update/Detail Page.
-            // return RedirectToAction(nameof(Edit), new { id = postResult.PostId });
+            if (response == ResponseEnum.Ok)
+            {
+                return RedirectToAction(nameof(Detail), new { id = postResult!.Id });
+            }
+            return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
         }
         
         [HttpGet("edit/{id:int}")]
         public async Task<IActionResult> Edit(int id)
         {
             var product = await _productService.GetProductAsync(id);
+            
 
             if (product == null)
             {
                 return NotFound();
             }
+            var model = product.Adapt<ProductUpdateViewModel>();
+            model.CategoryIds = product.Categories != null ? product.Categories.Select(c => c.Id).ToList() : new List<int>();
+            model.PrimaryCategoryId = product.PrimaryCategory != null && product.Categories != null ? 
+                product.Categories.ToList().FindIndex(c => c.Name == product.PrimaryCategory.Name) : null;
+            model.CategoryOptions = await GetCategoryOptions();
+            model.ManufacturerOptions = await GetManufacturerOptions();
 
-            return View(product.Adapt<ProductUpdateViewModel>());
+            return View(model);
         }
 
         [HttpPost("edit/{id:int}")]
@@ -117,19 +163,13 @@ namespace WebMVC.Controllers
             if (!ModelState.IsValid)
             {
                 return View(model);
-                // return BadRequest(ModelState);
             }
-
-            // if (!await IsUserThePostOwner(id))
-            // {
-            //     return BadRequest();
-            // }
 
             var product = model.Adapt<ProductDTO>();
 
-            var productResult = await _productService.UpdateProductAsync(id, product);
+            var (productResult, response) = await _productService.UpdateProductAsync(id, product);
 
-            return View(productResult.Adapt<ProductUpdateViewModel>());
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("delete/{id:int}")]
@@ -165,6 +205,35 @@ namespace WebMVC.Controllers
             _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
+        }
+
+        private async Task<List<SelectListItem>> GetManufacturerOptions()
+        {
+            List<ManufacturerDTO> manufacturers = await _manufacturerService.GetManufacturersAsync();
+
+            var options = manufacturers.Select(c => new SelectListItem
+            {
+                Value = c.Id.ToString(),
+                Text = c.Name
+            }).ToList();
+
+            return options;
+        }
+
+        private async Task<List<SelectListItem>> GetCategoryOptions()
+        {
+
+            List<CategoryDTO> categories = await _categoryService.GetCategoriesAsync();
+
+            // Populate CategoryOptions
+            var options = categories.Select(c => new SelectListItem
+            {
+                Value = c.Id.ToString(),
+                Text = c.Name
+            }).ToList();
+
+
+            return options;
         }
     }
 }

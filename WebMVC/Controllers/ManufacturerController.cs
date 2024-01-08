@@ -53,7 +53,8 @@ namespace WebMVC.Controllers
             string cacheKey = $"ManufacturerDetail_{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out ManufacturerDetailViewModel? cachedManufacturer))
             {
-                var manufacturer = await _manufacturerService.GetManufacturerAsync(id);
+                bool hideUnpublished = !User.IsInRole("Admin");
+                var manufacturer = await _manufacturerService.GetManufacturerAsync(id, hideUnpublished);
                 if (manufacturer == null)
                 {
                     return NotFound();
