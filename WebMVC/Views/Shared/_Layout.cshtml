@@ -48,9 +48,12 @@
                             <li>
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
                             </li>
-                            <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Search" asp-action="Index">Search</a>
-                            </li>
+
+                            <!-- Search Box -->
+                            <form action="/Search/Search" method="get">
+                                <input type="text" name="query" placeholder="Search, e.g. headphones..." />
+                                <input type="submit" value="Search" />
+                            </form>
                         }
                         else
                         {

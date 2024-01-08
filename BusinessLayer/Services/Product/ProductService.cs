@@ -278,8 +278,10 @@ namespace BusinessLayer.Services
 
         public async Task<List<ProductDetailDTO>> GetProductsByNameAsync(string productName)
         {
+            productName = productName.ToLower().Trim();
+
             return await _dbContext.Products
-                .Where(a => a.IsPublished && a.Name.Contains(productName))
+                .Where(a => a.IsPublished && a.Name.ToLower().Contains(productName))
                 .Select(a => MapToDetailProduct(a))
                 .ToListAsync();
         }

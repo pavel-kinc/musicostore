@@ -16,16 +16,12 @@ namespace WebMVC.Controllers
         private readonly ICategoryService _categoryService;
         private readonly IManufacturerService _manufacturerService;
         private readonly IProductService _productService;
-        private readonly UserManager<LocalIdentityUser> _userManager;
-        private readonly IMemoryCache _memoryCache;
 
-        public SearchController(ICategoryService categoryService, IManufacturerService manufacturerService, IProductService productService, UserManager<LocalIdentityUser> userManager, IMemoryCache memoryCache)
+        public SearchController(ICategoryService categoryService, IManufacturerService manufacturerService, IProductService productService)
         {
             _categoryService = categoryService;
             _manufacturerService = manufacturerService;
             _productService = productService;
-            _userManager = userManager;
-            _memoryCache = memoryCache;
         }
 
         public IActionResult Index()
@@ -40,6 +36,7 @@ namespace WebMVC.Controllers
 
             var viewModel = new SearchViewModel
             {
+                searchQuery = query,
                 Manufacturers = manufacturers.Adapt<List<ManufacturerSearchViewModel>>(),
                 Categories = categories.Adapt<List<CategorySearchViewModel>>(),
                 Products = products.Adapt<List<ProductSearchViewModel>>(),

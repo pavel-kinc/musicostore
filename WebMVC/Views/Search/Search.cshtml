@@ -1,15 +1,10 @@
 ﻿@model SearchViewModel
-
-<!-- Search Box -->
-<form action="/Search/Search" method="get">
-    <input type="text" name="query" placeholder="Search products, categories, manufacturers..."/>
-    <input type="submit" value="Search" />
-</form>
-
 <!-- Display Results -->
 @if (Model != null)
 {
     <div>
+        <h1>Search results for: <i>@Model.searchQuery</i></h1>
+
         <h2>Products</h2>
         @if (Model.Products != null && Model.Products.Any())
         {

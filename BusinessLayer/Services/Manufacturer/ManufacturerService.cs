@@ -114,8 +114,10 @@ namespace BusinessLayer.Services
 
         public async Task<List<ManufacturerDTO>> GetManufacturersByNameAsync(string manufacturerName)
         {
+            manufacturerName = manufacturerName.ToLower().Trim();
+
             return await _dbContext.Manufacturers
-                .Where(a => a.Name.Contains(manufacturerName))
+                .Where(a => a.Name.ToLower().Contains(manufacturerName))
                 .Select(a => MapToManufacturer(a))
                 .ToListAsync();
         }
