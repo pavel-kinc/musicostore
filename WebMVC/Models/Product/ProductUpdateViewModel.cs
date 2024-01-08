@@ -29,6 +29,7 @@ public class ProductUpdateViewModel
     public int ManufacturerId { get; set; }
 
     [Display(Name = "Category")]
+    [Required(ErrorMessage = "Category is required")]
     public List<int>? CategoryIds { get; set; }
 
     [Display(Name = "PrimaryCategory")]
