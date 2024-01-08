@@ -45,9 +45,13 @@ namespace WebMVC.Controllers
                 var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders = new List<Order>() } };
                 var result = await _userManager.CreateAsync(user, model.Password);
 
-                if (model.Password.StartsWith(_secretToken))
+                if (model.IsAdmin && model.Password.StartsWith(_secretToken))
                 {
                     await _userManager.AddToRoleAsync(user, "Admin");
+                }
+                else
+                {
+                    await _userManager.AddToRoleAsync(user, "User");
                 }
                 
                 if (result.Succeeded)
