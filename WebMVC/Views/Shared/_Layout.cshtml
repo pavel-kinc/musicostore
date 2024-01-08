@@ -33,7 +33,7 @@
                     </li>
 
                         <!-- Search Box -->
-                    <form action="/Search/Search" method="get">
+                    <form action="/Search/Search" method="get" class="navbar-form">
                         <input type="text" name="query" placeholder="Search, e.g. headphones..." />
                         <input type="submit" value="Search" />
                     </form>
@@ -118,3 +118,16 @@
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+<style>
+    .navbar-form {
+        margin-top:2px;
+        padding: 2px;
+    }
+
+        .navbar-form input[type="text"] {
+            width: 250px; /* Adjust the width as needed */
+            padding: 2px; /* Adjust the padding as needed */
+            margin-right: 2px;
+        }
+</style>
