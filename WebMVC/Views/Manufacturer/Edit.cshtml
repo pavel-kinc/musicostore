@@ -1,1 +1,13 @@
-﻿
+﻿@using WebMVC.Models.Manufacturer;
+@model ManufacturerUpdateViewModel
+
+@using (Html.BeginForm("Edit", "Manufacturer", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(model => model.Name)
+        @Html.EditorFor(model => model.Name)
+        @Html.ValidationMessageFor(model => model.Name)
+    </div>
+
+    <button type="submit">Update my manufacturer</button>
+}

@@ -1,6 +1,12 @@
 ﻿@using WebMVC.Models.Manufacturer;
 @model ManufacturerListViewModel
 
+<form asp-action="Create" asp-controller="Manufacturer" method="get">
+    <button type="submit" class="btn btn-primary">Create new manufacturer</button>
+</form>
+
+<hr/>
+
 @foreach (var manufacturer in Model.Manufacturers)
 {
     <div class="row mb-4">
