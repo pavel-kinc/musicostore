@@ -27,6 +27,7 @@ public class ProductCreateViewModel
     public int ManufacturerId { get; set; }
 
     [Display(Name = "Category")]
+    [Range(0, 100, ErrorMessage = "Must be index of category")]
     public List<int>? CategoryIds { get; set; }
 
     [Display(Name = "PrimaryCategory")]
