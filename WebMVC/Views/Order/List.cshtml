@@ -1,6 +1,8 @@
 ﻿@using WebMVC.Models.Order;
 @model OrderListViewModel
 
+<h1>Order History</h1>
+
 @if (Model.Orders != null && Model.Orders.Any())
 {
     @foreach (var order in Model.Orders)
@@ -15,5 +17,5 @@
 }
 else
 {
-    <div>No orders.</div>
+    <div>You don't have any orders yet.</div>
 }

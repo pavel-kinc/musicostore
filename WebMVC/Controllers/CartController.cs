@@ -33,7 +33,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpGet("")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(User);
@@ -53,9 +53,9 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("add-to-cart")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddToCart(int productId, int quantity, double productPrice)
+        public async Task<IActionResult> AddToCart(int productId, int amount, double productPrice, int productStock)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
@@ -80,13 +80,15 @@ namespace WebMVC.Controllers
 
             if (existingOrderProduct != null)
             {
+                var newAmount = existingOrderProduct.Amount + amount;
+
                 // Update existing product in order
                 var orderProductCreateDTO = new OrderProductCreateDTO
                 {
                     OrderId = openOrder.Id,
                     ProductId = existingOrderProduct.ProductId,
                     ProductPrice = existingOrderProduct.ProductPrice,
-                    Amount = existingOrderProduct.Amount + quantity
+                    Amount = newAmount > productStock ? productStock : newAmount,
                 };
 
                 var (orderProduct, updateStatus) = await _orderProductService.UpdateOrderProductAsync(openOrder.Id, existingOrderProduct.ProductId, orderProductCreateDTO);
@@ -103,7 +105,7 @@ namespace WebMVC.Controllers
                     OrderId = openOrder.Id,
                     ProductId = productId,
                     ProductPrice = productPrice,
-                    Amount = quantity
+                    Amount = amount
                 };
 
                 var (orderProduct, createStatus) = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);
@@ -117,7 +119,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("update-product")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateProductAmount(int orderId, int productId, double productPrice, int newAmount)
         {
@@ -138,7 +140,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("delete-product")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteProductFromOrder(int orderId, int productId)
         {
@@ -151,23 +153,29 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("pay-order")]
-        [Authorize(Roles = "User, Admin")]
-        public async Task<IActionResult> PayOrder(int orderId)
+        [Authorize(Roles = "User")]
+        public async Task<IActionResult> PayOrder()
         {
-            var orderStatus = await _orderService.SetStatusOrderAsync(orderId, OrderStatusEnum.Paid);
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            var openOrder = await _orderService.GetOpenOrderForUserAsync(user.UserId);
+
+            if (openOrder == null || openOrder.OrderProducts == null || !openOrder.OrderProducts.Any())
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
+            }
+
+            var orderStatus = await _orderService.SetStatusOrderAsync(openOrder.Id, OrderStatusEnum.Paid);
             if (orderStatus != ResponseEnum.Ok)
             {
                 return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
             }
 
-            var order = await _orderService.GetOrderAsync(orderId);
-
-            if (order == null || order.OrderProducts == null || !order.OrderProducts.Any())
-            {
-                return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
-            }
-
-            foreach (var orderProduct in order.OrderProducts)
+            foreach (var orderProduct in openOrder.OrderProducts)
             {
                 var productStatus = await _productService.UpdateProductStockAsync(orderProduct.Product.Id, orderProduct.Amount);
                 if (productStatus != ResponseEnum.Ok)
