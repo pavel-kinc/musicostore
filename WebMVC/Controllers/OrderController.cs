@@ -152,9 +152,6 @@ namespace WebMVC.Controllers
             }
             
             await _orderService.SetStatusOrderAsync(id, model.Status);
-            
-            string cacheKey = $"OrderDetail_{id}";
-            _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
         }
