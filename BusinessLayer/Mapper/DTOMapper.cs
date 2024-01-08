@@ -80,5 +80,13 @@ namespace BusinessLayer.Mapper
                 Username = user.Username,
             };
         }
+        public static UserResponseDTO MapToUserResponseDTO(LocalIdentityUser user)
+        {
+            return new UserResponseDTO
+            {
+                Id = user.UserId,
+                Username = user.Email!,
+            };
+        }
     }
 }

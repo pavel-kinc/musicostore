@@ -9,6 +9,7 @@ using WebMVC.Models.Manufacturer;
 
 namespace WebMVC.Controllers
 {
+    [Route("manufacturers")]
     public class ManufacturerController : Controller
     {
         private readonly IManufacturerService _manufacturerService;

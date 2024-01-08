@@ -33,11 +33,12 @@
 
                     @if (SignInManager.IsSignedIn(User))
                     {
+                        var user = await UserManager.GetUserAsync(User);
                         <li>
-                            <a asp-area="" class="nav-link text-dark">Hello @UserManager.GetUserName(User)!</a>
+                                <a asp-area="" asp-controller="User" asp-action="Detail" asp-route-id="@user.UserId" class="nav-link text-dark">@user.UserName</a>
                         </li>
 
-                        var user = await UserManager.GetUserAsync(User);
+                        
                         @if (user != null && (await UserManager.IsInRoleAsync(user, "User")))
                         {
                             // USER PART
@@ -47,6 +48,12 @@
                             <li>
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
                             </li>
+
+                            <!-- Search Box -->
+                            <form action="/Search/Search" method="get">
+                                <input type="text" name="query" placeholder="Search, e.g. headphones..." />
+                                <input type="submit" value="Search" />
+                            </form>
                         }
                         else
                         {
@@ -60,6 +67,7 @@
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="ListAllOrders">Manage orders</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Manufacturer" asp-action="List">Manage manufacturers</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Category" asp-action="List">Manage categories</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="User" asp-action="List">Manage users</a></li>
                                 </ul>
                             </li>
                         }
