@@ -171,6 +171,29 @@ namespace BusinessLayer.Services
             return (MapToDetailProduct(product), ResponseEnum.Ok);
         }
 
+        public async Task<ResponseEnum> UpdateProductStockAsync(int productId, int lowerStockBy)
+        {
+            var product = await GetProductById(productId);
+
+            if (product == null)
+            {
+                return ResponseEnum.BadRequest;
+            }
+
+            product.Stock -= lowerStockBy;
+            if (product.Stock < 0)
+            {
+                product.Stock = 0;
+            }
+
+            _dbContext.Products
+                .Update(product);
+
+            await _dbContext.SaveChangesAsync();
+
+            return ResponseEnum.Ok;
+        }
+
         public async Task<ResponseEnum> PublishProductAsync(int id, bool publish)
         {
             var entity = await GetProductById(id);

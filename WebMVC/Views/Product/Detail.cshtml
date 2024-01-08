@@ -36,7 +36,7 @@
     {
         @if (Model.Stock > 0)
         {
-            <form asp-action="AddToCart" asp-controller="Order" method="post">
+            <form asp-action="AddToCart" asp-controller="Cart" method="post">
                 <input type="hidden" name="productId" value="@Model.Id" />
                 <input type="number" name="quantity" value="1" min="1" max="@Model.Stock" />
                 <input type="hidden" name="productPrice" value="@Model.Price"/>
