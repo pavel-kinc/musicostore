@@ -43,7 +43,7 @@ namespace WebMVC.Controllers
                 }
                 else
                 {
-                    await _userManager.AddToRoleAsync(user, "User");
+                    return View("UserError", new UserErrorViewModel { Message = "If you want to register as Admin your password must start with \"ML3*\">" });
                 }
 
 

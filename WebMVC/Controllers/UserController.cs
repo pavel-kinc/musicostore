@@ -90,7 +90,6 @@ namespace WebMVC.Controllers
                 }
             }
             
-
             var userDTO = await _userService.GetIdentityUserAsync(id);
             var user = await _userManager.FindByEmailAsync(userDTO.Username);
             ViewBag.Username = userDTO.Username;
