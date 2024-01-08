@@ -55,7 +55,7 @@ namespace WebMVC.Controllers
         [HttpPost("add-to-cart")]
         [Authorize(Roles = "User, Admin")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddToCart(int productId, int quantity, double productPrice)
+        public async Task<IActionResult> AddToCart(int productId, int amount, double productPrice, int productStock)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
@@ -80,13 +80,15 @@ namespace WebMVC.Controllers
 
             if (existingOrderProduct != null)
             {
+                var newAmount = existingOrderProduct.Amount + amount;
+
                 // Update existing product in order
                 var orderProductCreateDTO = new OrderProductCreateDTO
                 {
                     OrderId = openOrder.Id,
                     ProductId = existingOrderProduct.ProductId,
                     ProductPrice = existingOrderProduct.ProductPrice,
-                    Amount = existingOrderProduct.Amount + quantity
+                    Amount = newAmount > productStock ? productStock : newAmount,
                 };
 
                 var (orderProduct, updateStatus) = await _orderProductService.UpdateOrderProductAsync(openOrder.Id, existingOrderProduct.ProductId, orderProductCreateDTO);
@@ -103,7 +105,7 @@ namespace WebMVC.Controllers
                     OrderId = openOrder.Id,
                     ProductId = productId,
                     ProductPrice = productPrice,
-                    Amount = quantity
+                    Amount = amount
                 };
 
                 var (orderProduct, createStatus) = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);

@@ -38,10 +38,12 @@
         }
     </table>
 
+    <b>Total price: @Model.TotalPrice</b>
+
     @using (Html.BeginForm("PayOrder", "Cart", FormMethod.Post))
     {
         <input type="hidden" name="orderId" value="@Model.Id" />
-        <input type="submit" value="Pay order" />
+        <input type="submit" class="btn btn-primary" value="Pay order" />
     }
 }
 else
