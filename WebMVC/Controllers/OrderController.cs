@@ -182,5 +182,46 @@ namespace WebMVC.Controllers
 
             return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted" });
         }
+
+        [HttpGet("cart")]
+        [Authorize(Roles = "User, Admin")]
+        public async Task<IActionResult> Cart()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            var cartOrder = await _orderService.GetOpenOrderForUserAsync(user.UserId);
+
+            if (cartOrder == null)
+            {
+                return View(); // Empty cart
+            }
+
+            return View(cartOrder.Adapt<OrderDetailViewModel>());
+        }
+
+        //[HttpPost("updateproduct")]
+        //public async Task<IActionResult> UpdateProductAmount(int orderId, int productId, int newAmount)
+        //{
+        //    await _orderProductService.UpdateOrderProductAmountAsync(orderId, productId, newAmount);
+        //    return RedirectToAction("Cart");
+        //}
+
+        //[HttpPost("deleteproduct")]
+        //public async Task<IActionResult> DeleteProductFromOrder(int orderId, int productId)
+        //{
+        //    await _orderProductService.DeleteOrderProductAsync(orderId, productId);
+        //    return RedirectToAction("Cart");
+        //}
+
+        //[HttpPost("confirmorder")]
+        //public async Task<IActionResult> ConfirmOrder(int orderId)
+        //{
+        //    await _orderService.ConfirmOrderAsync(orderId);
+        //    return RedirectToAction("Cart");
+        //}
     }
 }

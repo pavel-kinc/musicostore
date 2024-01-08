@@ -40,6 +40,20 @@ namespace BusinessLayer.Services
             return MapToOrderDTO(order);
         }
 
+        public async Task<OrderDTO?> GetOpenOrderForUserAsync(int userId)
+        {
+            var order = await _dbContext.Orders
+                .Where(o => o.UserId == userId && o.Status == OrderStatusEnum.Opened)
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+            {
+                return null;
+            }
+
+            return MapToOrderDTO(order);
+        }
+
         public async Task<(OrderDTO?, ResponseEnum)> CreateOrderAsync(OrderCreateDTO orderCreateDTO)
         {
             if (await IsUserValidAsync(orderCreateDTO) == false)

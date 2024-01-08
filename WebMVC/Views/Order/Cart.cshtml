@@ -1,0 +1,49 @@
+﻿@model WebMVC.Models.Order.OrderDetailViewModel
+
+<h2>Your Cart</h2>
+
+@if (Model != null && Model.OrderProducts != null && Model.OrderProducts.Any())
+{
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Amount</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var item in Model.OrderProducts)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Amount</td>
+                <td>@item.ProductPrice</td>
+                <td>
+                    @using (Html.BeginForm("UpdateAmount", "Cart", FormMethod.Post))
+                    {
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <input type="number" name="newAmount" value="@item.Amount" min="1" />
+                        <input type="submit" value="Update" />
+                    }
+                    @using (Html.BeginForm("DeleteProduct", "Cart", FormMethod.Post))
+                    {
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <input type="submit" value="Delete" />
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+
+    @using (Html.BeginForm("ConfirmOrder", "Cart", FormMethod.Post))
+    {
+        <input type="hidden" name="orderId" value="@Model.Id" />
+        <input type="submit" value="Confirm Order" />
+    }
+}
+else
+{
+    <p>Your cart is empty.</p>
+}
