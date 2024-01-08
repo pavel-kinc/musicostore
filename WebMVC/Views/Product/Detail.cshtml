@@ -39,6 +39,7 @@
             <form asp-action="AddToCart" asp-controller="Order" method="post">
                 <input type="hidden" name="productId" value="@Model.Id" />
                 <input type="number" name="quantity" value="1" min="1" max="@Model.Stock" />
+                <input type="hidden" name="productPrice" value="@Model.Price"/>
                 <button type="submit" class="btn btn-primary">Add to Cart</button>
             </form>
         }

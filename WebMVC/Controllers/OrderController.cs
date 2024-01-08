@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
@@ -201,6 +202,70 @@ namespace WebMVC.Controllers
             }
 
             return View(cartOrder.Adapt<OrderDetailViewModel>());
+        }
+
+        [HttpPost("add-to-cart")]
+        [Authorize(Roles = "User, Admin")]
+        public async Task<IActionResult> AddToCart(int productId, int quantity, double productPrice)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            // Check for an existing open order
+            var openOrder = await _orderService.GetOpenOrderForUserAsync(user.UserId);
+
+            if (openOrder == null)
+            {
+                // Create a new order if no open order exists
+                (openOrder, var status) = await _orderService.CreateOrderAsync(new OrderCreateDTO { UserId = user.UserId });
+                if (status != ResponseEnum.Ok || openOrder == null)
+                {
+                    // TODO change to an internal error
+                    return View("UserError", new UserErrorViewModel { Message = "Order could not be created" });
+                }
+            }
+
+            var existingOrderProduct = openOrder.OrderProducts?.FirstOrDefault(op => op.ProductId == productId);
+
+            if (existingOrderProduct != null)
+            {
+                // Update existing product in order
+                var orderProductCreateDTO = new OrderProductCreateDTO
+                {
+                    OrderId = openOrder.Id,
+                    ProductId = existingOrderProduct.ProductId,
+                    ProductPrice = existingOrderProduct.ProductPrice,
+                    Amount = existingOrderProduct.Amount + quantity
+                };
+
+                var (orderProduct, updateStatus) = await _orderProductService.UpdateOrderProductAsync(openOrder.Id, existingOrderProduct.ProductId, orderProductCreateDTO);
+                if (updateStatus != ResponseEnum.Ok)
+                {
+                    return View("UserError", new UserErrorViewModel { Message = "Unable to update product quantity in order" });
+                }
+            }
+            else
+            {
+                // Add a new product to the order
+                var orderProductCreateDTO = new OrderProductCreateDTO
+                {
+                    OrderId = openOrder.Id,
+                    ProductId = productId,
+                    ProductPrice = productPrice,
+                    Amount = quantity
+                };
+
+                var (orderProduct, createStatus) = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);
+                if (createStatus != ResponseEnum.Ok)
+                {
+                    return View("UserError", new UserErrorViewModel { Message = "Unable to add product to order" });
+                }
+            }
+
+            return RedirectToAction("Cart");
         }
 
         //[HttpPost("updateproduct")]
