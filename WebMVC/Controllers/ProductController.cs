@@ -52,10 +52,6 @@ namespace WebMVC.Controllers
                 searchModel.CategoryName, searchModel.ManufacturerName,
                 searchModel.IsPublished, page: page, pageSize: pageSize);
 
-            if (!products.Any())
-            {
-                return NotFound();
-            }
             var viewModel = new ProductListViewModel
             {
                 Products = products.Adapt<List<ProductSummaryViewModel>>(),
