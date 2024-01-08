@@ -17,6 +17,10 @@ namespace WebMVC.Controllers
         private readonly IManufacturerService _manufacturerService;
         private readonly IProductService _productService;
 
+        private const int ManufacturersResultLimit = 2;
+        private const int CategoriesResultLimitLimit = 3;
+        private const int ProductsResultLimit = 5;
+
         public SearchController(ICategoryService categoryService, IManufacturerService manufacturerService, IProductService productService)
         {
             _categoryService = categoryService;
@@ -30,9 +34,9 @@ namespace WebMVC.Controllers
         }
         public async Task<ActionResult> Search(string query)
         {
-            var manufacturers = await _manufacturerService.GetManufacturersByNameAsync(query);
-            var categories = await _categoryService.GetCategoriesByNameAsync(query);
-            var products = await _productService.GetProductsByNameAsync(query);
+            var manufacturers = await _manufacturerService.GetManufacturersByNameAsync(query, ManufacturersResultLimit);
+            var categories = await _categoryService.GetCategoriesByNameAsync(query, CategoriesResultLimitLimit);
+            var products = await _productService.GetProductsByNameAsync(query, ProductsResultLimit);
 
             var viewModel = new SearchViewModel
             {

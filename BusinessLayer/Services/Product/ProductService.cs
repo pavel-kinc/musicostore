@@ -276,13 +276,14 @@ namespace BusinessLayer.Services
             return true;
         }
 
-        public async Task<List<ProductDetailDTO>> GetProductsByNameAsync(string productName)
+        public async Task<List<ProductDetailDTO>> GetProductsByNameAsync(string productName, int resultLimit)
         {
             productName = productName.ToLower().Trim();
 
             return await _dbContext.Products
                 .Where(a => a.IsPublished && a.Name.ToLower().Contains(productName))
                 .Select(a => MapToDetailProduct(a))
+                .Take(resultLimit)
                 .ToListAsync();
         }
     }

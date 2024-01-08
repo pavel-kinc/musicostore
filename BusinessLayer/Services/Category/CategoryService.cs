@@ -103,13 +103,14 @@ namespace BusinessLayer.Services
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName)
+        public async Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName, int resultLimit)
         {
             categoryName = categoryName.ToLower().Trim();
 
             return await _dbContext.Categories
                 .Where(x => x.Name.ToLower().Contains(categoryName))
                 .Select(x => MapToCategory(x))
+                .Take(resultLimit)
                 .ToListAsync();
         }
     }
