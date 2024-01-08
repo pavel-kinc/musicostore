@@ -7,7 +7,7 @@
     {
         foreach (var product in Model.Products)
         {
-            await Html.RenderPartialAsync("Summary", product);
+            await Html.RenderPartialAsync("../Product/Summary", product);
             <hr>
         }
     }
