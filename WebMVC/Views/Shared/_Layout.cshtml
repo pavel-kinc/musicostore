@@ -27,8 +27,22 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+                    <li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
+                    </li>
+
+                        <!-- Search Box -->
+                    <form action="/Search/Search" method="get" class="navbar-form">
+                        <input type="text" name="query" placeholder="Search, e.g. headphones..." />
+                        <input type="submit" value="Search" />
+                    </form>
+
+                    <li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="List">Categories</a>
+                    </li>
+                    <li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Manufacturer" asp-action="List">Manufacturers</a>
                     </li>
 
                     @{
@@ -37,23 +51,10 @@
 
                     @if (SignInManager.IsSignedIn(User) && user != null)
                     {
-                        <li>
-                                <a asp-area="" asp-controller="User" asp-action="Detail" asp-route-id="@user.UserId" class="nav-link text-dark">@user.UserName</a>
-                        </li>
-
                         
                         @if (user != null && (await UserManager.IsInRoleAsync(user, "User")))
                         {
                             // USER PART
-                            <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="List">Browse products</a>
-                            </li>
-                            <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="List">Categories</a>
-                            </li>
-                            <li>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Manufacturer" asp-action="List">Manufacturers</a>
-                            </li>
                             <li>
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Order" asp-action="List">Order history</a>
                             </li>
@@ -61,11 +62,6 @@
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
                             </li>
 
-                            <!-- Search Box -->
-                            <form action="/Search/Search" method="get">
-                                <input type="text" name="query" placeholder="Search, e.g. headphones..." />
-                                <input type="submit" value="Search" />
-                            </form>
                         }
                         else
                         {
@@ -84,7 +80,10 @@
                             </li>
                         }
                         <li>
-                                <a class="nav-link text-dark right-aligned-list-item" asp-area="" asp-controller="Account" asp-action="Logout">Log off</a>
+                            <a asp-area="" asp-controller="User" asp-action="Detail" asp-route-id="@user.UserId" class="nav-link text-dark">@user.UserName</a>
+                        </li>
+                        <li>
+                            <a class="nav-link text-dark right-aligned-list-item" asp-area="" asp-controller="Account" asp-action="Logout">Log off</a>
                         </li>
                     }
                     else
@@ -119,3 +118,16 @@
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+<style>
+    .navbar-form {
+        margin-top:2px;
+        padding: 2px;
+    }
+
+        .navbar-form input[type="text"] {
+            width: 250px; /* Adjust the width as needed */
+            padding: 2px; /* Adjust the padding as needed */
+            margin-right: 2px;
+        }
+</style>

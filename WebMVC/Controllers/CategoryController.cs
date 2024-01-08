@@ -101,6 +101,11 @@ namespace WebMVC.Controllers
 
             var postResult = await _categoryService.CreateCategoryAsync(category);
 
+            if(postResult == null)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Creation failed" });
+            }
+
             return RedirectToAction(nameof(List));
         }
 
@@ -131,6 +136,11 @@ namespace WebMVC.Controllers
             var category = model.Adapt<CategoryRequestDTO>();
 
             var categoryResult = await _categoryService.UpdateCategoryAsync(id, category);
+
+            if (categoryResult == null)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
+            }
 
             return RedirectToAction(nameof(List));
         }

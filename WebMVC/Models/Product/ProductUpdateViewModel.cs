@@ -29,9 +29,11 @@ public class ProductUpdateViewModel
     public int ManufacturerId { get; set; }
 
     [Display(Name = "Category")]
+    [Required(ErrorMessage = "Category is required")]
     public List<int>? CategoryIds { get; set; }
 
     [Display(Name = "PrimaryCategory")]
+    [Range(0, 100, ErrorMessage = "Must be index of category")]
     public int? PrimaryCategoryId { get; set; }
 
     public List<SelectListItem>? ManufacturerOptions { get; set; }

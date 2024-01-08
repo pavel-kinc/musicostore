@@ -134,7 +134,7 @@ namespace WebMVC.Controllers
             {
                 return RedirectToAction(nameof(Detail), new { id = postResult!.Id });
             }
-            return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
+            return View("UserError", new UserErrorViewModel { Message = "Creation failed" });
         }
         
         [HttpGet("edit/{id:int}")]
@@ -169,7 +169,12 @@ namespace WebMVC.Controllers
 
             var (productResult, response) = await _productService.UpdateProductAsync(id, product);
 
-            return RedirectToAction(nameof(List));
+            if (response == ResponseEnum.Ok)
+            {
+                return RedirectToAction(nameof(List));
+            }
+
+            return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
         }
 
         [HttpGet("delete/{id:int}")]

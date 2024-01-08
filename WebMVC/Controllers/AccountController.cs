@@ -34,21 +34,27 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
+                if (model.IsAdmin)
+                {
+                    if (!model.Password.StartsWith(_secretToken))
+                    {
+                        return View("UserError", new UserErrorViewModel { Message = "If you want to register as Admin your password must start with \"ML3*\">" });
+                    }
+                }
+
+                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders = new List<Order>() } };
                 var result = await _userManager.CreateAsync(user, model.Password);
-
-                if (model.IsAdmin && model.Password.StartsWith(_secretToken))
-                {
-                    await _userManager.AddToRoleAsync(user, "Admin");
-                }
-                else
-                {
-                    await _userManager.AddToRoleAsync(user, "User");
-                }
-
 
                 if (result.Succeeded)
                 {
+                    if (model.IsAdmin && model.Password.StartsWith(_secretToken))
+                    {
+                        await _userManager.AddToRoleAsync(user, "Admin");
+                    }
+                    else
+                    {
+                        await _userManager.AddToRoleAsync(user, "User");
+                    }
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     // return RedirectToAction("Login", "Account");
                     return RedirectToAction(nameof(Login), nameof(AccountController).Replace("Controller", ""));
