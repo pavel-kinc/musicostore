@@ -92,7 +92,7 @@ namespace WebMVC.Controllers
                 return Unauthorized();
             }
 
-            var category = model.Adapt<CategoryDTO>();
+            var category = model.Adapt<CategoryRequestDTO>();
 
             var postResult = await _categoryService.CreateCategoryAsync(category);
 
@@ -128,9 +128,9 @@ namespace WebMVC.Controllers
             //     return BadRequest();
             // }
 
-            var category = model.Adapt<CategoryDTO>();
+            var category = model.Adapt<CategoryRequestDTO>();
 
-            var categoryResult = await _categoryService.UpdateCategoryAsync(category);
+            var categoryResult = await _categoryService.UpdateCategoryAsync(id, category);
 
             return View(categoryResult.Adapt<CategoryUpdateViewModel>());
         }

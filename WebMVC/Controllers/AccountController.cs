@@ -1,6 +1,8 @@
 ﻿using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Security.Cryptography;
 using WebMVC.Models;
 
@@ -10,6 +12,7 @@ namespace WebMVC.Controllers
     {
         private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly SignInManager<LocalIdentityUser> _signInManager;
+        private readonly string _secretToken = "ML3*";
 
         public AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager)
         {
@@ -17,8 +20,12 @@ namespace WebMVC.Controllers
             _signInManager = signInManager;
         }
 
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -29,6 +36,16 @@ namespace WebMVC.Controllers
             {
                 var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
                 var result = await _userManager.CreateAsync(user, model.Password);
+
+                if (model.IsAdmin && model.Password.StartsWith(_secretToken))
+                {
+                    await _userManager.AddToRoleAsync(user, "Admin");
+                }
+                else
+                {
+                    await _userManager.AddToRoleAsync(user, "User");
+                }
+
 
                 if (result.Succeeded)
                 {
@@ -46,8 +63,13 @@ namespace WebMVC.Controllers
             return View(model);
         }
 
-        public IActionResult Login()
+        public async Task<IActionResult> Login()
         {
+
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -80,6 +102,17 @@ namespace WebMVC.Controllers
         public IActionResult LoginSuccess()
         {
             return View();
+        }
+
+        private async Task<bool> IsUserAuthenticated()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

@@ -9,9 +9,9 @@ namespace BusinessLayer.Services
 
         public Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId);
 
-        public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO);
+        public Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerRequestDTO manufacturerDTO);
 
-        public Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO);
+        public Task<ManufacturerDTO?> UpdateManufacturerAsync(int id, ManufacturerRequestDTO manufacturerDTO);
 
         public Task<ResponseEnum> DeleteManufacturerByIdAsync(int manufacturerId);
     }

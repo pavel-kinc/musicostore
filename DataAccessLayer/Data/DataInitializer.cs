@@ -172,7 +172,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 2,
                     IsPublished = true,
                     Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
-                    PrimaryCategoryId = 2,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -183,7 +183,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 3,
                     IsPublished = true,
                     Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
-                    PrimaryCategoryId = 3,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -194,7 +194,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 4,
                     IsPublished = true,
                     Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
-                    PrimaryCategoryId = 4,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -205,7 +205,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 5,
                     IsPublished = true,
                     Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
-                    PrimaryCategoryId = 2,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -216,7 +216,7 @@ namespace DataAccessLayer.Data
                     ManufacturerId = 2,
                     IsPublished = false,
                     Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
-                    PrimaryCategoryId = 1,
+                    PrimaryCategoryId = 0,
                 },
 
             };

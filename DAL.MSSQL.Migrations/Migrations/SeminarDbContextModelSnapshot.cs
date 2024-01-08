@@ -208,21 +208,21 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5916),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5853),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5920),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5858),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5922),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5860),
                             Status = 1,
                             UserId = 2
                         });
@@ -320,7 +320,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("float");
 
-                    b.Property<int>("PrimaryCategoryId")
+                    b.Property<int?>("PrimaryCategoryId")
                         .HasColumnType("int");
 
                     b.Property<int>("Stock")
@@ -336,7 +336,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5925),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5865),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             IsPublished = true,
                             ManufacturerId = 1,
@@ -348,61 +348,61 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5932),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5872),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
-                            PrimaryCategoryId = 2,
+                            PrimaryCategoryId = 0,
                             Stock = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5935),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5875),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
-                            PrimaryCategoryId = 3,
+                            PrimaryCategoryId = 0,
                             Stock = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5938),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5878),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
-                            PrimaryCategoryId = 4,
+                            PrimaryCategoryId = 0,
                             Stock = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5940),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5880),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
-                            PrimaryCategoryId = 2,
+                            PrimaryCategoryId = 0,
                             Stock = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2024, 1, 5, 1, 25, 2, 957, DateTimeKind.Local).AddTicks(5944),
+                            Created = new DateTime(2024, 1, 6, 1, 45, 24, 372, DateTimeKind.Local).AddTicks(5886),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
-                            PrimaryCategoryId = 1,
+                            PrimaryCategoryId = 0,
                             Stock = 5
                         });
                 });

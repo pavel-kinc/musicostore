@@ -24,56 +24,43 @@ public static class EntityMapper
         };
     }
     //not sure if manufacturer update should create new entity
-    public static Manufacturer MapToManufacturerEntity(this ManufacturerDTO man, Manufacturer? manEntity = null)
+    public static Manufacturer MapToManufacturerEntity(this ManufacturerRequestDTO man, Manufacturer? manEntity = null)
     {
-        if (manEntity == null)
+        //name is required
+        manEntity ??= new Manufacturer
         {
-            //name is required
-            manEntity = new Manufacturer
-            {
-                Name = "",
-            };
-        }
+            Name = "",
+        };
         manEntity.Name = man.Name;
         return manEntity;
     }
 
     //not sure if category update should create new entity
-    public static Category? MapToCategoryEntity(this CategoryDTO cat, bool create)
+    public static Category? MapToCategoryEntity(this CategoryRequestDTO cat, Category? catEntity)
     {
-        var category = new Category
+        //name is required
+        catEntity ??= new Category
         {
-            Name = cat.Name,
+            Name = "",
         };
-        if (!create)
-        {
-            if (cat.Id == null)
-            {
-                return null;
-            }
-            category.Id = (int)cat.Id;
-        }
-        return category;
+        catEntity.Name = cat.Name;
+        return catEntity;
     }
     //perhaps send even old entity and if null, map the old one?
-    public static Product? MapToProductEntity(this ProductDTO model, int? id, List<Category> categories)
+    public static Product? MapToProductEntity(this ProductDTO model, Product? productEntity, List<Category>? categories)
     {
+        productEntity ??= new Product { Name = "", Price = 0, Stock = 0, IsPublished = true};
 
-        var product = new Product
-        {
-            Name = model.Name,
-            Price = model.Price,
-            Stock = model.Stock,
-            Description = model.Description,
-            Categories = categories,
-            IsPublished = model.IsPublished,
-            ManufacturerId = model.ManufacturerId,
-        };
-        if (id != null)
-        {
-            product.Id = (int)id;
-        }
-        return product;
+        productEntity.Name = model.Name;
+        productEntity.Price = model.Price;
+        productEntity.Stock = model.Stock;
+        productEntity.Description = model.Description;
+        productEntity.Categories = categories;
+        productEntity.IsPublished = model.IsPublished;
+        productEntity.ManufacturerId = model.ManufacturerId;
+        productEntity.PrimaryCategoryId = model.PrimaryCategoryId;
+
+        return productEntity;
     }
 
     public static Order? MapToOrderEntity(this OrderCreateDTO orderCreateDTO)

@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Models;
 using BusinessLayer.DTOs;
+using System.Linq;
 
 namespace BusinessLayer.Mapper
 {
@@ -31,10 +32,10 @@ namespace BusinessLayer.Mapper
                 Name = a.Name,
                 Price = a.Price,
                 Description = a.Description,
-                CategoryIds = a.Categories != null ? a.Categories.Select(pc => pc.Id).ToList() : new List<int>(),
-                CategoryNames = a.Categories != null ? a.Categories.Select(pc => pc.Name).ToList() : new List<string>(),
-                ManufacturerId = a.ManufacturerId,
-                ManufacturerName = a.Manufacturer != null ? a.Manufacturer.Name : "",
+                IsPublished = a.IsPublished,
+                Categories = a.Categories != null ? a.Categories.Select(MapToCategory).ToList() : new List<CategoryDTO>(),
+                Manufacturer = a.Manufacturer != null ? MapToManufacturer(a.Manufacturer) : null,
+                PrimaryCategory = a.PrimaryCategoryId != null && a.Categories != null ? MapToCategory(a.Categories.ToList().ElementAt((int)a.PrimaryCategoryId)) : null,
             };
         }
 

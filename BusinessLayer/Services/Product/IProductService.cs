@@ -19,6 +19,8 @@ namespace BusinessLayer.Services
 
         public Task<(ProductDetailDTO?, ResponseEnum)> UpdateProductAsync(int id, ProductDTO productDTO);
 
+        public Task<ResponseEnum> PublishProductAsync(int id, bool publish);
+
         public Task<ResponseEnum> DeleteProductByIdAsync(int productId);
     }
 }

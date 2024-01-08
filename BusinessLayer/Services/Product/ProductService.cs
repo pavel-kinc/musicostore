@@ -46,6 +46,7 @@ namespace BusinessLayer.Services
 
             // Get the paginated list of posts
             var products = await query
+                .Where(a => productIds==null || productIds.Contains(a.Id))
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
@@ -76,6 +77,11 @@ namespace BusinessLayer.Services
             var categories = productDTO.CategoryIds != null
                 ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync()
                 : new List<Category>();
+
+            if(productDTO.PrimaryCategoryId != null && (productDTO.PrimaryCategoryId < 0 || productDTO.PrimaryCategoryId >= categories.Count))
+            {
+                return (null, ResponseEnum.Invalid);
+            }
 
             var product = productDTO.MapToProductEntity(null, categories);
 
@@ -115,18 +121,16 @@ namespace BusinessLayer.Services
                 entity.Categories.Clear();
             }
 
-            //to get rid of entity and 2x update, CategoryProduct dbset must be introduced probably
-            _dbContext.Products
-                .Update(entity);
-
-            await _dbContext.SaveChangesAsync();
-            _dbContext.ChangeTracker.Clear();
-
             var categories = productDTO.CategoryIds != null
                 ? await _dbContext.Categories.Where(c => productDTO.CategoryIds.Contains(c.Id)).ToListAsync()
                 : new List<Category>();
 
-            var product = productDTO.MapToProductEntity(id, categories);
+            if (productDTO.PrimaryCategoryId != null && (productDTO.PrimaryCategoryId < 0 || productDTO.PrimaryCategoryId >= categories.Count))
+            {
+                return (null, ResponseEnum.Invalid);
+            }
+
+            var product = productDTO.MapToProductEntity(entity, categories);
 
             if (product == null)
             {
@@ -139,6 +143,24 @@ namespace BusinessLayer.Services
             await _dbContext.SaveChangesAsync();
 
             return (MapToDetailProduct(product), ResponseEnum.Ok);
+        }
+
+        public async Task<ResponseEnum> PublishProductAsync(int id, bool publish)
+        {
+            var entity = await GetProductById(id);
+            if (entity == null)
+            {
+                return (ResponseEnum.NotFound);
+            }
+
+            entity.IsPublished = publish;
+
+            _dbContext.Products
+                .Update(entity);
+
+            await _dbContext.SaveChangesAsync();
+
+            return (ResponseEnum.Ok);
         }
 
         public async Task<ResponseEnum> DeleteProductByIdAsync(int productId)
@@ -169,7 +191,6 @@ namespace BusinessLayer.Services
         {
             return await _dbContext.Products
                 .Where(x => x.Id == id)
-                .Where(x => x.IsPublished)
                 .Include(x => x.Categories)
                 .Include(x => x.Manufacturer)
                 .FirstOrDefaultAsync();

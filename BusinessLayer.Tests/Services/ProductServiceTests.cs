@@ -47,13 +47,13 @@ namespace BusinessLayer.Tests.Services
         }
 
         [Fact]
-        public async Task GetProductAsync_IsNotPublished_ShouldReturnNull()
+        public async Task GetProductAsync_IsNotPublished_ShouldNotReturnNull()
         {
             int productId = 6;
 
             var result = await _productService.GetProductAsync(productId);
 
-            Assert.Null(result);
+            Assert.NotNull(result);
         }
 
         [Fact]

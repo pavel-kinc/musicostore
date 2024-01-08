@@ -39,9 +39,9 @@ namespace BusinessLayer.Services
             return categories;
         }
 
-        public async Task<CategoryDTO?> CreateCategoryAsync(CategoryDTO categoryDTO)
+        public async Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO)
         {
-            var category = categoryDTO.MapToCategoryEntity(true);
+            var category = categoryDTO.MapToCategoryEntity(null);
 
             if (category == null)
             {
@@ -56,15 +56,10 @@ namespace BusinessLayer.Services
             return MapToCategory(category);
         }
 
-        public async Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO)
+        public async Task<CategoryDTO?> UpdateCategoryAsync(int id, CategoryRequestDTO categoryDTO)
         {
-            if (categoryDTO.Id == null)
-            {
-                return null;
-            }
-            
             var result = await _dbContext.Categories
-                .Where(x => x.Id == categoryDTO.Id)
+                .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
 
             if (result == null)

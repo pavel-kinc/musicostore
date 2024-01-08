@@ -12,5 +12,6 @@ namespace BusinessLayer.DTOs
         public string? Description { get; set; }
         public IEnumerable<int>? CategoryIds { get; set; }
         public int ManufacturerId { get; set; }
+        public int? PrimaryCategoryId { get; set; }
     }
 }

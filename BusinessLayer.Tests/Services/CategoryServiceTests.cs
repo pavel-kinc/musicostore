@@ -23,7 +23,7 @@ public class CategoryServiceTests
     public async Task CreateCategory_ShouldReturnCategory()
     {
         string name = "NewCategory";
-        var category = new CategoryDTO() { Name = name };
+        var category = new CategoryRequestDTO() { Name = name };
         var result = await _categoryService.CreateCategoryAsync(category);
 
         // Assert
@@ -129,8 +129,8 @@ public class CategoryServiceTests
         var categoryId = 10;
         string name = "UpdatedCategory";
 
-        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
-        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        var updatedCategory = new CategoryRequestDTO() { Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(categoryId, updatedCategory);
         Assert.Null(result);
     }
     
@@ -140,8 +140,8 @@ public class CategoryServiceTests
         var categoryId = 3;
         string name = "UpdatedCategory";
         
-        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
-        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        var updatedCategory = new CategoryRequestDTO() { Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(categoryId,updatedCategory);
         
         // Assert
 
