@@ -37,14 +37,18 @@ namespace WebMVC.Controllers
                 var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
                 var result = await _userManager.CreateAsync(user, model.Password);
 
-                if (model.IsAdmin && model.Password.StartsWith(_secretToken))
+                if (model.IsAdmin)
                 {
-                    await _userManager.AddToRoleAsync(user, "Admin");
+                    if (model.Password.StartsWith(_secretToken))
+                    {
+                        await _userManager.AddToRoleAsync(user, "Admin");
+                    }
+                    else
+                    {
+                        return View("UserError", new UserErrorViewModel { Message = "If you want to register as Admin your password must start with \"ML3*\">" });
+                    }
                 }
-                else
-                {
-                    return View("UserError", new UserErrorViewModel { Message = "If you want to register as Admin your password must start with \"ML3*\">" });
-                }
+                
 
                 if (result.Succeeded)
                 {
