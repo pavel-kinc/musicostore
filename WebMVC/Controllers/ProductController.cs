@@ -141,13 +141,17 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var product = await _productService.GetProductAsync(id);
+            
 
             if (product == null)
             {
                 return NotFound();
             }
+            var model = product.Adapt<ProductUpdateViewModel>();
+            model.CategoryOptions = await GetCategoryOptions();
+            model.ManufacturerOptions = await GetManufacturerOptions();
 
-            return View(product.Adapt<ProductUpdateViewModel>());
+            return View(model);
         }
 
         [HttpPost("edit/{id:int}")]
@@ -160,9 +164,9 @@ namespace WebMVC.Controllers
 
             var product = model.Adapt<ProductDTO>();
 
-            var productResult = await _productService.UpdateProductAsync(id, product);
+            var (productResult, response) = await _productService.UpdateProductAsync(id, product);
 
-            return View(productResult.Adapt<ProductUpdateViewModel>());
+            return RedirectToAction(nameof(List));
         }
 
         [HttpGet("delete/{id:int}")]

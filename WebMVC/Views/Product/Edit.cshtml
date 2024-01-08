@@ -3,20 +3,65 @@
 
 @using (Html.BeginForm("Edit", "Product", FormMethod.Post))
 {
-    // TODO FINISH
+    @Html.ValidationSummary(true)
+
     <div>
-        @Html.LabelFor(model => model.Name)
-        @Html.EditorFor(model => model.Name)
-        @Html.ValidationMessageFor(model => model.Name)
-        @Html.LabelFor(model => model.Stock)
-        @Html.EditorFor(model => model.Stock)
-        @Html.ValidationMessageFor(model => model.Stock)
-    </div>
-    <div>
-        @Html.LabelFor(model => model.Price)
-        @Html.EditorFor(model => model.Price)
-        @Html.ValidationMessageFor(model => model.Price)
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name)
+        @Html.ValidationMessageFor(m => m.Name)
     </div>
 
-    <button type="submit">Update my product</button>
+    <div>
+        @Html.LabelFor(m => m.Price)
+        @Html.TextBoxFor(m => m.Price)
+        @Html.ValidationMessageFor(m => m.Price)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Description)
+        @Html.TextAreaFor(m => m.Description)
+        @Html.ValidationMessageFor(m => m.Description)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Stock)
+        @Html.TextBoxFor(m => m.Stock)
+        @Html.ValidationMessageFor(m => m.Stock)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.IsPublished)
+        @Html.CheckBoxFor(m => m.IsPublished)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.PrimaryCategoryId)
+        @Html.TextBoxFor(m => m.PrimaryCategoryId)
+        @Html.ValidationMessageFor(m => m.PrimaryCategoryId)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.ManufacturerId)
+        @Html.DropDownListFor(m => m.ManufacturerId, Model.ManufacturerOptions, "Select Manufacturer")
+        @Html.ValidationMessageFor(m => m.ManufacturerId)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.CategoryIds)
+        <div style="max-height: 100px; overflow-y: auto;">
+            @foreach (var categoryOption in Model.CategoryOptions)
+            {
+                <div>
+                    <input type="checkbox" name="CategoryIds" value="@categoryOption.Value" id="category_@categoryOption.Value" />
+                    <label for="category_@categoryOption.Value">@categoryOption.Text</label>
+                </div>
+            }
+            @Html.ValidationMessageFor(m => m.CategoryIds)
+        </div>
+    </div>
+    <br>
+
+    <div>
+        <input type="submit" value="Edit Product" />
+    </div>
 }

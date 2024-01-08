@@ -60,23 +60,6 @@
     </div>
     </div>
     <br>
-    @* <div>
-        @Html.LabelFor(m => m.CategoryIds)
-        @foreach (var categoryOption in Model.CategoryOptions)
-        {
-        <div>
-            <input type="checkbox" name="CategoryIds" value="@categoryOption.Value" id="category_@categoryOption.Value" />
-            <label for="category_@categoryOption.Value">@categoryOption.Text</label>
-        </div>
-        }
-        @Html.ValidationMessageFor(m => m.CategoryIds)
-    </div> *@
-
-    @* <div>
-        @Html.LabelFor(m => m.CategoryIds)
-        @Html.ListBoxFor(m => m.CategoryIds, Model.CategoryOptions)
-        @Html.ValidationMessageFor(m => m.CategoryIds)
-    </div> *@
 
     <div>
         <input type="submit" value="Create Product" />

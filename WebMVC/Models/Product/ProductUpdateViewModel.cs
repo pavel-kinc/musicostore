@@ -15,20 +15,25 @@ public class ProductUpdateViewModel
     public double Price { get; set; }
 
     [MaxLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
-    public string Description { get; set; }
+    public string? Description { get; set; } = "";
 
     [Required(ErrorMessage = "Stock is required")]
     [Range(0, int.MaxValue, ErrorMessage = "Stock must be non-negative")]
     public int Stock { get; set; }
 
-    [Display(Name = "Published")] public bool IsPublished { get; set; }
+    [Display(Name = "Published")]
+    public bool IsPublished { get; set; }
 
     [Required(ErrorMessage = "Manufacturer is required")]
     [Display(Name = "Manufacturer")]
     public int ManufacturerId { get; set; }
 
-    [Display(Name = "Categories")] public List<int> SelectedCategoryIds { get; set; }
+    [Display(Name = "Category")]
+    public List<int>? CategoryIds { get; set; }
 
-    public List<SelectListItem> ManufacturerOptions { get; set; }
-    public List<SelectListItem> CategoryOptions { get; set; }
+    [Display(Name = "PrimaryCategory")]
+    public int? PrimaryCategoryId { get; set; }
+
+    public List<SelectListItem>? ManufacturerOptions { get; set; }
+    public List<SelectListItem>? CategoryOptions { get; set; }
 }
