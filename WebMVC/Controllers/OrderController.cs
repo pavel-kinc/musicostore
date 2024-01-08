@@ -268,7 +268,7 @@ namespace WebMVC.Controllers
             return RedirectToAction("Cart");
         }
 
-        [HttpPost("updateproduct")]
+        [HttpPost("update-product")]
         [Authorize(Roles = "User, Admin")]
         public async Task<IActionResult> UpdateProductAmount(int orderId, int productId, double productPrice, int newAmount)
         {
