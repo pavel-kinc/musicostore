@@ -31,7 +31,7 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
 
-                    @if (SignInManager.IsSignedIn(User))
+                    @if (SignInManager.IsSignedIn(User) && await UserManager.GetUserAsync(User) != null)
                     {
                         var user = await UserManager.GetUserAsync(User);
                         <li>
