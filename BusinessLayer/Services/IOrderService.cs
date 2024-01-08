@@ -10,6 +10,8 @@ namespace BusinessLayer.Services
 
         public Task<OrderDTO?> GetOrderAsync(int orderId);
 
+        public Task<OrderDTO?> GetOpenOrderForUserAsync(int userId);
+
         public Task<(OrderDTO?, ResponseEnum)> CreateOrderAsync(OrderCreateDTO orderCreateDTO);
 
         public Task<(OrderDTO?, ResponseEnum)> UpdateOrderAsync(int orderId, OrderCreateDTO orderCreateDTO);

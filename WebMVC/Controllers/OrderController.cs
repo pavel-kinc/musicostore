@@ -34,7 +34,7 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> List()
         {
             var orders = await _orderService.GetOrdersAsync();
-            
+
             var user = await _userManager.GetUserAsync(User);
             var isAdmin = (await _userManager.GetRolesAsync(user!)).Contains("Admin");
 
@@ -118,7 +118,7 @@ namespace WebMVC.Controllers
             {
                 return NotFound();
             }
-            
+
             return View(order.Adapt<OrderUpdateViewModel>());
         }
 
@@ -143,7 +143,7 @@ namespace WebMVC.Controllers
                 orderProductDTO.OrderId = id;
                 await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
             }
-            
+
             await _orderService.SetStatusOrderAsync(id, model.Status);
 
             return RedirectToAction(nameof(List));
