@@ -199,8 +199,11 @@ namespace WebMVC.Controllers
             }
 
             // Perform the deletion
-            await _productService.DeleteProductByIdAsync(id);
-
+            var res = await _productService.DeleteProductByIdAsync(id);
+            if(res != ResponseEnum.Ok)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted" });
+            }
             // Remove the cached item, if applicable
             string cacheKey = $"ProductDetail_{id}";
             _memoryCache.Remove(cacheKey);
