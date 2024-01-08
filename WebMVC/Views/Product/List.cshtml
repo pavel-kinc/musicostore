@@ -1,7 +1,14 @@
 ﻿@using WebMVC.Models.Product;
 @model ProductListViewModel
 
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" asp-controller="Product" method="get">
+        <button type="submit" class="btn btn-primary">Create new product</button>
+    </form>
+}
 
+<hr>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/css/bootstrap-slider.min.css" integrity="sha256-hR1SLfM2DD7KVzdkkFzPmYH6XE+j2QFkQUKChdFvGqA=" crossorigin="anonymous" />
 
 <!-- Bootstrap-slider JavaScript -->
