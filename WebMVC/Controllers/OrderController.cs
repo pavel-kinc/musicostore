@@ -141,12 +141,20 @@ namespace WebMVC.Controllers
 
             foreach (var orderProduct in model.OrderProducts)
             {
+                if (orderProduct.Amount < 1)
+                {
+                    await _orderProductService.DeleteOrderProductAsync(id, orderProduct.ProductId);
+                    continue;
+                }
                 var orderProductDTO = orderProduct.Adapt<OrderProductCreateDTO>();
                 orderProductDTO.OrderId = id;
                 await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
             }
             
             await _orderService.SetStatusOrderAsync(id, model.Status);
+            
+            string cacheKey = $"OrderDetail_{id}";
+            _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
         }

@@ -24,22 +24,12 @@
     <h3>Order Products</h3>
     @if (Model.OrderProducts != null && Model.OrderProducts.Any())
     {
-        for (var i = 0; i < Model.OrderProducts.Count; i++)
+        foreach (var orderProduct in @Model.OrderProducts)
         {
-            <div id="order-product_@i" class="form-group">
-                <label asp-for="OrderProducts[i].ProductId" class="control-label"></label>
-                <input asp-for="OrderProducts[i].ProductId" class="form-control" readonly/>
-
-                <label asp-for="OrderProducts[i].ProductName" class="control-label"></label>
-                <input asp-for="OrderProducts[i].ProductName" class="form-control" readonly/>
-
-                <label asp-for="OrderProducts[i].Amount" class="control-label"></label>
-                <input asp-for="OrderProducts[i].Amount" class="form-control"/>
-
-                <label asp-for="OrderProducts[i].ProductPrice" class="control-label"></label>
-                <input asp-for="OrderProducts[i].ProductPrice" class="form-control"/>
-
-                <button type="button" class="btn btn-danger" onclick="removeProduct(@i)">Remove</button>
+            <div class="row mb-4">
+                @{
+                    await Html.RenderPartialAsync("OrderProductEdit", orderProduct);
+                }
             </div>
         }
     }
@@ -48,14 +38,5 @@
         <p>No products in the order.</p>
     }
     
-    <input type="hidden" asp-for="DeletedOrderProducts" />
     <button type="submit">Update my order</button>
-}
-
-@section Scripts {
-    <script>
-        async function removeProduct(index) {     
-            
-        }
-    </script>
 }

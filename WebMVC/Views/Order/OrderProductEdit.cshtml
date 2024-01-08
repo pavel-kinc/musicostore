@@ -1,0 +1,20 @@
+﻿@using HtmlHelpers.BeginCollectionItemCore
+@model WebMVC.Models.Order.OrderProductUpdateViewModel
+
+@using (Html.BeginCollectionItem("OrderProducts"))
+{
+    @Html.HiddenFor(x => x.ProductId)
+    <div class="form-group">
+        @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", @readonly = "readonly" })
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(x => x.ProductPrice);
+        @Html.EditorFor(m => m.ProductPrice, new { @class = "form-control" })
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(x => x.Amount);
+        @Html.EditorFor(m => m.Amount, new { @class = "form-control" })
+    </div>
+}
