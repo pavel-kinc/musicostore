@@ -46,7 +46,6 @@ namespace WebMVC.Controllers
                     return View("UserError", new UserErrorViewModel { Message = "If you want to register as Admin your password must start with \"ML3*\">" });
                 }
 
-
                 if (result.Succeeded)
                 {
                     await _signInManager.SignInAsync(user, isPersistent: false);

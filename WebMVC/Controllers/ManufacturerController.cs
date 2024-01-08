@@ -89,16 +89,14 @@ namespace WebMVC.Controllers
                 return BadRequest(ModelState);
             }
 
-            var user = await _userManager.GetUserAsync(User);
-
-            if (user == null)
-            {
-                return Unauthorized();
-            }
-
             var manufacturer = model.Adapt<ManufacturerRequestDTO>();
 
             var postResult = await _manufacturerService.CreateManufacturerAsync(manufacturer);
+
+            if (postResult == null)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Creation failed" });
+            }
 
             return RedirectToAction(nameof(List));
         }
@@ -130,6 +128,11 @@ namespace WebMVC.Controllers
             var manufacturer = model.Adapt<ManufacturerRequestDTO>();
 
             var manufacturerResult = await _manufacturerService.UpdateManufacturerAsync(id, manufacturer);
+
+            if (manufacturerResult == null)
+            {
+                return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
+            }
 
             return RedirectToAction(nameof(List));
         }
