@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 
-namespace BusinessLayer.Services
+namespace BusinessLayer.Services.OrderProduct
 {
     public class OrderProductService : BaseService, IOrderProductService
     {

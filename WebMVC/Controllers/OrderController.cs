@@ -1,5 +1,7 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Services;
+using BusinessLayer.Services.Order;
+using BusinessLayer.Services.OrderProduct;
 using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
@@ -68,7 +70,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetAbsoluteExpiration(TimeSpan.FromSeconds(600));
 
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedOrder, cacheEntryOptions);
