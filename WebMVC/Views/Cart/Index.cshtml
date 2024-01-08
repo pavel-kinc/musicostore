@@ -1,50 +1,43 @@
 ﻿@model WebMVC.Models.Order.OrderDetailViewModel
 
-<h2>Your Cart</h2>
+<h1>Your Cart</h1>
 
 @if (Model != null && Model.OrderProducts != null && Model.OrderProducts.Any())
 {
-    <table>
-        <tr>
-            <th>Product</th>
-            <th>Amount</th>
-            <th>Price</th>
-            <th>Actions</th>
-        </tr>
-
         @foreach (var item in Model.OrderProducts)
         {
-            <tr>
-                <td>@item.Product.Name</td>
-                <td>@item.Amount</td>
-                <td>@item.ProductPrice</td>
-                <td>
-                    @using (Html.BeginForm("UpdateProductAmount", "Cart", FormMethod.Post))
-                    {
+            <div>
+                <b>@item.Product.Name</b>
+                <p>Price: @item.ProductPrice</p>
+
+                <div style="margin: 10px 0px;">
+                    <span>Amount:</span>
+                    <input type="number" form="updateForm-@item.Product.Id" name="newAmount" value="@item.Amount" min="1" max="@item.Product.Stock" style="width: 80px;" />
+                </div>
+
+                <div class="btn-group">
+                    <form asp-action="UpdateProductAmount" asp-controller="Cart" method="post" id="updateForm-@item.Product.Id">
                         <input type="hidden" name="orderId" value="@Model.Id" />
                         <input type="hidden" name="productId" value="@item.Product.Id" />
                         <input type="hidden" name="productPrice" value="@item.Product.Price" />
-                        <input type="number" name="newAmount" value="@item.Amount" min="1" max="@item.Product.Stock"/>
-                        <input type="submit" value="Update" />
-                    }
-                    @using (Html.BeginForm("DeleteProductFromOrder", "Cart", FormMethod.Post))
-                    {
+                        <button type="submit" class="btn btn-success">Update</button>
+                    </form>
+                    <form asp-action="DeleteProductFromOrder" asp-controller="Cart" method="post">
                         <input type="hidden" name="orderId" value="@Model.Id" />
                         <input type="hidden" name="productId" value="@item.Product.Id" />
-                        <input type="submit" value="Delete" />
-                    }
-                </td>
-            </tr>
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <br />
         }
-    </table>
 
-    <b>Total price: @Model.TotalPrice</b>
+    <h5 style="margin-top: 20px;">Total price: @Model.TotalPrice</h5>
 
-    @using (Html.BeginForm("PayOrder", "Cart", FormMethod.Post))
-    {
+    <form asp-action="PayOrder" asp-controller="Cart" method="post">
         <input type="hidden" name="orderId" value="@Model.Id" />
-        <input type="submit" class="btn btn-primary" value="Pay order" />
-    }
+        <button type="submit" class="btn btn-primary">Pay order</button>
+    </form>
 }
 else
 {
