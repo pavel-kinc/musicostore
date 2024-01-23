@@ -4,6 +4,8 @@ using BusinessLayer.Services;
 using Microsoft.AspNetCore.Identity;
 using WebMVC;
 using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -120,6 +122,17 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseMiddleware<WebAPI.Middlewares.RequestLoggingMiddleware>("MVC");
+
+
+var supportedCultures = new[] { "en-US", "cs-CZ", };
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en-US"),
+    SupportedCultures = supportedCultures.Select(c => new CultureInfo(c)).ToList(),
+    SupportedUICultures = supportedCultures.Select(c => new CultureInfo(c)).ToList()
+};
+
+app.UseRequestLocalization(localizationOptions);
 
 app.UseRouting();
 
