@@ -41,7 +41,7 @@ It is possible to run projects with SQlite database or MSSQL database. Using the
 ### WebMVC Admin account creation
 In the WebMVC part, users and administrators operate with different functionalities. Admins are capable of creating, modifying and deleting entities like categories, manufacturers, orders etc.
 
-To create an admin account go to register page, fill in your email and enter a password with prefix ML3* (e.g. ML3*automoto). Lastly click the IsAdmin checkbox and register button afterwards.
+To create an admin account go to the register page, fill in your email and password and tick the ```IsAdmin``` checkbox. This checkbox is for demo purposes only and would not be present in a public version of the project.
 
 ## Project Structure
 **DataAccessLayer:** DbContext for interaction with the database, models and data seeding
