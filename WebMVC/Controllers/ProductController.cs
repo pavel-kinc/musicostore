@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
+using Newtonsoft.Json;
 using WebMVC.Models;
 using WebMVC.Models.Product;
 
@@ -35,9 +36,23 @@ namespace WebMVC.Controllers
 
         [HttpGet("list")]
         [AllowAnonymous]
+        public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10, bool get = true)
+        {   
+            return View(await ListHelper(model, page, pageSize));
+        }
+
+        [HttpPost("list")]
+        [AllowAnonymous]
         public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10)
         {
+            
+            return View(await ListHelper(model, page, pageSize));
+        }
+
+        private async Task<ProductListViewModel> ListHelper(ProductListViewModel model, int page, int pageSize)
+        {
             model.SearchForm ??= new ProductSearchFormViewModel();
+            List<string>? selectedCategories = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.CategoryNames);
 
             var searchModel = model.SearchForm;
 
@@ -49,8 +64,11 @@ namespace WebMVC.Controllers
             var (products, totalCount) = await _productService.GetProductsParamsAsync(
                 searchModel.Name, searchModel.Description,
                 searchModel.LowerPrice, searchModel.HigherPrice,
-                searchModel.CategoryName, searchModel.ManufacturerName,
+                selectedCategories, new List<string>(),
                 searchModel.IsPublished, page: page, pageSize: pageSize);
+
+            searchModel.CategoryOptions = await _categoryService.GetCategoriesAsync();
+            searchModel.ManufacturerOptions = await _manufacturerService.GetManufacturersAsync();
 
             var viewModel = new ProductListViewModel
             {
@@ -59,7 +77,8 @@ namespace WebMVC.Controllers
                 TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
                 SearchForm = searchModel.Adapt<ProductSearchFormViewModel>(),
             };
-            return View(viewModel);
+
+            return viewModel;
         }
 
         [HttpGet("detail/{id:int}")]

@@ -6,16 +6,11 @@
     <form asp-action="Create" asp-controller="Product" method="get">
         <button type="submit" class="btn btn-primary">Create new product</button>
     </form>
+    <hr>
 }
 
-<hr>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/css/bootstrap-slider.min.css" integrity="sha256-hR1SLfM2DD7KVzdkkFzPmYH6XE+j2QFkQUKChdFvGqA=" crossorigin="anonymous" />
-
-<!-- Bootstrap-slider JavaScript -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/bootstrap-slider.min.js" integrity="sha256-6adH5fTXc6wM5EmBuK5ekppnxmS6Ogjs+s9w28Cpl4I=" crossorigin="anonymous"></script>
-
 <div class="container">
-    <form asp-action="List" method="get" class="search-form">
+    <form asp-action="List" method="post" class="search-form" onsubmit="updateSelectedCategories()">
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">
@@ -39,18 +34,75 @@
 
         <div class="row">
             <div class="col-md-6">
-                <div class="form-group">
+                @* <div class="form-group">
                     <label asp-for="SearchForm.ManufacturerName">Manufacturer:</label>
                     <input asp-for="SearchForm.ManufacturerName" class="form-control" />
+                </div> *@
+            </div>
+            <meta charset="UTF-8">
+            <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+            <script>
+                $(document).ready(function () {
+                    var selectedCategories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryNames)) ?? [];
+                    $('.dropdown-menu').on('click', function (e) {
+                        e.stopPropagation();
+                    });
+
+                    $('#searchCategories').on('input', function () {
+                        var input, filter, div, labels, text;
+                        input = document.getElementById("searchCategories");
+                        filter = input.value.toUpperCase();
+                        div = document.getElementById("categoryDropdown");
+
+                        // Clear existing labels
+                        $(div).empty();
+
+                        // Re-render labels based on the filter or all categories if empty
+                        var categories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryOptions));
+                        for (var i = 0; i < categories.length; i++) {
+                            var category = categories[i].name;
+                            if (filter === '' || category.toUpperCase().indexOf(filter) > -1) {
+                                var label = $('<label class="dropdown-item"><input type="checkbox" value="' + category + '"> ' + category + '</label>');
+
+                                if (selectedCategories.includes(category)) {
+                                    label.find('input').prop('checked', true);
+                                }
+                                $(div).append(label);
+                            }
+                        }
+                    });
+
+                    // Trigger input event on page load to handle initial state
+                    $('#searchCategories').trigger('input');
+                    $(document).on('change', 'input[type=checkbox]', updateSelectedCategories);
+                });
+
+                function updateSelectedCategories() {
+                    var selectedCategories = $('#categoryDropdown input[type=checkbox]:checked').map(function () {
+                        return this.value;
+                    }).get();
+                    $('#selectedCategories').val(JSON.stringify(selectedCategories));
+                }
+            </script>
+
+            
+
+            <div class="btn-group custom-dropdown">
+                <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Categories
+                </button>
+                <div class="dropdown-menu">
+                    <input type="text" id="searchCategories" class="form-control custom-input" placeholder="Search categories">
+                    <input type="hidden" id="selectedCategories" name="SearchForm.CategoryNames" />
+                    <div class="dropdown-divider"></div>
+                    <div id="categoryDropdown">
+
+                    </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label asp-for="SearchForm.CategoryName">Category:</label>
-                    <input asp-for="SearchForm.CategoryName" class="form-control" />
-                </div>
             </div>
-        </div>
         <div class="form-group">
             <label asp-for="SearchForm.Description">Description:</label>
             <input asp-for="SearchForm.Description" class="form-control" />
@@ -79,12 +131,14 @@
                 Keyword = "here"
             };
 }
-
+@{
+    var productsView = new ProductSearchFormViewModel
+            {
+                Name = Model.SearchForm.Name
+            };
+}
 @await Html.PartialAsync("ProductsSection", productsSectionViewModel)
 
-
-<!-- Not very pretty mapping on form, but didnt manage otherways -->
-<!-- Pagination Controls -->
 <div class="pagination">
     @for (int i = 1; i <= Model.TotalPages; i++)
     {
@@ -94,9 +148,9 @@
            asp-route-SearchForm.HigherPrice="@Model.SearchForm.HigherPrice"
            asp-route-SearchForm.Description="@Model.SearchForm.Description"
            asp-route-SearchForm.IsPublished="@Model.SearchForm.IsPublished"
-           asp-route-SearchForm.ManufacturerName="@Model.SearchForm.ManufacturerName"
-           asp-route-SearchForm.CategoryName="@Model.SearchForm.CategoryName"
-        class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
+           asp-route-SearchForm.ManufacturerNames="@Model.SearchForm.ManufacturerNames"
+           asp-route-SearchForm.CategoryNames="@Model.SearchForm.CategoryNames"
+           class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
     }
 </div>
 
@@ -106,5 +160,11 @@
         padding: 10px;
         border-radius: 4px; 
         margin-top: 10px;
+    }
+
+    .custom-dropdown {
+        width: 200px;
+        height: 40px;
+        margin-top: 20px;
     }
 </style>

@@ -1,4 +1,7 @@
-﻿namespace WebMVC.Models.Product;
+﻿using BusinessLayer.DTOs;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace WebMVC.Models.Product;
 
 public class ProductSearchFormViewModel
 {
@@ -11,7 +14,10 @@ public class ProductSearchFormViewModel
 
     public bool IsPublished { get; set; } = true;
 
-    public string? ManufacturerName { get; set; }
+    public string ManufacturerNames { get; set; } = "[]";
 
-    public string? CategoryName { get; set; }
+    public string CategoryNames { get; set; } = "[]";
+
+    public List<ManufacturerDTO>? ManufacturerOptions { get; set; }
+    public List<CategoryDTO>? CategoryOptions { get; set; }
 }
