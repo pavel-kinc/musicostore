@@ -33,12 +33,8 @@
         </div>
 
         <div class="row">
-            <div class="col-md-6">
-                @* <div class="form-group">
-                    <label asp-for="SearchForm.ManufacturerName">Manufacturer:</label>
-                    <input asp-for="SearchForm.ManufacturerName" class="form-control" />
-                </div> *@
-            </div>
+            <div class="col-md-3">
+            
             <meta charset="UTF-8">
             <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
             <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
@@ -56,10 +52,8 @@
                         filter = input.value.toUpperCase();
                         div = document.getElementById("categoryDropdown");
 
-                        // Clear existing labels
                         $(div).empty();
 
-                        // Re-render labels based on the filter or all categories if empty
                         var categories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryOptions));
                         for (var i = 0; i < categories.length; i++) {
                             var category = categories[i].name;
@@ -74,7 +68,6 @@
                         }
                     });
 
-                    // Trigger input event on page load to handle initial state
                     $('#searchCategories').trigger('input');
                     $(document).on('change', 'input[type=checkbox]', updateSelectedCategories);
                 });
@@ -86,8 +79,6 @@
                     $('#selectedCategories').val(JSON.stringify(selectedCategories));
                 }
             </script>
-
-            
 
             <div class="btn-group custom-dropdown">
                 <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -103,6 +94,60 @@
                 </div>
             </div>
             </div>
+            <script>
+                $(document).ready(function () {
+                    var selectedManufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerNames)) ?? [];
+                    $('.dropdown-menu').on('click', function (e) {
+                        e.stopPropagation();
+                    });
+
+                    $('#searchManufacturers').on('input', function () {
+                        var input, filter, div, labels, text;
+                        input = document.getElementById("searchManufacturers");
+                        filter = input.value.toUpperCase();
+                        div = document.getElementById("manufacturerDropdown");
+
+                        $(div).empty();
+
+                        var manufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerOptions));
+                        for (var i = 0; i < manufacturers.length; i++) {
+                            var manufacturer = manufacturers[i].name;
+                            if (filter === '' || manufacturer.toUpperCase().indexOf(filter) > -1) {
+                                var label = $('<label class="dropdown-item"><input type="checkbox" value="' + manufacturer + '"> ' + manufacturer + '</label>');
+
+                                if (selectedManufacturers.includes(manufacturer)) {
+                                    label.find('input').prop('checked', true);
+                                }
+                                $(div).append(label);
+                            }
+                        }
+                    });
+
+                    $('#searchManufacturers').trigger('input');
+                    $(document).on('change', 'input[type=checkbox]', updateSelectedManufacturers);
+                });
+
+                function updateSelectedManufacturers() {
+                    var selectedManufacturers = $('#manufacturerDropdown input[type=checkbox]:checked').map(function () {
+                        return this.value;
+                    }).get();
+                    $('#selectedManufacturers').val(JSON.stringify(selectedManufacturers));
+                }
+            </script>
+            <div class="btn-group custom-dropdown">
+                <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Manufacturers
+                </button>
+                <div class="dropdown-menu">
+                    <input type="text" id="searchManufacturers" class="form-control custom-input" placeholder="Search manufacturers">
+                    <input type="hidden" id="selectedManufacturers" name="SearchForm.ManufacturerNames" />
+                    <div class="dropdown-divider"></div>
+                    <div id="manufacturerDropdown">
+                    </div>
+                </div>
+            </div>
+
+        </div>
         <div class="form-group">
             <label asp-for="SearchForm.Description">Description:</label>
             <input asp-for="SearchForm.Description" class="form-control" />
@@ -163,8 +208,9 @@
     }
 
     .custom-dropdown {
-        width: 200px;
+        width: 100px;
         height: 40px;
         margin-top: 20px;
+        margin-bottom: 10px;
     }
 </style>
