@@ -53,6 +53,7 @@ namespace WebMVC.Controllers
         {
             model.SearchForm ??= new ProductSearchFormViewModel();
             List<string>? selectedCategories = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.CategoryNames);
+            List<string>? selectedManufacturers = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.ManufacturerNames);
 
             var searchModel = model.SearchForm;
 
@@ -64,7 +65,7 @@ namespace WebMVC.Controllers
             var (products, totalCount) = await _productService.GetProductsParamsAsync(
                 searchModel.Name, searchModel.Description,
                 searchModel.LowerPrice, searchModel.HigherPrice,
-                selectedCategories, new List<string>(),
+                selectedCategories, selectedManufacturers,
                 searchModel.IsPublished, page: page, pageSize: pageSize);
 
             searchModel.CategoryOptions = await _categoryService.GetCategoriesAsync();
