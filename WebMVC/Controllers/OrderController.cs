@@ -1,4 +1,4 @@
-﻿using BusinessLayer.DTOs;
+using BusinessLayer.DTOs;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
@@ -145,7 +145,7 @@ namespace WebMVC.Controllers
                 await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
             }
 
-            await _orderService.SetStatusOrderAsync(id, model.Status);
+            await _orderService.SetStatusAndAddressOrderAsync(id, model.Status, model.Address);
             
             // Remove the cached item, if applicable
             string cacheKey = $"{Constants.OrderCacheKey}{id}";

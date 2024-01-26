@@ -34,7 +34,10 @@
 
     <h5 style="margin-top: 20px;">Total price: @Model.TotalPrice.ToString("F2")</h5>
 
-    <form asp-action="PayOrder" asp-controller="Cart" method="post">
+    <label for="address">Shipping address:</label>
+    <input id="address" type="text" form="payOrderForm" name="address" placeholder="Nová 12, Olomouc 779 00" required />
+
+    <form asp-action="PayOrder" id="payOrderForm" asp-controller="Cart" method="post">
         <input type="hidden" name="orderId" value="@Model.Id" />
         <button type="submit" class="btn btn-primary">Pay order</button>
     </form>

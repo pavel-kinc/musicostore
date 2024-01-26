@@ -101,7 +101,7 @@ namespace BusinessLayer.Services
             return (MapToOrderDTO(order), ResponseEnum.Ok);
         }
 
-        public async Task<ResponseEnum> SetStatusOrderAsync(int orderId, OrderStatusEnum status)
+        public async Task<ResponseEnum> SetStatusAndAddressOrderAsync(int orderId, OrderStatusEnum status, string address)
         {
             var order = await _dbContext.Orders
                 .Where(o => o.Id == orderId)
@@ -113,6 +113,7 @@ namespace BusinessLayer.Services
             }
 
             order.Status = status;
+            order.Address = address;
 
             _dbContext.Orders
                 .Update(order);
