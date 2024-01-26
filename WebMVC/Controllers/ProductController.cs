@@ -1,4 +1,4 @@
-﻿using BusinessLayer.DTOs;
+using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
+using MusicoStore.MVC;
 using Newtonsoft.Json;
 using WebMVC.Models;
 using WebMVC.Models.Product;
@@ -94,7 +95,7 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Detail(int id)
         {
-            string cacheKey = $"ProductDetail_{id}";
+            string cacheKey = $"{Constants.ProductCacheKey}{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out ProductDetailViewModel? cachedProduct))
             {
                 var product = await _productService.GetProductAsync(id);
@@ -107,7 +108,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedProduct, cacheEntryOptions);
@@ -194,6 +195,9 @@ namespace WebMVC.Controllers
 
             if (response == ResponseEnum.Ok)
             {
+                string cacheKey = $"{Constants.ProductCacheKey}{id}";
+                _memoryCache.Remove(cacheKey);
+                
                 return RedirectToAction(nameof(List));
             }
 
@@ -227,15 +231,17 @@ namespace WebMVC.Controllers
 
             // Perform the deletion
             var res = await _productService.DeleteProductByIdAsync(id);
-            if(res != ResponseEnum.Ok)
+            
+            if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
-                return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });
+                // Remove the cached item, if applicable
+                string cacheKey = $"{Constants.ProductCacheKey}{id}";
+                _memoryCache.Remove(cacheKey);
+                
+                return RedirectToAction(nameof(List));        
             }
-            // Remove the cached item, if applicable
-            string cacheKey = $"ProductDetail_{id}";
-            _memoryCache.Remove(cacheKey);
 
-            return RedirectToAction(nameof(List));
+            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });
         }
 
         private async Task<List<SelectListItem>> GetManufacturerOptions()

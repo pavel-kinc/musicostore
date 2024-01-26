@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using MusicoStore.MVC;
 using WebMVC.Models;
 using WebMVC.Models.Category;
 
@@ -50,7 +51,7 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Detail(int id)
         {
-            string cacheKey = $"CategoryDetail_{id}";
+            string cacheKey = $"{Constants.CategoryCacheKey}{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out CategoryDetailViewModel? cachedCategory))
             {
                 bool hideUnpublished = !User.IsInRole("Admin");
@@ -65,7 +66,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedCategory, cacheEntryOptions);
             }
@@ -141,6 +142,9 @@ namespace WebMVC.Controllers
             {
                 return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
             }
+            
+            string cacheKey = $"{Constants.CategoryCacheKey}{id}";
+            _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
         }
@@ -167,12 +171,12 @@ namespace WebMVC.Controllers
             // Perform the deletion
             var res = await _categoryService.DeleteCategoryByIdAsync(id);
 
-            // Remove the cached item, if applicable
-            string cacheKey = $"CategoryDetail_{id}";
-            _memoryCache.Remove(cacheKey);
-
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
+                // Remove the cached item, if applicable
+                string cacheKey = $"{Constants.CategoryCacheKey}{id}";
+                _memoryCache.Remove(cacheKey);
+                
                 return View();
             }
             return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product with this category exists"});
