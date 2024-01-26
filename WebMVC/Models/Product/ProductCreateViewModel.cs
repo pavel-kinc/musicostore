@@ -15,6 +15,8 @@ public class ProductCreateViewModel
     [MaxLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
     public string? Description { get; set; } = "";
 
+    public string? Image { get; set; }
+
     [Required(ErrorMessage = "Stock is required")]
     [Range(0, int.MaxValue, ErrorMessage = "Stock must be non-negative")]
     public int Stock { get; set; }

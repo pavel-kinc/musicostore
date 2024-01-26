@@ -5,7 +5,7 @@
 {
     @Html.ValidationSummary(true)
 
-    <div class="form-group">
+    <div class="form-group search-form">
         <div class="row">
             <div class="col-md-6">
                 @Html.LabelFor(m => m.Name, new { @class = "control-label" })
@@ -46,6 +46,16 @@
 
         <div>
             <div class="col-md-2">
+                @Html.LabelFor(m => m.Image, new { @class = "control-label"})
+            </div>
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Image, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Image)
+            </div>
+        </div>
+
+        <div>
+            <div class="col-md-2">
                 @Html.LabelFor(m => m.IsPublished, new { @class = "control-label" })
             </div>
             @Html.CheckBoxFor(m => m.IsPublished)
@@ -55,7 +65,7 @@
             <div class="col-md-2">
                 @Html.LabelFor(m => m.ManufacturerId, new { @class = "control-label" })
             </div>
-            @Html.DropDownListFor(m => m.ManufacturerId, Model.ManufacturerOptions, "Select Manufacturer")
+            @Html.DropDownListFor(m => m.ManufacturerId, Model.ManufacturerOptions, "Select Manufacturer", new { required = "required" })
             @Html.ValidationMessageFor(m => m.ManufacturerId)
         </div>
         <br>

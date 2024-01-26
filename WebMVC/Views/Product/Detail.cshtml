@@ -25,11 +25,11 @@
                 else
                 {
                     <p>No categories assigned.</p>
-                }
+                }<br>
                 <b>Price: </b>@Model.Price.ToString("F2")<br>
                 <b>Stock: </b>@Model.Stock<br>
                 <b>Description: </b>@Model.Description<br>
-                <b>Manufactured by: </b>@Model.Manufacturer!.Name
+                <b>Manufactured by: </b>@Model.Manufacturer!.Name<br>
 
 
                 @if (User.IsInRole("User"))

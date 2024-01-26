@@ -146,6 +146,8 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
+                model.CategoryOptions = await GetCategoryOptions();
+                model.ManufacturerOptions = await GetManufacturerOptions();
                 return View(model);
             }
 
@@ -185,6 +187,8 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
+                model.CategoryOptions = await GetCategoryOptions();
+                model.ManufacturerOptions = await GetManufacturerOptions();
                 return View(model);
             }
 
