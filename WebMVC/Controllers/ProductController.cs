@@ -146,8 +146,7 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // return View(model);
-                return BadRequest(ModelState);
+                return View(model);
             }
 
             var product = model.Adapt<ProductDTO>();
@@ -230,7 +229,7 @@ namespace WebMVC.Controllers
             var res = await _productService.DeleteProductByIdAsync(id);
             if(res != ResponseEnum.Ok)
             {
-                return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted" });
+                return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });
             }
             // Remove the cached item, if applicable
             string cacheKey = $"ProductDetail_{id}";
