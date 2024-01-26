@@ -63,7 +63,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         .Annotation("Sqlite:Autoincrement", true),
                     Username = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
                     Password = table.Column<string>(type: "TEXT", maxLength: 20, nullable: true),
-                    Address = table.Column<string>(type: "TEXT", nullable: false),
                     Created = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
@@ -334,7 +333,7 @@ namespace DAL.SQLite.Migrations.Migrations
 
             migrationBuilder.InsertData(
                 table: "UserProfiles",
-                columns: new[] { "Id", "Address", "Created", "Password", "Username" },
+                columns: new[] { "Id", "Created", "Password", "Username" },
                 values: new object[,]
                 {
                     { 1, "Václavské náměstí 123, Praha 1", new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1q2w3e4r", "Jozko Mrkva" },

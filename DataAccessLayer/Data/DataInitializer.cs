@@ -48,7 +48,6 @@ namespace DataAccessLayer.Data
                     Username = "Jozko Mrkva",
                     Password = "1q2w3e4r",
                     Created = new DateTime(2020, 11, 10),
-                    Address = "Václavské náměstí 123, Praha 1",
                 },
 
                 new User()
@@ -57,7 +56,6 @@ namespace DataAccessLayer.Data
                     Username = "Ferko Baklažán",
                     Password = "qux_KFQ!bdh7wma0hxj",
                     Created = new DateTime(2021, 1, 22),
-                    Address = "Karlovo náměstí 456, Brno",
                 },
                 new User()
                 {
@@ -65,7 +63,6 @@ namespace DataAccessLayer.Data
                     Username = "Ignác Petržlen",
                     Password = "Summer2023",
                     Created = new DateTime(2022, 7, 15),
-                    Address = "Panská ulice 101, Plzeň",
                 },
                 new User()
                 {
@@ -73,7 +70,6 @@ namespace DataAccessLayer.Data
                     Username = "Gabriel Paradajka",
                     Password = "ironmaiden",
                     Created = new DateTime(2023, 9, 1),
-                    Address = "Husova ulice 202, Liberec",
                 },
             };
         }

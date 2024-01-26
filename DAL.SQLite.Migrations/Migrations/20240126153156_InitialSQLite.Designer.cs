@@ -412,10 +412,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
@@ -436,7 +432,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "Václavské náměstí 123, Praha 1",
                             Created = new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "1q2w3e4r",
                             Username = "Jozko Mrkva"
@@ -444,7 +439,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Address = "Karlovo náměstí 456, Brno",
                             Created = new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "qux_KFQ!bdh7wma0hxj",
                             Username = "Ferko Baklažán"
@@ -452,7 +446,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 3,
-                            Address = "Panská ulice 101, Plzeň",
                             Created = new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "Summer2023",
                             Username = "Ignác Petržlen"
@@ -460,7 +453,6 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 4,
-                            Address = "Husova ulice 202, Liberec",
                             Created = new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "ironmaiden",
                             Username = "Gabriel Paradajka"
