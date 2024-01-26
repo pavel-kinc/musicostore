@@ -21,13 +21,13 @@
             <div class="col-md-3">
                 <div class="form-group">
                     <label asp-for="SearchForm.LowerPrice">Price - Lower:</label>
-                    <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="any" />
+                    <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="0.01" min="0" max="9999999" />
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="form-group">
                     <label asp-for="SearchForm.HigherPrice">Price - Upper:</label>
-                    <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="any" />
+                    <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="0.01" min="0" max="9999999" />
                 </div>
             </div>
         </div>
