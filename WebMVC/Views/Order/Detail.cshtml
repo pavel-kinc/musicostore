@@ -8,7 +8,7 @@
         <strong>Created at:</strong> @Html.Raw(Model.Created)
     </p>
     <p>
-        <strong>Total price:</strong> @Html.Raw(Model.TotalPrice)
+        <strong>Total price:</strong> @Model.TotalPrice.ToString("F2")
     </p>
     <p>
         <strong>Payment status:</strong> @Html.Raw(Model.Status)
