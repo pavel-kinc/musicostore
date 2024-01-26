@@ -63,7 +63,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Username = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     Password = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
-                    Adress = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -334,7 +334,7 @@ namespace DAL.MSSQL.Migrations.Migrations
 
             migrationBuilder.InsertData(
                 table: "UserProfiles",
-                columns: new[] { "Id", "Adress", "Created", "Password", "Username" },
+                columns: new[] { "Id", "Address", "Created", "Password", "Username" },
                 values: new object[,]
                 {
                     { 1, "Václavské náměstí 123, Praha 1", new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1q2w3e4r", "Jozko Mrkva" },
