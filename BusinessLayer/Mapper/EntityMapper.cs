@@ -55,6 +55,7 @@ public static class EntityMapper
         productEntity.Price = model.Price;
         productEntity.Stock = model.Stock;
         productEntity.Description = model.Description;
+        productEntity.Image = model.Image;
         productEntity.Categories = categories;
         productEntity.IsPublished = model.IsPublished;
         productEntity.ManufacturerId = model.ManufacturerId;

@@ -10,6 +10,7 @@ namespace BusinessLayer.DTOs
         public required int Stock { get; set; }
         public bool IsPublished { get; set; } = true;
         public string? Description { get; set; }
+        public string? Image { get; set; }
         public IEnumerable<int>? CategoryIds { get; set; }
         public int ManufacturerId { get; set; }
         public int? PrimaryCategoryId { get; set; }
