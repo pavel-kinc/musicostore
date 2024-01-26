@@ -6,7 +6,6 @@ using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace BusinessLayer.Services
 {

@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 using BusinessLayer.Helpers;
-using System.Linq;
 
 namespace BusinessLayer.Services
 {

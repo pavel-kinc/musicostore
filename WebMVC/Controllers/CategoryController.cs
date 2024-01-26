@@ -64,10 +64,8 @@ namespace WebMVC.Controllers
 
                 cachedCategory = category.Adapt<CategoryDetailViewModel>();
 
-                // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
-                // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedCategory, cacheEntryOptions);
             }
 
@@ -87,7 +85,6 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // return View(model);
                 return BadRequest(ModelState);
             }
 
@@ -131,7 +128,6 @@ namespace WebMVC.Controllers
             if (!ModelState.IsValid)
             {
                 return View(model);
-                // return BadRequest(ModelState);
             }
 
             var category = model.Adapt<CategoryRequestDTO>();
@@ -168,12 +164,10 @@ namespace WebMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Perform the deletion
             var res = await _categoryService.DeleteCategoryByIdAsync(id);
 
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
-                // Remove the cached item, if applicable
                 string cacheKey = $"{Constants.CategoryCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 

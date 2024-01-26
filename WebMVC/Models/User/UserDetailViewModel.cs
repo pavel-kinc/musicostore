@@ -1,6 +1,4 @@
-﻿using WebMVC.Models.Product;
-
-namespace WebMVC.Models.User;
+﻿namespace WebMVC.Models.User;
 
 public class UserDetailViewModel
 {

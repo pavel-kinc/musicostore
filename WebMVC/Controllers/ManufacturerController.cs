@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
@@ -9,7 +10,6 @@ using Microsoft.Extensions.Caching.Memory;
 using MusicoStore.MVC;
 using WebMVC.Models;
 using WebMVC.Models.Manufacturer;
-using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers
 {
@@ -17,14 +17,11 @@ namespace WebMVC.Controllers
     public class ManufacturerController : Controller
     {
         private readonly IManufacturerService _manufacturerService;
-        private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly IMemoryCache _memoryCache;
 
-        public ManufacturerController(IManufacturerService manufacturerService, UserManager<LocalIdentityUser> userManager,
-            IMemoryCache memoryCache)
+        public ManufacturerController(IManufacturerService manufacturerService, IMemoryCache memoryCache)
         {
             _manufacturerService = manufacturerService;
-            _userManager = userManager;
             _memoryCache = memoryCache;
         }
         
@@ -63,10 +60,8 @@ namespace WebMVC.Controllers
 
                 cachedManufacturer = manufacturer.Adapt<ManufacturerDetailViewModel>();
 
-                // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
-                // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedManufacturer, cacheEntryOptions);
             }
 
@@ -86,7 +81,6 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // return View(model);
                 return BadRequest(ModelState);
             }
 
@@ -123,7 +117,6 @@ namespace WebMVC.Controllers
             if (!ModelState.IsValid)
             {
                 return View(model);
-                // return BadRequest(ModelState);
             }
 
             var manufacturer = model.Adapt<ManufacturerRequestDTO>();
@@ -160,12 +153,10 @@ namespace WebMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Perform the deletion
             var res = await _manufacturerService.DeleteManufacturerByIdAsync(id);
 
-            if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
+            if (res == ResponseEnum.Ok)
             {
-                // Remove the cached item, if applicable
                 string cacheKey = $"{Constants.ManufacturerCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 

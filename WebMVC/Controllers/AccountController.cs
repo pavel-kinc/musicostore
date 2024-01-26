@@ -1,9 +1,6 @@
 ﻿using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Security.Cryptography;
 using WebMVC.Models;
 
 namespace WebMVC.Controllers
@@ -47,7 +44,6 @@ namespace WebMVC.Controllers
                         await _userManager.AddToRoleAsync(user, "User");
                     }
                     await _signInManager.SignInAsync(user, isPersistent: false);
-                    // return RedirectToAction("Login", "Account");
                     return RedirectToAction(nameof(Login), nameof(AccountController).Replace("Controller", ""));
                 }
 
@@ -79,7 +75,6 @@ namespace WebMVC.Controllers
 
                 if (result.Succeeded)
                 {
-                    // return RedirectToAction("LoginSuccess", "Account");
                     return RedirectToAction(nameof(LoginSuccess), nameof(AccountController).Replace("Controller", ""));
                 }
 
@@ -92,7 +87,6 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
-            // return RedirectToAction("Index", "Home");
             return RedirectToAction(nameof(HomeController.Index), nameof(HomeController).Replace("Controller", ""));
         }
 

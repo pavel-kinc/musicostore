@@ -1,12 +1,8 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TestUtilities.MockedObjects;
 
 namespace BusinessLayer.Tests.Services
@@ -103,7 +99,7 @@ namespace BusinessLayer.Tests.Services
             Assert.NotNull(user);
 
             var response = await _userService.DeleteUserByIdAsync(userId);
-            Assert.Equal(Helpers.ResponseEnum.Ok, response);
+            Assert.Equal(ResponseEnum.Ok, response);
 
             var deletedUser = await _dbContext.UserProfiles
                 .AsNoTracking()

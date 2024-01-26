@@ -1,10 +1,10 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 using BusinessLayer.Services;
+using BusinessLayer.Services.OrderProduct;
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using TestUtilities.MockedObjects;
-using Xunit.Abstractions;
 
 namespace BusinessLayer.Tests.Services;
 
@@ -26,7 +26,6 @@ public class OrderProductServiceTests
     {
         var result = await _orderProductService.GetProductOrdersAsync();
         
-        // Assert
         Assert.NotNull(result);
         Assert.True(result.Count > 4);
     }
@@ -39,7 +38,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.GetOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.NotNull(result);
         Assert.Equal(orderId, result.OrderId);
         Assert.Equal(productId, result.ProductId);
@@ -53,7 +51,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.GetOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.Null(result);
     }
     
@@ -65,7 +62,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.GetOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.Null(result);
     }
     
@@ -77,7 +73,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.GetOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.Null(result);
     }
     
@@ -88,7 +83,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);
 
-        // Assert
         Assert.NotNull(result.Item1);
         Assert.Equal(ResponseEnum.Ok, result.Item2);
     }
@@ -100,7 +94,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.NotFound, result.Item2);
     }
@@ -112,7 +105,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.CreateOrderProductAsync(orderProductCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.NotFound, result.Item2);
     }
@@ -140,7 +132,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.UpdateOrderProductAsync(orderId, productId, orderProductCreateDTO);
 
-        // Assert
         Assert.NotNull(result.Item1);
         Assert.Equal(ResponseEnum.Ok, result.Item2);
         Assert.Equal(399, result.Item1.ProductPrice);
@@ -166,7 +157,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.UpdateOrderProductAsync(orderId, productId, orderProductCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.NotFound, result.Item2);
     }
@@ -179,7 +169,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.DeleteOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.Equal(ResponseEnum.Ok, result);
         
         var orderProduct = await _dbContext.OrderProducts
@@ -198,7 +187,6 @@ public class OrderProductServiceTests
 
         var result = await _orderProductService.DeleteOrderProductAsync(orderId, productId);
 
-        // Assert
         Assert.Equal(ResponseEnum.NotFound, result);
     }
 }

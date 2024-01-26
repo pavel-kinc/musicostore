@@ -1,5 +1,4 @@
 ﻿using BusinessLayer.DTOs;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace WebMVC.Models.Product;
 

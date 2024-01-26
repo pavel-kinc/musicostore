@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using DataAccessLayer.Models;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using DataAccessLayer.Models;
 
 namespace WebMVC.Models.Order;
 

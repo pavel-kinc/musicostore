@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
 
-namespace BusinessLayer.Services
+namespace BusinessLayer.Services.OrderProduct
 {
     public class OrderProductService : BaseService, IOrderProductService
     {
@@ -64,7 +64,6 @@ namespace BusinessLayer.Services
             var orderProduct = orderProductCreateDTO.MapToOrderProductEntity();
             orderProduct.ProductPrice = product.Price;
 
-            // Add the new OrderProduct to the database
             _dbContext.OrderProducts.Add(orderProduct);
             await _dbContext.SaveChangesAsync();
 

@@ -2,7 +2,7 @@
 using BusinessLayer.Helpers;
 using DataAccessLayer.Models;
 
-namespace BusinessLayer.Services
+namespace BusinessLayer.Services.Order
 {
     public interface IOrderService : IBaseService
     {

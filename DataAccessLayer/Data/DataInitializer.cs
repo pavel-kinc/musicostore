@@ -1,6 +1,5 @@
 using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
-using static System.Net.WebRequestMethods;
 
 namespace DataAccessLayer.Data
 {

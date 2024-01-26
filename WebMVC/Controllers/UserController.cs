@@ -47,11 +47,9 @@ namespace WebMVC.Controllers
 
                 cachedUser = user.Adapt<UserDetailViewModel>();
 
-                // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
-                // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedUser, cacheEntryOptions);
             }
 

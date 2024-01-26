@@ -1,5 +1,4 @@
 using DataAccessLayer.Models;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BusinessLayer.DTOs
 {

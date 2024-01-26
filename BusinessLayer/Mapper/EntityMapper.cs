@@ -23,10 +23,8 @@ public static class EntityMapper
             Password = model.Password,
         };
     }
-    //not sure if manufacturer update should create new entity
     public static Manufacturer MapToManufacturerEntity(this ManufacturerRequestDTO man, Manufacturer? manEntity = null)
     {
-        //name is required
         manEntity ??= new Manufacturer
         {
             Name = "",
@@ -35,7 +33,6 @@ public static class EntityMapper
         return manEntity;
     }
 
-    //not sure if category update should create new entity
     public static Category? MapToCategoryEntity(this CategoryRequestDTO cat, Category? catEntity)
     {
         //name is required
@@ -46,7 +43,6 @@ public static class EntityMapper
         catEntity.Name = cat.Name;
         return catEntity;
     }
-    //perhaps send even old entity and if null, map the old one?
     public static Product? MapToProductEntity(this ProductDTO model, Product? productEntity, List<Category>? categories)
     {
         productEntity ??= new Product { Name = "", Price = 0, Stock = 0, IsPublished = true};

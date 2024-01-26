@@ -19,8 +19,6 @@ namespace WebAPI.Controllers
         [Route("list")]
         public async Task<IActionResult> GetManufacturerList(bool? convertToXml=false)
         {
-            //if this is too slow, just select needed columns
-            //or select only needed columns into new object
             var manufacturers = await _manufacturerService.GetManufacturersAsync(null);
 
             return Ok(manufacturers);

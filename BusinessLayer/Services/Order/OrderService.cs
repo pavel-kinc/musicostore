@@ -1,12 +1,12 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
+using DataAccessLayer.Data;
+using DataAccessLayer.Models;
+using Microsoft.EntityFrameworkCore;
 using static BusinessLayer.Mapper.DTOMapper;
 using static BusinessLayer.Mapper.EntityMapper;
-using DataAccessLayer.Data;
-using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Models;
 
-namespace BusinessLayer.Services
+namespace BusinessLayer.Services.Order
 {
     public class OrderService : BaseService, IOrderService
     {

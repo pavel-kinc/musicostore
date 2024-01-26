@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using WebMVC.Models.Order;
 using WebMVC.Models;
 using BusinessLayer.Services;
+using BusinessLayer.Services.Order;
+using BusinessLayer.Services.OrderProduct;
 using Microsoft.Extensions.Caching.Memory;
 using Mapster;
 
@@ -20,16 +22,13 @@ namespace WebMVC.Controllers
         private readonly IOrderProductService _orderProductService;
         private readonly IProductService _productService;
         private readonly UserManager<LocalIdentityUser> _userManager;
-        private readonly IMemoryCache _memoryCache;
 
-        public CartController(IOrderService orderService, IOrderProductService orderProductService, IProductService productService, UserManager<LocalIdentityUser> userManager,
-            IMemoryCache memoryCache)
+        public CartController(IOrderService orderService, IOrderProductService orderProductService, IProductService productService, UserManager<LocalIdentityUser> userManager)
         {
             _orderService = orderService;
             _orderProductService = orderProductService;
             _productService = productService;
             _userManager = userManager;
-            _memoryCache = memoryCache;
         }
 
         [HttpGet("")]

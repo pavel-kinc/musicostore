@@ -1,9 +1,6 @@
 ﻿using BusinessLayer.Services;
-using DataAccessLayer.Models;
 using Mapster;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models;
 using WebMVC.Models.Category;
 using WebMVC.Models.Manufacturer;

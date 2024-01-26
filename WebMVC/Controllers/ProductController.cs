@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
 using MusicoStore.MVC;
 using Newtonsoft.Json;
-using System.Linq;
 using WebMVC.Models;
 using WebMVC.Models.Product;
 
@@ -23,14 +22,12 @@ namespace WebMVC.Controllers
         private readonly IProductService _productService;
         private readonly IManufacturerService _manufacturerService;
         private readonly ICategoryService _categoryService;
-        private readonly UserManager<LocalIdentityUser> _userManager;
         private readonly IMemoryCache _memoryCache;
 
-        public ProductController(IProductService productService, UserManager<LocalIdentityUser> userManager,
-            IMemoryCache memoryCache, ICategoryService categoryService, IManufacturerService manufacturerService)
+        public ProductController(IProductService productService, IMemoryCache memoryCache,
+            ICategoryService categoryService, IManufacturerService manufacturerService)
         {
             _productService = productService;
-            _userManager = userManager;
             _memoryCache = memoryCache;
             _categoryService = categoryService;
             _manufacturerService = manufacturerService;
@@ -107,11 +104,9 @@ namespace WebMVC.Controllers
 
                 cachedProduct = product.Adapt<ProductDetailViewModel>();
 
-                // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
-                // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedProduct, cacheEntryOptions);
             }
 
@@ -123,7 +118,7 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> Publish(int id)
         {
             var result = await _productService.PublishProductAsync(id, true);
-            if(result != BusinessLayer.Helpers.ResponseEnum.Ok)
+            if(result != ResponseEnum.Ok)
             {
                 return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
             }
@@ -232,7 +227,6 @@ namespace WebMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Check if the product exists
             var product = await _productService.GetProductAsync(id);
 
             if (product == null)
@@ -240,12 +234,10 @@ namespace WebMVC.Controllers
                 return NotFound();
             }
 
-            // Perform the deletion
             var res = await _productService.DeleteProductByIdAsync(id);
             
-            if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
+            if (res == ResponseEnum.Ok)
             {
-                // Remove the cached item, if applicable
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 

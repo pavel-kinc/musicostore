@@ -1,15 +1,9 @@
-﻿using BusinessLayer.DTOs;
-using Mapster;
-
-namespace WebMVC
+﻿namespace WebMVC
 {
     public static class MapsterConfig
     {
         public static void Setup()
         {
-
-            
-
         }
     }
 }

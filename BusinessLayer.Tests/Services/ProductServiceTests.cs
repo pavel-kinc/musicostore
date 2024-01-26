@@ -1,13 +1,8 @@
 ﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Data;
-using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TestUtilities.MockedObjects;
 
 namespace BusinessLayer.Tests.Services
@@ -111,7 +106,7 @@ namespace BusinessLayer.Tests.Services
 
             var (result, response) = await _productService.CreateProductAsync(productDTO);
 
-            Assert.Equal(Helpers.ResponseEnum.Ok, response);
+            Assert.Equal(ResponseEnum.Ok, response);
             Assert.NotNull(result);
             Assert.Equal("Fender American Ultra Jazz Bass", result.Name);
         }
@@ -136,7 +131,7 @@ namespace BusinessLayer.Tests.Services
 
             var (result, response) = await _productService.UpdateProductAsync(productId, productDTO);
 
-            Assert.Equal(Helpers.ResponseEnum.Ok, response);
+            Assert.Equal(ResponseEnum.Ok, response);
             Assert.NotNull(result);
             Assert.Equal(800.0, result.Price);
         }
@@ -155,7 +150,7 @@ namespace BusinessLayer.Tests.Services
             Assert.NotNull(product);
 
             var response = await _productService.DeleteProductByIdAsync(productId);
-            Assert.Equal(Helpers.ResponseEnum.Ok, response);
+            Assert.Equal(ResponseEnum.Ok, response);
 
             var deletedProduct = await _dbContext.Products
                 .AsNoTracking()

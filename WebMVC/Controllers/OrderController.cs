@@ -1,5 +1,7 @@
 using BusinessLayer.DTOs;
 using BusinessLayer.Services;
+using BusinessLayer.Services.Order;
+using BusinessLayer.Services.OrderProduct;
 using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
@@ -67,11 +69,9 @@ namespace WebMVC.Controllers
 
                 cachedOrder = order.Adapt<OrderDetailViewModel>();
 
-                // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
-                // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedOrder, cacheEntryOptions);
             }
 
@@ -91,7 +91,6 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // return View(model);
                 return BadRequest(ModelState);
             }
 
@@ -130,7 +129,6 @@ namespace WebMVC.Controllers
             if (!ModelState.IsValid)
             {
                 return View(model);
-                // return BadRequest(ModelState);
             }
 
             foreach (var orderProduct in model.OrderProducts!)
@@ -147,7 +145,6 @@ namespace WebMVC.Controllers
 
             await _orderService.SetStatusAndAddressOrderAsync(id, model.Status, model.Address);
             
-            // Remove the cached item, if applicable
             string cacheKey = $"{Constants.OrderCacheKey}{id}";
             _memoryCache.Remove(cacheKey);
 
@@ -173,12 +170,10 @@ namespace WebMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Perform the deletion
             var res = await _orderService.DeleteOrderAsync(id);
 
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
-                // Remove the cached item, if applicable
                 string cacheKey = $"{Constants.OrderCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 

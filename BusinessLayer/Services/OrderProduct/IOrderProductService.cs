@@ -1,7 +1,7 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 
-namespace BusinessLayer.Services
+namespace BusinessLayer.Services.OrderProduct
 {
     public interface IOrderProductService : IBaseService
     {
