@@ -52,6 +52,14 @@ namespace WebMVC.Controllers
         private async Task<ProductListViewModel> ListHelper(ProductListViewModel model, int page, int pageSize)
         {
             model.SearchForm ??= new ProductSearchFormViewModel();
+            if (model.SearchForm.CategoryNames == null)
+            {
+                model.SearchForm.CategoryNames = "[]";
+            }
+            if (model.SearchForm.ManufacturerNames == null)
+            {
+                model.SearchForm.ManufacturerNames = "[]";
+            }
             List<string>? selectedCategories = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.CategoryNames);
             List<string>? selectedManufacturers = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.ManufacturerNames);
 
