@@ -198,21 +198,21 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8816),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2584),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8825),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2595),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8829),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2597),
                             Status = 1,
                             UserId = 2
                         });
@@ -295,6 +295,9 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Image")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsPublished")
                         .HasColumnType("INTEGER");
 
@@ -324,8 +327,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8835),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2601),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                            Image = "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
@@ -336,7 +340,7 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8846),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2608),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
@@ -348,8 +352,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8850),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2611),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                            Image = "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
@@ -360,8 +365,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8855),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2613),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                            Image = "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
@@ -372,8 +378,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8859),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2616),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                            Image = "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg",
                             IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
@@ -384,8 +391,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2024, 1, 6, 1, 46, 53, 676, DateTimeKind.Local).AddTicks(8867),
+                            Created = new DateTime(2024, 1, 26, 16, 31, 55, 963, DateTimeKind.Local).AddTicks(2621),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                            Image = "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B",
                             IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
@@ -400,6 +408,10 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Adress")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
@@ -421,6 +433,7 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
+                            Adress = "Václavské náměstí 123, Praha 1",
                             Created = new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "1q2w3e4r",
                             Username = "Jozko Mrkva"
@@ -428,6 +441,7 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 2,
+                            Adress = "Karlovo náměstí 456, Brno",
                             Created = new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "qux_KFQ!bdh7wma0hxj",
                             Username = "Ferko Baklažán"
@@ -435,6 +449,7 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 3,
+                            Adress = "Panská ulice 101, Plzeň",
                             Created = new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "Summer2023",
                             Username = "Ignác Petržlen"
@@ -442,6 +457,7 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 4,
+                            Adress = "Husova ulice 202, Liberec",
                             Created = new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "ironmaiden",
                             Username = "Gabriel Paradajka"
