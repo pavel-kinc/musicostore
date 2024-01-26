@@ -32,7 +32,7 @@ namespace WebMVC.Controllers
         {
             return View("Search");
         }
-        public async Task<ActionResult> Search(string query)
+        public async Task<ActionResult> Search(string query = "")
         {
             var manufacturers = await _manufacturerService.GetManufacturersByNameAsync(query, ManufacturersResultLimit);
             var categories = await _categoryService.GetCategoriesByNameAsync(query, CategoriesResultLimitLimit);

@@ -40,11 +40,14 @@ namespace WebAPI.Controllers
         [Route("fetchByParams")]
         public async Task<IActionResult> GetProductListByParams(string? name, string? description,
             double? lowerPrice, double? upperPrice,
-            string? category, string? manufacturer,
+            [FromQuery] string[]? category, [FromQuery] string[]? manufacturer,
             bool? convertToXml = false)
         {
+
+            var categories = category?.ToList();
+            var manufacturers = manufacturer?.ToList();
             var (products,_) = await _productService.GetProductsParamsAsync(
-                name, description, lowerPrice, upperPrice, category, manufacturer);
+                name, description, lowerPrice, upperPrice, categories, manufacturers);
 
             if (products == null)
             {

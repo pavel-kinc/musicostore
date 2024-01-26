@@ -1,4 +1,4 @@
-﻿using BusinessLayer.DTOs;
+using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
 using MusicoStore.MVC;
+using Newtonsoft.Json;
 using WebMVC.Models;
 using WebMVC.Models.Product;
 
@@ -36,9 +37,32 @@ namespace WebMVC.Controllers
 
         [HttpGet("list")]
         [AllowAnonymous]
+        public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10, bool get = true)
+        {   
+            return View(await ListHelper(model, page, pageSize));
+        }
+
+        [HttpPost("list")]
+        [AllowAnonymous]
         public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10)
         {
+            
+            return View(await ListHelper(model, page, pageSize));
+        }
+
+        private async Task<ProductListViewModel> ListHelper(ProductListViewModel model, int page, int pageSize)
+        {
             model.SearchForm ??= new ProductSearchFormViewModel();
+            if (model.SearchForm.CategoryNames == null)
+            {
+                model.SearchForm.CategoryNames = "[]";
+            }
+            if (model.SearchForm.ManufacturerNames == null)
+            {
+                model.SearchForm.ManufacturerNames = "[]";
+            }
+            List<string>? selectedCategories = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.CategoryNames);
+            List<string>? selectedManufacturers = JsonConvert.DeserializeObject<List<string>>(model.SearchForm.ManufacturerNames);
 
             var searchModel = model.SearchForm;
 
@@ -50,8 +74,11 @@ namespace WebMVC.Controllers
             var (products, totalCount) = await _productService.GetProductsParamsAsync(
                 searchModel.Name, searchModel.Description,
                 searchModel.LowerPrice, searchModel.HigherPrice,
-                searchModel.CategoryName, searchModel.ManufacturerName,
+                selectedCategories, selectedManufacturers,
                 searchModel.IsPublished, page: page, pageSize: pageSize);
+
+            searchModel.CategoryOptions = await _categoryService.GetCategoriesAsync();
+            searchModel.ManufacturerOptions = await _manufacturerService.GetManufacturersAsync();
 
             var viewModel = new ProductListViewModel
             {
@@ -60,7 +87,8 @@ namespace WebMVC.Controllers
                 TotalPages = (int)Math.Ceiling((double)totalCount / pageSize),
                 SearchForm = searchModel.Adapt<ProductSearchFormViewModel>(),
             };
-            return View(viewModel);
+
+            return viewModel;
         }
 
         [HttpGet("detail/{id:int}")]
@@ -119,8 +147,7 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // return View(model);
-                return BadRequest(ModelState);
+                return View(model);
             }
 
             var product = model.Adapt<ProductDTO>();
@@ -211,10 +238,10 @@ namespace WebMVC.Controllers
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 
-                return RedirectToAction(nameof(List));
+                return RedirectToAction(nameof(List));        
             }
 
-            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted" });
+            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });
         }
 
         private async Task<List<SelectListItem>> GetManufacturerOptions()

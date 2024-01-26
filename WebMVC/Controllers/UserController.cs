@@ -95,11 +95,18 @@ namespace WebMVC.Controllers
             var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
 
             var result = await _userManager.ResetPasswordAsync(user, resetToken, model.Password);
+            
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(HomeController.Index), "Home", new {showPopup = true});
             }
-
+            
+            ModelState.AddModelError(string.Empty, "Action failed!");
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            
             return View();
         }
 

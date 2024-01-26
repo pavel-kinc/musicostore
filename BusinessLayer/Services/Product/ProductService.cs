@@ -58,7 +58,7 @@ namespace BusinessLayer.Services
         public async Task<(List<ProductSummaryDTO>, int totalCount)> GetProductsParamsAsync(
             string? name = null, string? description = null,
             double? lowerPrice = null, double? upperPrice = null,
-            string? category = null, string? manufacturer = null, bool hideUnpublished = false,
+            List<string>? category = null, List<string>? manufacturer = null, bool hideUnpublished = false,
             int page = 1, int pageSize = 10, int[]? productIds = null)
         {
             var query = BuildQuery(name, description, lowerPrice, upperPrice, category, manufacturer, productIds, hideUnpublished);
@@ -248,7 +248,7 @@ namespace BusinessLayer.Services
         }
 
         private IQueryable<Product> BuildQuery(string? name, string? description, double? lower, double? upper,
-            string? category, string? manufacturer, int[]? productIds, bool hideUnpublished)
+            List<string>? category, List<string>? manufacturer, int[]? productIds, bool hideUnpublished)
         {
             IQueryable<Product> query = _dbContext.Products
                 .Where(a => !hideUnpublished || a.IsPublished)
@@ -282,16 +282,16 @@ namespace BusinessLayer.Services
                 query = query.Where(a => a.Price <= upper);
             }
 
-            if (category is not null)
+            if (category is not null && category.Any())
             {
                 //null check here resolves in error
-                query = query.Where(a => a.Categories!.Any(c => c.Name.ToLower().Contains(category.ToLower())));
+                query = query.Where(a => a.Categories!.Any(c => category.Contains(c.Name)));
             }
 
-            if (manufacturer is not null)
+            if (manufacturer is not null && manufacturer.Any())
             {
                 query = query.Where(a =>
-                    a.Manufacturer != null && a.Manufacturer.Name.ToLower().Contains(manufacturer.ToLower()));
+                    a.Manufacturer != null && manufacturer.Contains(a.Manufacturer.Name));
             }
 
             return query;
