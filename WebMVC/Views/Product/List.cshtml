@@ -33,17 +33,53 @@
         </div>
 
         <div class="row">
-            <div class="col-md-4 offset-md-2">
+            <div class="col-md-3">
+
                 <meta charset="UTF-8">
                 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
                 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
                 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-
                 <script>
                     $(document).ready(function () {
-                        initializeDropdown("Categories", "categoryDropdown", "searchCategories", "selectedCategories");
+                        var selectedCategories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryNames)) ?? [];
+                        $('.dropdown-menu').on('click', function (e) {
+                            e.stopPropagation();
+                        });
+
+                        $('#searchCategories').on('input', function () {
+                            var input, filter, div, labels, text;
+                            input = document.getElementById("searchCategories");
+                            filter = input.value.toUpperCase();
+                            div = document.getElementById("categoryDropdown");
+
+                            $(div).empty();
+
+                            var categories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryOptions));
+                            for (var i = 0; i < categories.length; i++) {
+                                var category = categories[i].name;
+                                if (filter === '' || category.toUpperCase().indexOf(filter) > -1) {
+                                    var label = $('<label class="dropdown-item"><input type="checkbox" value="' + category + '"> ' + category + '</label>');
+
+                                    if (selectedCategories.includes(category)) {
+                                        label.find('input').prop('checked', true);
+                                    }
+                                    $(div).append(label);
+                                }
+                            }
+                        });
+
+                        $('#searchCategories').trigger('input');
+                        $(document).on('change', 'input[type=checkbox]', updateSelectedCategories);
                     });
+
+                    function updateSelectedCategories() {
+                        var selectedCategories = $('#categoryDropdown input[type=checkbox]:checked').map(function () {
+                            return this.value;
+                        }).get();
+                        $('#selectedCategories').val(JSON.stringify(selectedCategories));
+                    }
                 </script>
+
                 <div class="btn-group custom-dropdown">
                     <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         Select Categories
@@ -53,65 +89,32 @@
                         <input type="hidden" id="selectedCategories" name="SearchForm.CategoryNames" />
                         <div class="dropdown-divider"></div>
                         <div id="categoryDropdown">
-
                         </div>
                     </div>
                 </div>
             </div>
-
-                <script>
-                    $(document).ready(function () {
-                        initializeDropdown("Manufacturers", "manufacturerDropdown", "searchManufacturers", "selectedManufacturers");
-                    });
-                </script>
-                <div class="btn-group custom-dropdown">
-                    <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        Select Manufacturers
-                    </button>
-                    <div class="dropdown-menu">
-                        <input type="text" id="searchManufacturers" class="form-control custom-input" placeholder="Search manufacturers">
-                        <input type="hidden" id="selectedManufacturers" name="SearchForm.ManufacturerNames" />
-                        <div class="dropdown-divider"></div>
-                        <div id="manufacturerDropdown">
-
-                        </div>
-                    </div>
-            </div>
-
             <script>
                 $(document).ready(function () {
-                    initializeDropdown("categoryDropdown", "searchCategories", "selectedCategories");
-                    initializeDropdown("manufacturerDropdown", "searchManufacturers", "selectedManufacturers");
-                });
-
-                function initializeDropdown(dropdownId, searchInputId, selectedInputId) {
-                    var categoryOptions = @Json.Serialize(Model.SearchForm.CategoryOptions);
-                    var selectedCategories = @Json.Serialize(Model.SearchForm.CategoryNames) ?? [];
-
-                    var manufacturerOptions = @Json.Serialize(Model.SearchForm.ManufacturerOptions);
-                    var selectedManufacturers = @Json.Serialize(Model.SearchForm.ManufacturerNames) ?? [];
-
-                    var items = (dropdownId.includes("category")) ? categoryOptions : manufacturerOptions;
-                    var selectedItemsArray = (dropdownId.includes("category")) ? selectedCategories : selectedManufacturers;
-
+                    var selectedManufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerNames)) ?? [];
                     $('.dropdown-menu').on('click', function (e) {
                         e.stopPropagation();
                     });
 
-                    $('#' + searchInputId).on('input', function () {
-                        var input, filter, div;
-                        input = document.getElementById(searchInputId);
+                    $('#searchManufacturers').on('input', function () {
+                        var input, filter, div, labels, text;
+                        input = document.getElementById("searchManufacturers");
                         filter = input.value.toUpperCase();
-                        div = document.getElementById(dropdownId);
+                        div = document.getElementById("manufacturerDropdown");
 
                         $(div).empty();
 
-                        for (var i = 0; i < items.length; i++) {
-                            var item = items[i].name;
-                            if (filter === '' || item.toUpperCase().indexOf(filter) > -1) {
-                                var label = $('<label class="dropdown-item"><input type="checkbox" value="' + item + '"> ' + item + '</label>');
+                        var manufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerOptions));
+                        for (var i = 0; i < manufacturers.length; i++) {
+                            var manufacturer = manufacturers[i].name;
+                            if (filter === '' || manufacturer.toUpperCase().indexOf(filter) > -1) {
+                                var label = $('<label class="dropdown-item"><input type="checkbox" value="' + manufacturer + '"> ' + manufacturer + '</label>');
 
-                                if (selectedItemsArray.includes(item)) {
+                                if (selectedManufacturers.includes(manufacturer)) {
                                     label.find('input').prop('checked', true);
                                 }
                                 $(div).append(label);
@@ -119,20 +122,32 @@
                         }
                     });
 
-                    $('#' + searchInputId).trigger('input');
-                    $(document).on('change', 'input[type=checkbox]', function () {
-                        updateSelectedItems(selectedInputId, dropdownId);
-                    });
-                }
+                    $('#searchManufacturers').trigger('input');
+                    $(document).on('change', 'input[type=checkbox]', updateSelectedManufacturers);
+                });
 
-                function updateSelectedItems(selectedInputId, dropdownId) {
-                    var selectedItems = $('#' + dropdownId + ' input[type=checkbox]:checked').map(function () {
+                function updateSelectedManufacturers() {
+                    var selectedManufacturers = $('#manufacturerDropdown input[type=checkbox]:checked').map(function () {
                         return this.value;
                     }).get();
-                    $('#' + selectedInputId).val(JSON.stringify(selectedItems));
+                    $('#selectedManufacturers').val(JSON.stringify(selectedManufacturers));
                 }
             </script>
+            <div class="btn-group custom-dropdown">
+                <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Manufacturers
+                </button>
+                <div class="dropdown-menu">
+                    <input type="text" id="searchManufacturers" class="form-control custom-input" placeholder="Search manufacturers">
+                    <input type="hidden" id="selectedManufacturers" name="SearchForm.ManufacturerNames" />
+                    <div class="dropdown-divider"></div>
+                    <div id="manufacturerDropdown">
+                    </div>
+                </div>
+            </div>
+
         </div>
+
 
         <div class="form-group">
             <label asp-for="SearchForm.Description">Description:</label>
