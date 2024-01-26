@@ -9,8 +9,7 @@
     </div>
     
     <div class="form-group">
-        @Html.LabelFor(x => x.ProductPrice);
-        @Html.EditorFor(m => m.ProductPrice, new { @class = "form-control" })
+        @Html.TextBoxFor(m => m.ProductPrice, new { @class = "form-control", @readonly = "readonly" , @type = "number", @step = "0.01"})
     </div>
     
     <div class="form-group">

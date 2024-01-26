@@ -175,7 +175,7 @@ namespace WebMVC.Controllers
             {
                 return View();
             }
-            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted"});
+            return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product with this category exists"});
         }
     }
 }

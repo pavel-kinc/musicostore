@@ -84,7 +84,8 @@ namespace BusinessLayer.Tests.Services
         {
             var name = "Piano";
             var upperPrice = 1200.00;
-            var manufacturer = "Roland";
+            var manufacturer = new List<string>();
+            manufacturer.Add("Roland");
             var (result, _) = await _productService.GetProductsParamsAsync(name, null, null, upperPrice, null, manufacturer);
 
             Assert.NotNull(result);

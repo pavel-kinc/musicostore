@@ -143,7 +143,7 @@ public class OrderProductServiceTests
         // Assert
         Assert.NotNull(result.Item1);
         Assert.Equal(ResponseEnum.Ok, result.Item2);
-        Assert.Equal(orderProductCreateDTO.ProductPrice, result.Item1.ProductPrice);
+        Assert.Equal(399, result.Item1.ProductPrice);
         Assert.Equal(orderProductCreateDTO.Amount, result.Item1.Amount);
         
         var orderProduct = await _dbContext.OrderProducts
@@ -152,7 +152,7 @@ public class OrderProductServiceTests
             .FirstOrDefaultAsync();
         
         Assert.NotNull(orderProduct);
-        Assert.Equal(orderProductCreateDTO.ProductPrice, orderProduct.ProductPrice);
+        Assert.Equal(orderProduct.ProductPrice, orderProduct.Product!.Price);
         Assert.Equal(orderProductCreateDTO.Amount, orderProduct.Amount);
     }
     

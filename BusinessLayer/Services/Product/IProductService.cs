@@ -13,7 +13,7 @@ namespace BusinessLayer.Services
         public Task<(List<ProductSummaryDTO>, int totalCount)> GetProductsParamsAsync(
             string? name = null, string? description = null, 
             double? lowerPrice = null, double? upperPrice = null, 
-            string? category = null, string? manufacturer = null, bool hideUnpublished = false,
+            List<string>? category = null, List<string>? manufacturer = null, bool hideUnpublished = false,
             int page = 1, int pageSize = 10, int[]? productIds = null);
 
         public Task<List<ProductSummaryDTO>> GetProductsByIdsParamsAsync(
