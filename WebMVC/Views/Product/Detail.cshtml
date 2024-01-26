@@ -2,58 +2,76 @@
 @model ProductDetailViewModel
 
 <div class="col-12">
-    <h4>@Model.Name</h4>
-    <b>Primary Category: </b>@(Model.PrimaryCategory != null ? Model.PrimaryCategory.Name : "No primary category")<br>
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <h4>@Model.Name</h4>
+                <b>Primary Category: </b>@(Model.PrimaryCategory != null ? Model.PrimaryCategory.Name : "No primary category")<br>
+                <b>Categories: </b>
 
-    <div class="col-6">
-        <b>Categories: </b>
-
-        @if (Model.Categories != null && Model.Categories.Any())
-        {
-
-            @foreach (var category in Model.Categories)
-            {
-                @category.Name
-
-                @if (category.Name != Model.Categories.Last().Name)
+                @if (Model.Categories != null && Model.Categories.Any())
                 {
-                    @Html.Raw(" | ")
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        @category.Name
+
+                        @if (category.Name != Model.Categories.Last().Name)
+                        {
+                            @Html.Raw(" | ")
+                        }
+                    }
                 }
-            }
-        }
-        else
-        {
-            <p>No categories assigned.</p>
-        }
+                else
+                {
+                    <p>No categories assigned.</p>
+                }<br>
+                <b>Price: </b>@Model.Price.ToString("F2")<br>
+                <b>Stock: </b>@Model.Stock<br>
+                <b>Description: </b>@Model.Description<br>
+                <b>Manufactured by: </b>@Model.Manufacturer!.Name<br>
+
+
+                @if (User.IsInRole("User"))
+                {
+                    @if (Model.Stock > 0)
+                    {
+                        <form asp-action="AddToCart" asp-controller="Cart" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            <input type="number" name="amount" value="1" min="1" max="@Model.Stock" />
+                            <input type="hidden" name="productPrice" value="@Model.Price" />
+                            <input type="hidden" name="productStock" value="@Model.Stock" />
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p><i>Product is currently out of stock.</i></p>
+                    }
+                }
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <b>IsPublished: </b>
+
+                    @Model.IsPublished
+
+                    <br>
+                }
+            </div>
+            <div class="col-md-6">
+                @{
+                    var image = !string.IsNullOrEmpty(Model.Image) ? Model.Image : "https://uxwing.com/wp-content/themes/uxwing/download/web-app-development/image-not-found-icon.png";
+                }
+                <img src="@Model.Image" alt="Product Image" class="img-fluid"
+                     onerror="this.src='https://uxwing.com/wp-content/themes/uxwing/download/web-app-development/image-not-found-icon.png';"
+                     style="width: 250px; height: 250px;" />
+            </div>
+        </div>
     </div>
+    
 
-    <b>Price: </b>@Model.Price<br>
-    <b>Stock: </b>@Model.Stock<br>
-    <b>Description: </b>@Model.Description<br>
-    <b>Manufactured by: </b>@Model.Manufacturer!.Name
 
-    @if (User.IsInRole("User"))
-    {
-        @if (Model.Stock > 0)
-        {
-            <form asp-action="AddToCart" asp-controller="Cart" method="post">
-                <input type="hidden" name="productId" value="@Model.Id" />
-                <input type="number" name="amount" value="1" min="1" max="@Model.Stock" />
-                <input type="hidden" name="productPrice" value="@Model.Price"/>
-                <input type="hidden" name="productStock" value="@Model.Stock"/>
-                <button type="submit" class="btn btn-primary">Add to Cart</button>
-            </form>
-        }
-        else
-        {
-            <p><i>Product is currently out of stock.</i></p>
-        }
-    }
-
-    @if (User.IsInRole("Admin"))
-    {
-        <b>IsPublished: </b>@Model.IsPublished<br>
-    }
 
 </div>
 

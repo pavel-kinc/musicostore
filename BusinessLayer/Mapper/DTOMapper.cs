@@ -53,6 +53,7 @@ namespace BusinessLayer.Mapper
                 Price = a.Price,
                 Stock = a.Stock,
                 Description = a.Description,
+                Image = a.Image,
                 IsPublished = a.IsPublished,
                 Categories = a.Categories != null ? a.Categories.Select(MapToCategory).ToList() : new List<CategoryDTO>(),
                 Manufacturer = a.Manufacturer != null ? MapToManufacturer(a.Manufacturer) : null,

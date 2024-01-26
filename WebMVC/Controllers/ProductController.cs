@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
 using MusicoStore.MVC;
 using Newtonsoft.Json;
+using System.Linq;
 using WebMVC.Models;
 using WebMVC.Models.Product;
 
@@ -147,10 +148,13 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
+                model.CategoryOptions = await GetCategoryOptions();
+                model.ManufacturerOptions = await GetManufacturerOptions();
                 return View(model);
             }
 
             var product = model.Adapt<ProductDTO>();
+            ResolveCategories(product);
 
             var (postResult, response) = await _productService.CreateProductAsync(product);
 
@@ -173,8 +177,9 @@ namespace WebMVC.Controllers
             }
             var model = product.Adapt<ProductUpdateViewModel>();
             model.CategoryIds = product.Categories != null ? product.Categories.Select(c => c.Id).ToList() : new List<int>();
-            model.PrimaryCategoryId = product.PrimaryCategory != null && product.Categories != null ? 
+            int? primaryId = product.PrimaryCategory != null && product.Categories != null ? 
                 product.Categories.ToList().FindIndex(c => c.Name == product.PrimaryCategory.Name) : null;
+            model.PrimaryCategoryId = primaryId.HasValue ? product.Categories?.ElementAt(primaryId.Value)?.Id : null;
             model.CategoryOptions = await GetCategoryOptions();
             model.ManufacturerOptions = await GetManufacturerOptions();
 
@@ -186,11 +191,17 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
+                //model.CategoryOptions = await GetCategoryOptions();
+                //model.ManufacturerOptions = await GetManufacturerOptions();
+                //return View(model);
                 return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
             }
 
             var product = model.Adapt<ProductDTO>();
 
+            ResolveCategories(product);
+            
+            
             var (productResult, response) = await _productService.UpdateProductAsync(id, product);
 
             if (response == ResponseEnum.Ok)
@@ -271,6 +282,25 @@ namespace WebMVC.Controllers
 
 
             return options;
+        }
+
+        private void ResolveCategories(ProductDTO product)
+        {
+            if (product.CategoryIds != null && product.PrimaryCategoryId != null)
+            {
+                var categoryIds = product.CategoryIds.ToList();
+                var index = categoryIds.IndexOf((int)product.PrimaryCategoryId);
+                if (index == -1)
+                {
+                    categoryIds.Add((int)product.PrimaryCategoryId);
+                    product.PrimaryCategoryId = categoryIds.Count - 1;
+                    product.CategoryIds = categoryIds;
+                }
+                else
+                {
+                    product.PrimaryCategoryId = index;
+                }
+            }
         }
     }
 }

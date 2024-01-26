@@ -5,7 +5,7 @@
 {
     @Html.ValidationSummary(true)
 
-    <div class="form-group">
+    <div class="form-group search-form">
         <div class="row">
             <div class="col-md-6">
                 @Html.LabelFor(m => m.Name, new { @class = "control-label" })
@@ -32,16 +32,21 @@
         </div>
 
         <div class="row">
-            <div class="col-md-5">
+            <div class="col-md-10">
                 @Html.LabelFor(m => m.Stock, new { @class = "control-label" })
                 @Html.TextBoxFor(m => m.Stock, new { type = "number", min = 0, max = 9999999, @class = "form-control" })
                 @Html.ValidationMessageFor(m => m.Stock)
             </div>
 
-            <div class="col-md-5">
-                @Html.LabelFor(m => m.PrimaryCategoryId, new { @class = "control-label" })
-                @Html.TextBoxFor(m => m.PrimaryCategoryId, new { @class = "form-control" })
-                @Html.ValidationMessageFor(m => m.PrimaryCategoryId)
+        </div>
+
+        <div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.Image, new { @class = "control-label"})
+            </div>
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Image, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Image)
             </div>
         </div>
 
@@ -56,24 +61,33 @@
             <div class="col-md-2">
                 @Html.LabelFor(m => m.ManufacturerId, new { @class = "control-label" })
             </div>
-            @Html.DropDownListFor(m => m.ManufacturerId, Model.ManufacturerOptions, "Select Manufacturer")
+            @Html.DropDownListFor(m => m.ManufacturerId, Model.ManufacturerOptions, "Select Manufacturer", new { required = "required" })
             @Html.ValidationMessageFor(m => m.ManufacturerId)
         </div>
         <br>
+        <div class="row">
+            <div class="col-md-4">
+                @Html.LabelFor(m => m.CategoryIds)
+                <div style="max-height: 100px; overflow-y: auto;">
+                    @foreach (var categoryOption in Model.CategoryOptions)
+                    {
+                        int categoryId = Convert.ToInt32(categoryOption.Value);
+                        <div>
+                            <input type="checkbox" name="CategoryIds" value="@categoryId" id="category_@categoryId"
+                            @(Model.CategoryIds != null && Model.CategoryIds.Contains(categoryId) ? "checked" : "") />
+                            <label for="category_@categoryId">@categoryOption.Text</label>
+                        </div>
+                    }
+                    @Html.ValidationMessageFor(m => m.CategoryIds)
+                </div>
+            </div>
 
-        <div>
-            @Html.LabelFor(m => m.CategoryIds)
-            <div style="max-height: 100px; overflow-y: auto;">
-                @foreach (var categoryOption in Model.CategoryOptions)
-                {
-                    int categoryId = Convert.ToInt32(categoryOption.Value);
-                    <div>
-                        <input type="checkbox" name="CategoryIds" value="@categoryId" id="category_@categoryId"
-                        @(Model.CategoryIds != null && Model.CategoryIds.Contains(categoryId) ? "checked" : "") />
-                        <label for="category_@categoryId">@categoryOption.Text</label>
-                    </div>
-                }
-                @Html.ValidationMessageFor(m => m.CategoryIds)
+            <div class="col-md-4">
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.PrimaryCategoryId, new { @class = "control-label" })
+                </div>
+                @Html.DropDownListFor(m => m.PrimaryCategoryId, Model.CategoryOptions, "Primary Category", new { required = "required" })
+                @Html.ValidationMessageFor(m => m.PrimaryCategoryId)
             </div>
         </div>
     </div>
