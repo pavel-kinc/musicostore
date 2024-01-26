@@ -4,7 +4,7 @@
 <form asp-action="Create" method="post">
     <div>
         <label asp-for="Name"></label>
-        <input asp-for="Name" />
+        <input asp-for="Name" required/>
         <span asp-validation-for="Name"></span>
     </div>
     <button type="submit">Create Manufacturer</button>

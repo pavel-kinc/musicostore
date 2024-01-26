@@ -1,4 +1,5 @@
-﻿using WebMVC.Models.Product;
+﻿using System.ComponentModel.DataAnnotations;
+using WebMVC.Models.Product;
 
 namespace WebMVC.Models.Order;
 
