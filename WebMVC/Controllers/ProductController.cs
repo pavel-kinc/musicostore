@@ -185,7 +185,7 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View(model);
+                return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
             }
 
             var product = model.Adapt<ProductDTO>();
