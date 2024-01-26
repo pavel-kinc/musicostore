@@ -144,7 +144,7 @@ namespace WebMVC.Controllers
                 await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
             }
 
-            await _orderService.SetStatusOrderAsync(id, model.Status);
+            await _orderService.SetStatusAndAddressOrderAsync(id, model.Status, model.Address);
 
             return RedirectToAction(nameof(List));
         }

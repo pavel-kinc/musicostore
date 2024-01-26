@@ -16,7 +16,7 @@ namespace BusinessLayer.Services
 
         public Task<(OrderDTO?, ResponseEnum)> UpdateOrderAsync(int orderId, OrderCreateDTO orderCreateDTO);
 
-        public Task<ResponseEnum> SetStatusOrderAsync(int orderId, OrderStatusEnum status);
+        public Task<ResponseEnum> SetStatusAndAddressOrderAsync(int orderId, OrderStatusEnum status, string address);
 
         public Task<ResponseEnum> DeleteOrderAsync(int orderId);
     }

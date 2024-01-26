@@ -83,6 +83,7 @@ namespace BusinessLayer.Mapper
                 UserId = o.UserId,
                 Created = o.Created,
                 Status = o.Status,
+                Address = o.Address,
                 OrderProducts = o.OrderProducts?.Select(op => MapToOrderProductDTO(op)).ToList(),
             };
         }
