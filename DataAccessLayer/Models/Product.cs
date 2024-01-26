@@ -9,6 +9,7 @@ public class Product : BaseEntity
     public string? Description { get; set; }
     public required int Stock { get; set; }
     public required bool IsPublished { get; set; }
+    public string? Image { get; set; }
     public int ManufacturerId { get; set; }
     [ForeignKey(nameof(ManufacturerId))] 
     public virtual Manufacturer? Manufacturer { get; set; }
