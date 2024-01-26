@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using MusicoStore.MVC;
 using WebMVC.Models.User;
 
 namespace WebMVC.Controllers
@@ -35,7 +36,7 @@ namespace WebMVC.Controllers
         [Authorize(Roles = "Admin, User")]
         public async Task<IActionResult> Detail(int id)
         {
-            string cacheKey = $"UserDetail_{id}";
+            string cacheKey = $"{Constants.UserCacheKey}{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out UserDetailViewModel? cachedUser))
             {
                 var user = await _userService.GetIdentityUserAsync(id);
@@ -48,7 +49,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedUser, cacheEntryOptions);
@@ -56,8 +57,6 @@ namespace WebMVC.Controllers
 
             return View(cachedUser);
         }
-
-                    
 
         [HttpGet("reset/{id:int}")]
         [Authorize(Roles = "Admin, User")]
@@ -96,11 +95,18 @@ namespace WebMVC.Controllers
             var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
 
             var result = await _userManager.ResetPasswordAsync(user, resetToken, model.Password);
+            
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(HomeController.Index), "Home", new {showPopup = true});
             }
-
+            
+            ModelState.AddModelError(string.Empty, "Action failed!");
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            
             return View();
         }
 

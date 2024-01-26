@@ -154,7 +154,7 @@ namespace WebMVC.Controllers
 
         [HttpPost("pay-order")]
         [Authorize(Roles = "User")]
-        public async Task<IActionResult> PayOrder()
+        public async Task<IActionResult> PayOrder(string address)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
@@ -169,7 +169,7 @@ namespace WebMVC.Controllers
                 return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });
             }
 
-            var orderStatus = await _orderService.SetStatusOrderAsync(openOrder.Id, OrderStatusEnum.Paid);
+            var orderStatus = await _orderService.SetStatusAndAddressOrderAsync(openOrder.Id, OrderStatusEnum.Paid, address);
             if (orderStatus != ResponseEnum.Ok)
             {
                 return View("UserError", new UserErrorViewModel { Message = "Unable to process payment" });

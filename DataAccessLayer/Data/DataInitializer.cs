@@ -48,7 +48,6 @@ namespace DataAccessLayer.Data
                     Username = "Jozko Mrkva",
                     Password = "1q2w3e4r",
                     Created = new DateTime(2020, 11, 10),
-                    Adress = "Václavské náměstí 123, Praha 1",
                 },
 
                 new User()
@@ -57,7 +56,6 @@ namespace DataAccessLayer.Data
                     Username = "Ferko Baklažán",
                     Password = "qux_KFQ!bdh7wma0hxj",
                     Created = new DateTime(2021, 1, 22),
-                    Adress = "Karlovo náměstí 456, Brno",
                 },
                 new User()
                 {
@@ -65,7 +63,6 @@ namespace DataAccessLayer.Data
                     Username = "Ignác Petržlen",
                     Password = "Summer2023",
                     Created = new DateTime(2022, 7, 15),
-                    Adress = "Panská ulice 101, Plzeň",
                 },
                 new User()
                 {
@@ -73,7 +70,6 @@ namespace DataAccessLayer.Data
                     Username = "Gabriel Paradajka",
                     Password = "ironmaiden",
                     Created = new DateTime(2023, 9, 1),
-                    Adress = "Husova ulice 202, Liberec",
                 },
             };
         }
@@ -241,19 +237,22 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Václavské náměstí 123, Praha 1",
                 },
                 new Order()
                 {
                     Id = 2,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Panská ulice 101, Plzeň",
                 },
                 new Order()
                 {
                     Id = 3,
                     UserId = 2,
-                    Status = OrderStatusEnum.Finished
+                    Status = OrderStatusEnum.Finished,
+                    Address = "Husova ulice 202, Liberec",
                 },
             };
         }

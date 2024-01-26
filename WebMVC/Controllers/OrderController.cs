@@ -1,4 +1,4 @@
-﻿using BusinessLayer.DTOs;
+using BusinessLayer.DTOs;
 using BusinessLayer.Services;
 using DataAccessLayer.Models;
 using Mapster;
@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using MusicoStore.MVC;
 using WebMVC.Models;
 using WebMVC.Models.Order;
 
@@ -55,7 +56,7 @@ namespace WebMVC.Controllers
         [Authorize(Roles = "User, Admin")]
         public async Task<IActionResult> Detail(int id)
         {
-            string cacheKey = $"OrderDetail_{id}";
+            string cacheKey = $"{Constants.OrderCacheKey}{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out OrderDetailViewModel? cachedOrder))
             {
                 var order = await _orderService.GetOrderAsync(id);
@@ -68,7 +69,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
 
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedOrder, cacheEntryOptions);
@@ -144,7 +145,11 @@ namespace WebMVC.Controllers
                 await _orderProductService.UpdateOrderProductAsync(id, orderProduct.ProductId, orderProductDTO);
             }
 
-            await _orderService.SetStatusOrderAsync(id, model.Status);
+            await _orderService.SetStatusAndAddressOrderAsync(id, model.Status, model.Address);
+            
+            // Remove the cached item, if applicable
+            string cacheKey = $"{Constants.OrderCacheKey}{id}";
+            _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
         }
@@ -171,12 +176,12 @@ namespace WebMVC.Controllers
             // Perform the deletion
             var res = await _orderService.DeleteOrderAsync(id);
 
-            // Remove the cached item, if applicable
-            string cacheKey = $"OrderDetail_{id}";
-            _memoryCache.Remove(cacheKey);
-
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
+                // Remove the cached item, if applicable
+                string cacheKey = $"{Constants.OrderCacheKey}{id}";
+                _memoryCache.Remove(cacheKey);
+                
                 return View();
             }
 

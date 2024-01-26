@@ -189,6 +189,10 @@ namespace DAL.MSSQL.Migrations.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -208,21 +212,24 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3928),
+                            Address = "Václavské náměstí 123, Praha 1",
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2980),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3931),
+                            Address = "Panská ulice 101, Plzeň",
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2986),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3934),
+                            Address = "Husova ulice 202, Liberec",
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2988),
                             Status = 1,
                             UserId = 2
                         });
@@ -339,7 +346,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3938),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2994),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                             Image = "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
@@ -352,7 +359,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3947),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3004),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
@@ -364,7 +371,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3950),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3007),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
                             Image = "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
@@ -377,7 +384,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3953),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3010),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
                             Image = "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
@@ -390,7 +397,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3955),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3013),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
                             Image = "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg",
                             IsPublished = true,
@@ -403,7 +410,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3960),
+                            Created = new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3018),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
                             Image = "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B",
                             IsPublished = false,
@@ -422,10 +429,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Adress")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
@@ -447,7 +450,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Adress = "Václavské náměstí 123, Praha 1",
                             Created = new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "1q2w3e4r",
                             Username = "Jozko Mrkva"
@@ -455,7 +457,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Adress = "Karlovo náměstí 456, Brno",
                             Created = new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "qux_KFQ!bdh7wma0hxj",
                             Username = "Ferko Baklažán"
@@ -463,7 +464,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 3,
-                            Adress = "Panská ulice 101, Plzeň",
                             Created = new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "Summer2023",
                             Username = "Ignác Petržlen"
@@ -471,7 +471,6 @@ namespace DAL.MSSQL.Migrations.Migrations
                         new
                         {
                             Id = 4,
-                            Adress = "Husova ulice 202, Liberec",
                             Created = new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Password = "ironmaiden",
                             Username = "Gabriel Paradajka"
