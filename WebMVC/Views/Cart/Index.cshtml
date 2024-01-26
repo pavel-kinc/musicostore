@@ -32,7 +32,7 @@
             <br />
         }
 
-    <h5 style="margin-top: 20px;">Total price: @Model.TotalPrice</h5>
+    <h5 style="margin-top: 20px;">Total price: @Model.TotalPrice.ToString("F2")</h5>
 
     <form asp-action="PayOrder" asp-controller="Cart" method="post">
         <input type="hidden" name="orderId" value="@Model.Id" />

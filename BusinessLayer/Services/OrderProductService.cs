@@ -62,6 +62,7 @@ namespace BusinessLayer.Services
             }
 
             var orderProduct = orderProductCreateDTO.MapToOrderProductEntity();
+            orderProduct.ProductPrice = product.Price;
 
             // Add the new OrderProduct to the database
             _dbContext.OrderProducts.Add(orderProduct);
@@ -89,7 +90,7 @@ namespace BusinessLayer.Services
 
             orderProduct.OrderId = orderProductCreateDTO.OrderId;
             orderProduct.ProductId = orderProductCreateDTO.ProductId;
-            orderProduct.ProductPrice = orderProductCreateDTO.ProductPrice;
+            orderProduct.ProductPrice = orderProduct.Product!.Price;
             orderProduct.Amount = orderProductCreateDTO.Amount;
 
             _dbContext.OrderProducts.Update(orderProduct);
