@@ -237,19 +237,22 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Václavské náměstí 123, Praha 1",
                 },
                 new Order()
                 {
                     Id = 2,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Panská ulice 101, Plzeň",
                 },
                 new Order()
                 {
                     Id = 3,
                     UserId = 2,
-                    Status = OrderStatusEnum.Finished
+                    Status = OrderStatusEnum.Finished,
+                    Address = "Husova ulice 202, Liberec",
                 },
             };
         }

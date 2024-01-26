@@ -158,6 +158,7 @@ namespace DAL.MSSQL.Migrations.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     UserId = table.Column<int>(type: "int", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
@@ -336,20 +337,20 @@ namespace DAL.MSSQL.Migrations.Migrations
                 columns: new[] { "Id", "Created", "Password", "Username" },
                 values: new object[,]
                 {
-                    { 1, "Václavské náměstí 123, Praha 1", new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1q2w3e4r", "Jozko Mrkva" },
-                    { 2, "Karlovo náměstí 456, Brno", new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified), "qux_KFQ!bdh7wma0hxj", "Ferko Baklažán" },
-                    { 3, "Panská ulice 101, Plzeň", new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "Summer2023", "Ignác Petržlen" },
-                    { 4, "Husova ulice 202, Liberec", new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "ironmaiden", "Gabriel Paradajka" }
+                    { 1, new DateTime(2020, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "1q2w3e4r", "Jozko Mrkva" },
+                    { 2, new DateTime(2021, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified), "qux_KFQ!bdh7wma0hxj", "Ferko Baklažán" },
+                    { 3, new DateTime(2022, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "Summer2023", "Ignác Petržlen" },
+                    { 4, new DateTime(2023, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "ironmaiden", "Gabriel Paradajka" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Orders",
-                columns: new[] { "Id", "Created", "Status", "UserId" },
+                columns: new[] { "Id", "Address", "Created", "Status", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3928), 0, 1 },
-                    { 2, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3931), 0, 1 },
-                    { 3, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3934), 1, 2 }
+                    { 1, "Václavské náměstí 123, Praha 1", new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2980), 0, 1 },
+                    { 2, "Panská ulice 101, Plzeň", new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2986), 0, 1 },
+                    { 3, "Husova ulice 202, Liberec", new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2988), 1, 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -357,12 +358,12 @@ namespace DAL.MSSQL.Migrations.Migrations
                 columns: new[] { "Id", "Created", "Description", "Image", "IsPublished", "ManufacturerId", "Name", "Price", "PrimaryCategoryId", "Stock" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3938), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 1, 5 },
-                    { 2, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3947), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", null, true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 0, 2 },
-                    { 3, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3950), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 3, "YDP-144 Digital Piano", 799.0, 0, 3 },
-                    { 4, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3953), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 0, 4 },
-                    { 5, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3955), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 0, 5 },
-                    { 6, new DateTime(2024, 1, 26, 16, 32, 41, 52, DateTimeKind.Local).AddTicks(3960), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 0, 5 }
+                    { 1, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(2994), "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.", "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 1, "Shure SM7B Cardioid Dynamic Microphone", 399.0, 1, 5 },
+                    { 2, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3004), "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n", null, true, 2, "Led Zeppelin: The Song Remains the Same (Concert DVD)", 14.99, 0, 2 },
+                    { 3, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3007), "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.", "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 3, "YDP-144 Digital Piano", 799.0, 0, 3 },
+                    { 4, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3010), "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.", "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", true, 4, "WH-1000XM4 Wireless Noise-Canceling Headphones", 349.99000000000001, 0, 4 },
+                    { 5, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3013), "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.", "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg", true, 5, "The Beatles - Abbey Road", 24.989999999999998, 0, 5 },
+                    { 6, new DateTime(2024, 1, 26, 20, 59, 28, 600, DateTimeKind.Local).AddTicks(3018), "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.", "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B", false, 2, "AC/DC: Live at Donington", 24.989999999999998, 0, 5 }
                 });
 
             migrationBuilder.InsertData(
