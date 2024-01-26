@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using MusicoStore.MVC;
 using WebMVC.Models;
 using WebMVC.Models.Manufacturer;
 using WebMVC.Models.Product;
@@ -50,7 +51,7 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Detail(int id)
         {
-            string cacheKey = $"ManufacturerDetail_{id}";
+            string cacheKey = $"{Constants.ManufacturerCacheKey}{id}";
             if (!_memoryCache.TryGetValue(cacheKey, out ManufacturerDetailViewModel? cachedManufacturer))
             {
                 bool hideUnpublished = !User.IsInRole("Admin");
@@ -64,7 +65,7 @@ namespace WebMVC.Controllers
 
                 // Set cache options
                 var cacheEntryOptions = new MemoryCacheEntryOptions()
-                    .SetSlidingExpiration(TimeSpan.FromSeconds(5));
+                    .SetSlidingExpiration(TimeSpan.FromMinutes(Constants.CacheTime));
                 // Save data in cache.
                 _memoryCache.Set(cacheKey, cachedManufacturer, cacheEntryOptions);
             }
@@ -133,6 +134,9 @@ namespace WebMVC.Controllers
             {
                 return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
             }
+            
+            string cacheKey = $"{Constants.ManufacturerCacheKey}{id}";
+            _memoryCache.Remove(cacheKey);
 
             return RedirectToAction(nameof(List));
         }
@@ -159,12 +163,12 @@ namespace WebMVC.Controllers
             // Perform the deletion
             var res = await _manufacturerService.DeleteManufacturerByIdAsync(id);
 
-            // Remove the cached item, if applicable
-            string cacheKey = $"manufacturerDetail_{id}";
-            _memoryCache.Remove(cacheKey);
-
             if (res == BusinessLayer.Helpers.ResponseEnum.Ok)
             {
+                // Remove the cached item, if applicable
+                string cacheKey = $"{Constants.ManufacturerCacheKey}{id}";
+                _memoryCache.Remove(cacheKey);
+                
                 return View();
             }
             return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product with this manufacturer exists"});
