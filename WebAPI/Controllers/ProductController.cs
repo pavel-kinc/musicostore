@@ -1,12 +1,7 @@
-﻿using DataAccessLayer.Data;
-using DataAccessLayer.Models;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
-using System.Xml.Linq;
-using WebAPI.Helpers;
-using BusinessLayer.DTOs;
+﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers
 {
@@ -23,9 +18,10 @@ namespace WebAPI.Controllers
 
         [HttpGet]
         [Route("list")]
-        public async Task<IActionResult> GetProductList(bool? convertToXml = false)
+        public async Task<IActionResult> GetProductList(int page = 1,
+            int pageSize = 10, bool? convertToXml = false)
         {
-            var products = await _productService.GetProductsAsync(null);
+            var (products, ignored) = await _productService.GetProductsAsync(page, pageSize, null);
 
             if (products == null)
             {
@@ -39,11 +35,14 @@ namespace WebAPI.Controllers
         [Route("fetchByParams")]
         public async Task<IActionResult> GetProductListByParams(string? name, string? description,
             double? lowerPrice, double? upperPrice,
-            string? category, string? manufacturer,
+            [FromQuery] string[]? category, [FromQuery] string[]? manufacturer,
             bool? convertToXml = false)
         {
-            var products = await _productService.GetProductsParamsAsync(
-                name, description, lowerPrice, upperPrice, category, manufacturer);
+
+            var categories = category?.ToList();
+            var manufacturers = manufacturer?.ToList();
+            var (products,_) = await _productService.GetProductsParamsAsync(
+                name, description, lowerPrice, upperPrice, categories, manufacturers);
 
             if (products == null)
             {
@@ -80,10 +79,11 @@ namespace WebAPI.Controllers
 
             return response switch
             {
-                BusinessLayer.Helpers.ResponseEnum.Ok => Ok(product),
-                BusinessLayer.Helpers.ResponseEnum.BadRequest => BadRequest("Product cannot be deleted, reference in orders exists."),
-                BusinessLayer.Helpers.ResponseEnum.NotFound => NotFound("No Product was found."),
-                BusinessLayer.Helpers.ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
+                ResponseEnum.Ok => Ok(product),
+                ResponseEnum.BadRequest => BadRequest(
+                    "Product cannot be deleted, reference in orders exists."),
+                ResponseEnum.NotFound => NotFound("No Product was found."),
+                ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
                 _ => StatusCode(500),
             };
         }
@@ -102,10 +102,11 @@ namespace WebAPI.Controllers
 
             return response switch
             {
-                BusinessLayer.Helpers.ResponseEnum.Ok => Ok(product),
-                BusinessLayer.Helpers.ResponseEnum.BadRequest => BadRequest("Product cannot be deleted, reference in orders exists."),
-                BusinessLayer.Helpers.ResponseEnum.NotFound => NotFound("No Product was found."),
-                BusinessLayer.Helpers.ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
+                ResponseEnum.Ok => Ok(product),
+                ResponseEnum.BadRequest => BadRequest(
+                    "Product cannot be deleted, reference in orders exists."),
+                ResponseEnum.NotFound => NotFound("No Product was found."),
+                ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
                 _ => StatusCode(500),
             };
         }
@@ -123,13 +124,13 @@ namespace WebAPI.Controllers
 
             return response switch
             {
-                BusinessLayer.Helpers.ResponseEnum.Ok => Ok(),
-                BusinessLayer.Helpers.ResponseEnum.BadRequest => BadRequest("Product cannot be deleted, reference in orders exists."),
-                BusinessLayer.Helpers.ResponseEnum.NotFound => NotFound("No Product was found."),
-                BusinessLayer.Helpers.ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
+                ResponseEnum.Ok => Ok(),
+                ResponseEnum.BadRequest => BadRequest(
+                    "Product cannot be deleted, reference in orders exists."),
+                ResponseEnum.NotFound => NotFound("No Product was found."),
+                ResponseEnum.Invalid => ValidationProblem("Manufacturer or Categories Invalid"),
                 _ => StatusCode(500),
             };
         }
-
     }
 }

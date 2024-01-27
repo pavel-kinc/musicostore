@@ -4,6 +4,10 @@ using BusinessLayer.Services;
 using Microsoft.AspNetCore.Identity;
 using WebMVC;
 using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
+using BusinessLayer.Services.Order;
+using BusinessLayer.Services.OrderProduct;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,14 +70,18 @@ MapsterConfig.Setup();
 
 // Add Identity
 // This line adds the default identity system configuration for the specified user and role types to the service container.
-builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
+builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>(options =>
+{
+    // Configure other identity options as needed
+    options.User.RequireUniqueEmail = true;
+})
     .AddEntityFrameworkStores<SeminarDbContext>()
     .AddDefaultTokenProviders();
 
 // Configure Identity options for password policy
 builder.Services.Configure<IdentityOptions>(options =>
 {
-    // Password settings.
+
     options.Password.RequireDigit = true;
     options.Password.RequireLowercase = true;
     options.Password.RequireNonAlphanumeric = true;
@@ -114,6 +122,19 @@ using (var scope = app.Services.CreateScope())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+app.UseMiddleware<WebAPI.Middlewares.RequestLoggingMiddleware>("MVC");
+
+
+var supportedCultures = new[] { "en-US", "cs-CZ", };
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en-US"),
+    SupportedCultures = supportedCultures.Select(c => new CultureInfo(c)).ToList(),
+    SupportedUICultures = supportedCultures.Select(c => new CultureInfo(c)).ToList()
+};
+
+app.UseRequestLocalization(localizationOptions);
 
 app.UseRouting();
 

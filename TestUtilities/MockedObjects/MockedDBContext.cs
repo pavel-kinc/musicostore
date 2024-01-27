@@ -1,8 +1,5 @@
 ﻿using DataAccessLayer.Data;
-using DataAccessLayer.Models;
 using EntityFrameworkCore.Testing.NSubstitute.Helpers;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 using TestUtilities.Data;
 
 namespace TestUtilities.MockedObjects

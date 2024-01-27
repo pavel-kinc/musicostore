@@ -179,6 +179,10 @@ namespace DAL.SQLite.Migrations.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
@@ -198,21 +202,24 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5005),
+                            Address = "Václavské náměstí 123, Praha 1",
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6463),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5009),
+                            Address = "Panská ulice 101, Plzeň",
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6467),
                             Status = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5011),
+                            Address = "Husova ulice 202, Liberec",
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6498),
                             Status = 1,
                             UserId = 2
                         });
@@ -295,6 +302,9 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Image")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsPublished")
                         .HasColumnType("INTEGER");
 
@@ -308,7 +318,7 @@ namespace DAL.SQLite.Migrations.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("REAL");
 
-                    b.Property<int>("PrimaryCategoryId")
+                    b.Property<int?>("PrimaryCategoryId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Stock")
@@ -324,8 +334,9 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5015),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6503),
                             Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
+                            Image = "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 1,
                             Name = "Shure SM7B Cardioid Dynamic Microphone",
@@ -336,61 +347,65 @@ namespace DAL.SQLite.Migrations.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5021),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6509),
                             Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
                             IsPublished = true,
                             ManufacturerId = 2,
                             Name = "Led Zeppelin: The Song Remains the Same (Concert DVD)",
                             Price = 14.99,
-                            PrimaryCategoryId = 2,
+                            PrimaryCategoryId = 0,
                             Stock = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5024),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6511),
                             Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
+                            Image = "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 3,
                             Name = "YDP-144 Digital Piano",
                             Price = 799.0,
-                            PrimaryCategoryId = 3,
+                            PrimaryCategoryId = 0,
                             Stock = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5026),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6513),
                             Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
+                            Image = "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             IsPublished = true,
                             ManufacturerId = 4,
                             Name = "WH-1000XM4 Wireless Noise-Canceling Headphones",
                             Price = 349.99000000000001,
-                            PrimaryCategoryId = 4,
+                            PrimaryCategoryId = 0,
                             Stock = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5028),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6515),
                             Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
+                            Image = "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg",
                             IsPublished = true,
                             ManufacturerId = 5,
                             Name = "The Beatles - Abbey Road",
                             Price = 24.989999999999998,
-                            PrimaryCategoryId = 2,
+                            PrimaryCategoryId = 0,
                             Stock = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2024, 1, 5, 1, 50, 43, 398, DateTimeKind.Local).AddTicks(5033),
+                            Created = new DateTime(2024, 1, 26, 20, 57, 51, 614, DateTimeKind.Local).AddTicks(6519),
                             Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
+                            Image = "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B",
                             IsPublished = false,
                             ManufacturerId = 2,
                             Name = "AC/DC: Live at Donington",
                             Price = 24.989999999999998,
-                            PrimaryCategoryId = 1,
+                            PrimaryCategoryId = 0,
                             Stock = 5
                         });
                 });

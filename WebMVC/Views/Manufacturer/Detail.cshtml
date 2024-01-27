@@ -1,0 +1,19 @@
+﻿@using WebMVC.Models.Manufacturer;
+@model ManufacturerDetailViewModel
+
+<div class="col-12">
+    <h2><b>Manufacturer: </b>@Model.Name</h2>
+    <!-- <script>alert('XSS Attack');</script> -->
+</div>
+
+<hr>
+
+@{
+    var productsSectionViewModel = new ProductsSectionViewModel
+            {
+                Products = Model.Products,
+                Keyword = "manufacturer"
+            };
+}
+
+@await Html.PartialAsync("ProductsSection", productsSectionViewModel)

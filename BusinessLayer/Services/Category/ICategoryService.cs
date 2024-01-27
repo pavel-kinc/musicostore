@@ -1,4 +1,4 @@
-﻿using BusinessLayer.DTOs;
+using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 
 namespace BusinessLayer.Services
@@ -7,11 +7,13 @@ namespace BusinessLayer.Services
     {
         public Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null);
 
-        public Task<CategoryDTO?> GetCategoryAsync(int categoryId);
+        public Task<CategoryDetailDTO?> GetCategoryAsync(int categoryId, bool hideUnpublished = false);
 
-        public Task<CategoryDTO?> CreateCategoryAsync(CategoryDTO categoryDTO);
+        public Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName, int resultLimit);
 
-        public Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO);
+        public Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO);
+
+        public Task<CategoryDTO?> UpdateCategoryAsync(int id, CategoryRequestDTO categoryDTO);
 
         public Task<ResponseEnum> DeleteCategoryByIdAsync(int categoryId);
     }

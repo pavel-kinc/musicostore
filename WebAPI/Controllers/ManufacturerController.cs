@@ -19,8 +19,6 @@ namespace WebAPI.Controllers
         [Route("list")]
         public async Task<IActionResult> GetManufacturerList(bool? convertToXml=false)
         {
-            //if this is too slow, just select needed columns
-            //or select only needed columns into new object
             var manufacturers = await _manufacturerService.GetManufacturersAsync(null);
 
             return Ok(manufacturers);
@@ -42,7 +40,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateManufacturer(ManufacturerDTO model, bool? convertToXml = false)
+        public async Task<IActionResult> CreateManufacturer(ManufacturerRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -55,15 +53,15 @@ namespace WebAPI.Controllers
         }
 
         [HttpPut]
-        [Route("update")]
-        public async Task<IActionResult> UpdateManufacturer(ManufacturerDTO model, bool? convertToXml = false)
+        [Route("{id}/update")]
+        public async Task<IActionResult> UpdateManufacturer(int id, ManufacturerRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var manufacturer = await _manufacturerService.UpdateManufacturerAsync(model);
+            var manufacturer = await _manufacturerService.UpdateManufacturerAsync(id, model);
 
             if (manufacturer == null)
             {

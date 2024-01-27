@@ -1,0 +1,17 @@
+﻿@model ProductsSectionViewModel
+
+<div class="col-6">
+    <h3 class="mb-4">Products</h3>
+    @if (Model.Products != null && Model.Products.Any())
+    {
+        foreach (var product in Model.Products)
+        {
+            await Html.RenderPartialAsync("../Product/Summary", product);
+            <hr>
+        }
+    }
+    else
+    {
+        <p>No products in @Model.Keyword</p>
+    }
+</div>

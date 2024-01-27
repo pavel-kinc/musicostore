@@ -160,6 +160,7 @@ namespace DataAccessLayer.Data
                     Stock = 5,
                     ManufacturerId = 1,
                     IsPublished = true,
+                    Image = "https://images.pexels.com/photos/11417436/pexels-photo-11417436.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                     Description = "Professional-grade Shure SM7B microphone for crystal-clear audio recording and broadcasting.",
                     PrimaryCategoryId = 1,
                 },
@@ -171,8 +172,9 @@ namespace DataAccessLayer.Data
                     Stock = 2,
                     ManufacturerId = 2,
                     IsPublished = true,
+                    Image = null,
                     Description = "Led Zeppelin: The Song Remains the Same\" concert DVD captures iconic performances.\r\n\r\n\r\n\r\n\r\n",
-                    PrimaryCategoryId = 2,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -182,8 +184,9 @@ namespace DataAccessLayer.Data
                     Stock = 3,
                     ManufacturerId = 3,
                     IsPublished = true,
+                    Image = "https://images.pexels.com/photos/8198126/pexels-photo-8198126.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                     Description = "YDP-144: Yamaha's digital piano offers authentic sound and realistic playing.",
-                    PrimaryCategoryId = 3,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -193,8 +196,9 @@ namespace DataAccessLayer.Data
                     Stock = 4,
                     ManufacturerId = 4,
                     IsPublished = true,
+                    Image = "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                     Description = "Sony WH-1000XM4 headphones excel with top-tier noise-cancellation and superior audio quality.",
-                    PrimaryCategoryId = 4,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -203,9 +207,10 @@ namespace DataAccessLayer.Data
                     Price = 24.99,
                     Stock = 5,
                     ManufacturerId = 5,
+                    Image = "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg",
                     IsPublished = true,
                     Description = "The Beatles: Abbey Road legendary album showcases timeless musical brilliance.",
-                    PrimaryCategoryId = 2,
+                    PrimaryCategoryId = 0,
                 },
                 new Product()
                 {
@@ -214,9 +219,10 @@ namespace DataAccessLayer.Data
                     Price = 24.99,
                     Stock = 5,
                     ManufacturerId = 2,
+                    Image = "https://scontent.fprg1-1.fna.fbcdn.net/v/t1.6435-9/37100761_1730844163690264_4006513349620662272_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=be3454&_nc_ohc=_NecKqFONuAAX8A8xA6&_nc_ht=scontent.fprg1-1.fna&oh=00_AfDBsj89eKEgZDxL_JL3JPtg1QvDag7wNxkf-auU4tjY-w&oe=65DB330B",
                     IsPublished = false,
                     Description = "AC/DC: Live at Donington captures the iconic Australian rock band's electrifying performance.",
-                    PrimaryCategoryId = 1,
+                    PrimaryCategoryId = 0,
                 },
 
             };
@@ -230,19 +236,22 @@ namespace DataAccessLayer.Data
                 {
                     Id = 1,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Václavské náměstí 123, Praha 1",
                 },
                 new Order()
                 {
                     Id = 2,
                     UserId = 1,
-                    Status = OrderStatusEnum.Opened
+                    Status = OrderStatusEnum.Opened,
+                    Address = "Panská ulice 101, Plzeň",
                 },
                 new Order()
                 {
                     Id = 3,
                     UserId = 2,
-                    Status = OrderStatusEnum.Finished
+                    Status = OrderStatusEnum.Finished,
+                    Address = "Husova ulice 202, Liberec",
                 },
             };
         }

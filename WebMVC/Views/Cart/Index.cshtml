@@ -1,0 +1,48 @@
+﻿@model WebMVC.Models.Order.OrderDetailViewModel
+
+<h1>Your Cart</h1>
+
+@if (Model != null && Model.OrderProducts != null && Model.OrderProducts.Any())
+{
+        @foreach (var item in Model.OrderProducts)
+        {
+            <div>
+                <b>@item.Product.Name</b>
+                <p>Price: @item.ProductPrice</p>
+
+                <div style="margin: 10px 0px;">
+                    <span>Amount:</span>
+                    <input type="number" form="updateForm-@item.Product.Id" name="newAmount" value="@item.Amount" min="1" max="@item.Product.Stock" style="width: 80px;" />
+                </div>
+
+                <div class="btn-group">
+                    <form asp-action="UpdateProductAmount" asp-controller="Cart" method="post" id="updateForm-@item.Product.Id">
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <input type="hidden" name="productPrice" value="@item.Product.Price" />
+                        <button type="submit" class="btn btn-success">Update</button>
+                    </form>
+                    <form asp-action="DeleteProductFromOrder" asp-controller="Cart" method="post">
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <input type="hidden" name="productId" value="@item.Product.Id" />
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <br />
+        }
+
+    <h5 style="margin-top: 20px;">Total price: @Model.TotalPrice.ToString("F2")</h5>
+
+    <label for="address">Shipping address:</label>
+    <input id="address" type="text" form="payOrderForm" name="address" placeholder="Nová 12, Olomouc 779 00" required />
+
+    <form asp-action="PayOrder" id="payOrderForm" asp-controller="Cart" method="post">
+        <input type="hidden" name="orderId" value="@Model.Id" />
+        <button type="submit" class="btn btn-primary">Pay order</button>
+    </form>
+}
+else
+{
+    <p>Your cart is empty. <a href="/Products/List" class="btn btn-primary">Browse products</a></p>
+}

@@ -16,7 +16,7 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<ManufacturerDTO?> GetManufacturerAsync(int manufacturerId)
+        public async Task<ManufacturerDetailDTO?> GetManufacturerAsync(int manufacturerId, bool hideUnpublished = false)
         {
 
             var manufacturer = await GetManufacturerEntityAsync(manufacturerId);
@@ -26,7 +26,7 @@ namespace BusinessLayer.Services
                 return null;
             }
 
-            return MapToManufacturer(manufacturer);
+            return MapToDetailManufacturer(manufacturer);
         }
 
         public async Task<List<ManufacturerDTO>> GetManufacturersAsync(int[]? manufacturerIds = null)
@@ -40,7 +40,7 @@ namespace BusinessLayer.Services
             return manufacturers;
         }
 
-        public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerDTO manufacturerDTO)
+        public async Task<ManufacturerDTO?> CreateManufacturerAsync(ManufacturerRequestDTO manufacturerDTO)
         {
             var manufacturer = manufacturerDTO.MapToManufacturerEntity(null);
 
@@ -52,13 +52,9 @@ namespace BusinessLayer.Services
             return MapToManufacturer(manufacturer);
         }
 
-        public async Task<ManufacturerDTO?> UpdateManufacturerAsync(ManufacturerDTO manufacturerDTO)
+        public async Task<ManufacturerDTO?> UpdateManufacturerAsync(int id, ManufacturerRequestDTO manufacturerDTO)
         {
-            if(manufacturerDTO.Id == null)
-            {
-                return null;
-            }
-            var manEntity = await GetManufacturerEntityAsync((int)manufacturerDTO.Id);
+            var manEntity = await GetManufacturerEntityAsync(id);
 
             if (manEntity == null)
             {
@@ -100,11 +96,11 @@ namespace BusinessLayer.Services
             return ResponseEnum.Ok;
         }
 
-        private async Task<Manufacturer?> GetManufacturerEntityAsync(int manufacturerId)
+        private async Task<Manufacturer?> GetManufacturerEntityAsync(int manufacturerId, bool hideUnpublished = false)
         {
 
             var manufacturer = await _dbContext.Manufacturers
-                .AsNoTracking()
+                .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
                 .Where(x => x.Id == manufacturerId)
                 .FirstOrDefaultAsync();
 
@@ -114,6 +110,17 @@ namespace BusinessLayer.Services
             }
 
             return manufacturer;
+        }
+
+        public async Task<List<ManufacturerDTO>> GetManufacturersByNameAsync(string manufacturerName, int resultLimit)
+        {
+            manufacturerName = manufacturerName.ToLower().Trim();
+
+            return await _dbContext.Manufacturers
+                .Where(a => a.Name.ToLower().Contains(manufacturerName))
+                .Select(a => MapToManufacturer(a))
+                .Take(resultLimit)
+                .ToListAsync();
         }
     }
 }

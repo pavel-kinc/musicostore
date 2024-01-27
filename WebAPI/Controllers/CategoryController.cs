@@ -1,11 +1,7 @@
-﻿using DataAccessLayer.Data;
-using DataAccessLayer.Models;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using WebAPI.Helpers;
-using BusinessLayer.DTOs;
-using static WebAPI.Helpers.DTOMapper;
+﻿using BusinessLayer.DTOs;
+using BusinessLayer.Helpers;
 using BusinessLayer.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers
 {
@@ -45,7 +41,7 @@ namespace WebAPI.Controllers
 
         [HttpPost]
         [Route("create")]
-        public async Task<IActionResult> CreateCategory(CategoryDTO model, bool? convertToXml = false)
+        public async Task<IActionResult> CreateCategory(CategoryRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
@@ -58,15 +54,15 @@ namespace WebAPI.Controllers
         }
 
         [HttpPut]
-        [Route("update")]
-        public async Task<IActionResult> UpdateCategory(CategoryDTO model, bool? convertToXml = false)
+        [Route("{id}/update")]
+        public async Task<IActionResult> UpdateCategory(int id, CategoryRequestDTO model, bool? convertToXml = false)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var category = await _categoryService.UpdateCategoryAsync(model);
+            var category = await _categoryService.UpdateCategoryAsync(id,model);
 
             if (category == null)
             {
@@ -87,11 +83,11 @@ namespace WebAPI.Controllers
 
             switch (await _categoryService.DeleteCategoryByIdAsync(id))
             {
-                case BusinessLayer.Helpers.ResponseEnum.Ok:
+                case ResponseEnum.Ok:
                     return Ok();
-                case BusinessLayer.Helpers.ResponseEnum.BadRequest:
+                case ResponseEnum.BadRequest:
                     return BadRequest("Category cannot be deleted, reference in product exists.");
-                case BusinessLayer.Helpers.ResponseEnum.NotFound:
+                case ResponseEnum.NotFound:
                     return NotFound("No Category was found.");
                 default:
                     return StatusCode(500);

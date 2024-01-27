@@ -1,7 +1,6 @@
 ﻿using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography;
 using WebMVC.Models;
 
 namespace WebMVC.Controllers
@@ -17,8 +16,12 @@ namespace WebMVC.Controllers
             _signInManager = signInManager;
         }
 
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -27,13 +30,20 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders=new List<Order>()} };
+                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email, User = new() { Username = model.Email, Orders = new List<Order>() } };
                 var result = await _userManager.CreateAsync(user, model.Password);
 
                 if (result.Succeeded)
                 {
+                    if (model.IsAdmin)
+                    {
+                        await _userManager.AddToRoleAsync(user, "Admin");
+                    }
+                    else
+                    {
+                        await _userManager.AddToRoleAsync(user, "User");
+                    }
                     await _signInManager.SignInAsync(user, isPersistent: false);
-                    // return RedirectToAction("Login", "Account");
                     return RedirectToAction(nameof(Login), nameof(AccountController).Replace("Controller", ""));
                 }
 
@@ -46,8 +56,13 @@ namespace WebMVC.Controllers
             return View(model);
         }
 
-        public IActionResult Login()
+        public async Task<IActionResult> Login()
         {
+
+            if (await IsUserAuthenticated())
+            {
+                return RedirectToAction("", "Home");
+            }
             return View();
         }
 
@@ -60,7 +75,6 @@ namespace WebMVC.Controllers
 
                 if (result.Succeeded)
                 {
-                    // return RedirectToAction("LoginSuccess", "Account");
                     return RedirectToAction(nameof(LoginSuccess), nameof(AccountController).Replace("Controller", ""));
                 }
 
@@ -73,13 +87,23 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
-            // return RedirectToAction("Index", "Home");
             return RedirectToAction(nameof(HomeController.Index), nameof(HomeController).Replace("Controller", ""));
         }
 
         public IActionResult LoginSuccess()
         {
             return View();
+        }
+
+        private async Task<bool> IsUserAuthenticated()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

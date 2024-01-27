@@ -1,0 +1,11 @@
+﻿@using WebMVC.Models.User;
+@model UserListViewModel
+
+@foreach (var user in Model.Users)
+{
+    <div class="row mb-4">
+        @{
+            await Html.RenderPartialAsync("Detail", user);
+        }
+    </div>
+}

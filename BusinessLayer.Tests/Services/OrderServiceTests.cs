@@ -1,6 +1,7 @@
 using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 using BusinessLayer.Services;
+using BusinessLayer.Services.Order;
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using TestUtilities.MockedObjects;
@@ -25,7 +26,6 @@ public class OrderServiceTests
     {
         var result = await _orderService.GetOrdersAsync();
 
-        // Assert
         Assert.NotNull(result);
         Assert.True(result.Count > 4);
     }
@@ -37,7 +37,6 @@ public class OrderServiceTests
 
         var result = await _orderService.GetOrderAsync(orderId);
 
-        // Assert
         Assert.NotNull(result);
         Assert.True(result.Id == orderId);
         Assert.True(result.UserId == 1);
@@ -50,7 +49,6 @@ public class OrderServiceTests
 
         var result = await _orderService.GetOrderAsync(orderId);
 
-        // Assert
         Assert.Null(result);
     }
 
@@ -61,7 +59,6 @@ public class OrderServiceTests
 
         var result = await _orderService.CreateOrderAsync(orderCreateDTO);
 
-        // Assert
         Assert.NotNull(result.Item1);
         Assert.Equal(ResponseEnum.Ok, result.Item2);
         Assert.True(result.Item1.UserId.Equals(4));
@@ -74,7 +71,6 @@ public class OrderServiceTests
 
         var result = await _orderService.CreateOrderAsync(orderCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.Invalid, result.Item2);
     }
@@ -89,7 +85,6 @@ public class OrderServiceTests
 
         var result = await _orderService.UpdateOrderAsync(1, orderCreateDTO);
 
-        // Assert
         Assert.NotNull(result.Item1);
         Assert.Equal(ResponseEnum.Ok, result.Item2);
         Assert.True(result.Item1.UserId.Equals(2));
@@ -102,7 +97,6 @@ public class OrderServiceTests
 
         var result = await _orderService.UpdateOrderAsync(10, orderCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.NotFound, result.Item2);
     }
@@ -114,7 +108,6 @@ public class OrderServiceTests
 
         var result = await _orderService.UpdateOrderAsync(3, orderCreateDTO);
 
-        // Assert
         Assert.Null(result.Item1);
         Assert.Equal(ResponseEnum.Invalid, result.Item2);
     }
@@ -128,7 +121,6 @@ public class OrderServiceTests
 
         var order = await _orderService.GetOrderAsync(orderId);
 
-        // Assert
         Assert.Null(order);
         Assert.Equal(ResponseEnum.Ok, result);
     }
@@ -140,7 +132,6 @@ public class OrderServiceTests
 
         var result = await _orderService.DeleteOrderAsync(orderId);
 
-        // Assert
         Assert.Equal(ResponseEnum.NotFound, result);
     }
 }

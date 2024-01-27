@@ -1,0 +1,199 @@
+﻿@using WebMVC.Models.Product;
+@model ProductListViewModel
+
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" asp-controller="Product" method="get">
+        <button type="submit" class="btn btn-primary">Create new product</button>
+    </form>
+    <hr>
+}
+
+<div class="container">
+    <form asp-action="List" method="post" class="search-form" onsubmit="updateSelectedCategories()">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="SearchForm.Name">Name:</label>
+                    <input asp-for="SearchForm.Name" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label asp-for="SearchForm.LowerPrice">Price - Lower:</label>
+                    <input asp-for="SearchForm.LowerPrice" class="form-control" type="number" step="0.01" min="0" max="9999999" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label asp-for="SearchForm.HigherPrice">Price - Upper:</label>
+                    <input asp-for="SearchForm.HigherPrice" class="form-control" type="number" step="0.01" min="0" max="9999999" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+
+                <meta charset="UTF-8">
+                <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+                <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+                <script>
+                    $(document).ready(function () {
+                        var selectedCategories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryNames)) ?? [];
+                        $('.dropdown-menu').on('click', function (e) {
+                            e.stopPropagation();
+                        });
+
+                        $('#searchCategories').on('input', function () {
+                            var input, filter, div, labels, text;
+                            input = document.getElementById("searchCategories");
+                            filter = input.value.toUpperCase();
+                            div = document.getElementById("categoryDropdown");
+
+                            $(div).empty();
+
+                            var categories = @Html.Raw(Json.Serialize(Model.SearchForm.CategoryOptions));
+                            for (var i = 0; i < categories.length; i++) {
+                                var category = categories[i].name;
+                                if (filter === '' || category.toUpperCase().indexOf(filter) > -1) {
+                                    var label = $('<label class="dropdown-item"><input type="checkbox" value="' + category + '"> ' + category + '</label>');
+
+                                    if (selectedCategories.includes(category)) {
+                                        label.find('input').prop('checked', true);
+                                    }
+                                    $(div).append(label);
+                                }
+                            }
+                        });
+
+                        $('#searchCategories').trigger('input');
+                        $(document).on('change', 'input[type=checkbox]', updateSelectedCategories);
+                    });
+
+                    function updateSelectedCategories() {
+                        var selectedCategories = $('#categoryDropdown input[type=checkbox]:checked').map(function () {
+                            return this.value;
+                        }).get();
+                        $('#selectedCategories').val(JSON.stringify(selectedCategories));
+                    }
+                </script>
+
+                <div class="btn-group custom-dropdown">
+                    <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Select Categories
+                    </button>
+                    <div class="dropdown-menu">
+                        <input type="text" id="searchCategories" class="form-control custom-input" placeholder="Search categories">
+                        <input type="hidden" id="selectedCategories" name="SearchForm.CategoryNames" />
+                        <div class="dropdown-divider"></div>
+                        <div id="categoryDropdown">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function () {
+                    var selectedManufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerNames)) ?? [];
+                    $('.dropdown-menu').on('click', function (e) {
+                        e.stopPropagation();
+                    });
+
+                    $('#searchManufacturers').on('input', function () {
+                        var input, filter, div, labels, text;
+                        input = document.getElementById("searchManufacturers");
+                        filter = input.value.toUpperCase();
+                        div = document.getElementById("manufacturerDropdown");
+
+                        $(div).empty();
+
+                        var manufacturers = @Html.Raw(Json.Serialize(Model.SearchForm.ManufacturerOptions));
+                        for (var i = 0; i < manufacturers.length; i++) {
+                            var manufacturer = manufacturers[i].name;
+                            if (filter === '' || manufacturer.toUpperCase().indexOf(filter) > -1) {
+                                var label = $('<label class="dropdown-item"><input type="checkbox" value="' + manufacturer + '"> ' + manufacturer + '</label>');
+
+                                if (selectedManufacturers.includes(manufacturer)) {
+                                    label.find('input').prop('checked', true);
+                                }
+                                $(div).append(label);
+                            }
+                        }
+                    });
+
+                    $('#searchManufacturers').trigger('input');
+                    $(document).on('change', 'input[type=checkbox]', updateSelectedManufacturers);
+                });
+
+                function updateSelectedManufacturers() {
+                    var selectedManufacturers = $('#manufacturerDropdown input[type=checkbox]:checked').map(function () {
+                        return this.value;
+                    }).get();
+                    $('#selectedManufacturers').val(JSON.stringify(selectedManufacturers));
+                }
+            </script>
+            <div class="btn-group custom-dropdown">
+                <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Manufacturers
+                </button>
+                <div class="dropdown-menu">
+                    <input type="text" id="searchManufacturers" class="form-control custom-input" placeholder="Search manufacturers">
+                    <input type="hidden" id="selectedManufacturers" name="SearchForm.ManufacturerNames" />
+                    <div class="dropdown-divider"></div>
+                    <div id="manufacturerDropdown">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+            <label asp-for="SearchForm.Description">Description:</label>
+            <input asp-for="SearchForm.Description" class="form-control" />
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="form-group">
+                <div class="form-check">
+                    <input asp-for="SearchForm.IsPublished" class="form-check-input" />
+                    <label class="form-check-label" asp-for="SearchForm.IsPublished">Is Published</label>
+                </div>
+            </div>
+        }
+
+        <button type="submit" style="margin-top: 10px;" class="btn btn-primary">Search</button>
+    </form>
+</div>
+<br>
+@{
+    var productsSectionViewModel = new ProductsSectionViewModel
+            {
+                Products = Model.Products,
+                Keyword = "here"
+            };
+}
+@{
+    var productsView = new ProductSearchFormViewModel
+            {
+                Name = Model.SearchForm.Name
+            };
+}
+@await Html.PartialAsync("ProductsSection", productsSectionViewModel)
+
+<div class="pagination">
+    @for (int i = 1; i <= Model.TotalPages; i++)
+    {
+        <a asp-action="List" asp-route-page="@i"
+           asp-route-SearchForm.Name="@Model.SearchForm.Name"
+           asp-route-SearchForm.LowerPrice="@Model.SearchForm.LowerPrice"
+           asp-route-SearchForm.HigherPrice="@Model.SearchForm.HigherPrice"
+           asp-route-SearchForm.Description="@Model.SearchForm.Description"
+           asp-route-SearchForm.IsPublished="@Model.SearchForm.IsPublished"
+           asp-route-SearchForm.ManufacturerNames="@Model.SearchForm.ManufacturerNames"
+           asp-route-SearchForm.CategoryNames="@Model.SearchForm.CategoryNames"
+           class="@(i == Model.CurrentPage ? "active" : "")">@($" {i}, ")</a>
+    }
+</div>

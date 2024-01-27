@@ -1,0 +1,52 @@
+﻿@using WebMVC.Models.Order;
+@model OrderDetailViewModel
+
+<div class="col-12">
+    <h1>Order #@Model.Id</h1>
+    @* <p>@await Html.RenderPartialAsync("../User/Summary", Model.UserId)</p> *@
+    <p>
+        <strong>Created at:</strong> @Html.Raw(Model.Created)
+    </p>
+    <p>
+        <strong>Total price:</strong> @Model.TotalPrice.ToString("F2")
+    </p>
+    <p>
+        <strong>Payment status:</strong> @Html.Raw(Model.Status)
+    </p>
+    <p>
+        <strong>Shipping address:</strong> @Model.Address
+    </p>
+</div>
+
+<!-- Product Section -->
+<div class="col-6">
+    <h2 class="mb-4">Products in order:</h2>
+    @if (Model.OrderProducts != null && Model.OrderProducts.Any())
+    {
+        @foreach (var product in Model.OrderProducts)
+        {
+            <div class="row mb-4">
+                <!-- Product Details -->
+                @{
+                    await Html.RenderPartialAsync("../Product/SummaryForOrder", product.Product);
+                }
+                <p>
+                    <strong>Quantity:</strong> @product.Amount
+                </p>
+                <p>
+                    <strong>Price per product:</strong> @Html.DisplayFor(model => product.ProductPrice)
+                </p>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No products in order.</p>
+    }
+</div>
+
+<style>
+    .product-name {
+        font-size: 16px; /* Adjust the font size as needed */
+    }
+</style>

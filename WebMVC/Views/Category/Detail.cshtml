@@ -1,0 +1,19 @@
+﻿@using WebMVC.Models.Category;
+@model CategoryDetailViewModel
+
+<a asp-action="List">Back to List</a>
+
+<div class="col-12">
+    <h2><b>Category: </b>@Model.Name</h2>
+    <!-- <script>alert('XSS Attack');</script> -->
+</div>
+<hr>
+@{
+    var productsSectionViewModel = new ProductsSectionViewModel
+            {
+                Products = Model.Products,
+                Keyword = "category"
+            };
+}
+
+@await Html.PartialAsync("ProductsSection", productsSectionViewModel)

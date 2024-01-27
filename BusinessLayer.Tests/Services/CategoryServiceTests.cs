@@ -23,11 +23,9 @@ public class CategoryServiceTests
     public async Task CreateCategory_ShouldReturnCategory()
     {
         string name = "NewCategory";
-        var category = new CategoryDTO() { Name = name };
+        var category = new CategoryRequestDTO() { Name = name };
         var result = await _categoryService.CreateCategoryAsync(category);
-
-        // Assert
-
+        
         Assert.True(result != null);
         Assert.True(result.Name.Equals(name));
     }
@@ -38,9 +36,7 @@ public class CategoryServiceTests
         int categoryId = 1;
 
         var result = await _categoryService.GetCategoryAsync(categoryId);
-
-        // Assert
-
+        
         Assert.True(result != null);
         Assert.True(result.Name.Equals("Instruments"));
     }
@@ -52,7 +48,6 @@ public class CategoryServiceTests
 
         var result = await _categoryService.GetCategoryAsync(categoryId);
 
-        // Assert
         Assert.Null(result);
     }
     
@@ -62,9 +57,7 @@ public class CategoryServiceTests
         int categoryId = 2;
 
         var result = await _categoryService.GetCategoryAsync(categoryId);
-
-        // Assert
-
+        
         Assert.True(result != null);
         Assert.True(result.Name.Equals("Accessories"));
     }
@@ -73,9 +66,7 @@ public class CategoryServiceTests
     public async Task GetCategories_ShouldReturnList()
     {
         var result = await _categoryService.GetCategoriesAsync(null);
-
-        // Assert
-
+        
         Assert.True(result != null);
         Assert.True(result.Count > 4);
     }
@@ -108,7 +99,6 @@ public class CategoryServiceTests
         
         var result = await _categoryService.DeleteCategoryByIdAsync(categoryIdWithProducts);
         
-        // Assert
         Assert.Equal(Helpers.ResponseEnum.BadRequest, result);
     }
     
@@ -119,7 +109,6 @@ public class CategoryServiceTests
 
         var result = await _categoryService.DeleteCategoryByIdAsync(categoryId);
 
-        // Assert
         Assert.Equal(Helpers.ResponseEnum.NotFound, result);
     }
     
@@ -129,8 +118,8 @@ public class CategoryServiceTests
         var categoryId = 10;
         string name = "UpdatedCategory";
 
-        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
-        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        var updatedCategory = new CategoryRequestDTO() { Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(categoryId, updatedCategory);
         Assert.Null(result);
     }
     
@@ -140,11 +129,9 @@ public class CategoryServiceTests
         var categoryId = 3;
         string name = "UpdatedCategory";
         
-        var updatedCategory = new CategoryDTO() { Id = categoryId, Name = name };
-        var result = await _categoryService.UpdateCategoryAsync(updatedCategory);
+        var updatedCategory = new CategoryRequestDTO() { Name = name };
+        var result = await _categoryService.UpdateCategoryAsync(categoryId,updatedCategory);
         
-        // Assert
-
         Assert.NotNull(result);
         Assert.Equal(name, result.Name);
     }

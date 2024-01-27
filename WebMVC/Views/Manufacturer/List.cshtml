@@ -1,0 +1,22 @@
+﻿@using WebMVC.Models.Manufacturer;
+@model ManufacturerListViewModel
+
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Create" asp-controller="Manufacturer" method="get">
+        <button type="submit" class="btn btn-primary">Create new Manufacturer</button>
+    </form>
+}
+
+<hr>
+
+@foreach (var Manufacturer in Model.Manufacturers)
+{
+    <div class="row mb-4">
+        <!-- Manufacturer Details -->
+        @{
+
+            await Html.RenderPartialAsync("Summary", Manufacturer);
+        }
+    </div>
+}

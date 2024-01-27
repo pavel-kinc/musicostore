@@ -1,0 +1,21 @@
+﻿@using WebMVC.Models.Order;
+@model OrderListViewModel
+
+<h1>Order History</h1>
+
+@if (Model.Orders != null && Model.Orders.Any())
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div class="row mb-4">
+            <!-- Order Summary -->
+            @{
+                await Html.RenderPartialAsync("Summary", order);
+            }
+        </div>
+    }
+}
+else
+{
+    <div>You don't have any orders yet.</div>
+}

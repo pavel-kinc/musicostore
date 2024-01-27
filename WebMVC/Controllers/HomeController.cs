@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebMVC.Models;
 
@@ -14,8 +13,12 @@ namespace WebMVC.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(bool showPopup = false)
         {
+            if (showPopup)
+            {
+                ViewBag.ShowPopup = true;
+            }
             return View();
         }
 

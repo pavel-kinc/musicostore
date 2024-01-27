@@ -17,16 +17,16 @@ namespace BusinessLayer.Services
             _dbContext = dBContext;
         }
 
-        public async Task<CategoryDTO?> GetCategoryAsync(int categoryId)
+        public async Task<CategoryDetailDTO?> GetCategoryAsync(int categoryId, bool hideUnpublished = false)
         {
-            var category = await GetCategoryById(categoryId);
+            var category = await GetCategoryById(categoryId, hideUnpublished);
 
             if (category == null)
             {
                 return null;
             }
 
-            return MapToCategory(category);
+            return MapToDetailCategory(category);
         }
 
         public async Task<List<CategoryDTO>> GetCategoriesAsync(int[]? categoryIds = null)
@@ -39,9 +39,9 @@ namespace BusinessLayer.Services
             return categories;
         }
 
-        public async Task<CategoryDTO?> CreateCategoryAsync(CategoryDTO categoryDTO)
+        public async Task<CategoryDTO?> CreateCategoryAsync(CategoryRequestDTO categoryDTO)
         {
-            var category = categoryDTO.MapToCategoryEntity(true);
+            var category = categoryDTO.MapToCategoryEntity(null);
 
             if (category == null)
             {
@@ -56,15 +56,10 @@ namespace BusinessLayer.Services
             return MapToCategory(category);
         }
 
-        public async Task<CategoryDTO?> UpdateCategoryAsync(CategoryDTO categoryDTO)
+        public async Task<CategoryDTO?> UpdateCategoryAsync(int id, CategoryRequestDTO categoryDTO)
         {
-            if (categoryDTO.Id == null)
-            {
-                return null;
-            }
-            
             var result = await _dbContext.Categories
-                .Where(x => x.Id == categoryDTO.Id)
+                .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
 
             if (result == null)
@@ -100,12 +95,23 @@ namespace BusinessLayer.Services
             return ResponseEnum.Ok;
         }
 
-        private async Task<Category?> GetCategoryById(int id)
+        private async Task<Category?> GetCategoryById(int id, bool hideUnpublished = false)
         {
             return await _dbContext.Categories
-                .AsNoTracking()
+                .Include(a => a.Products!.Where(p => !hideUnpublished || p.IsPublished))
                 .Where(x => x.Id == id)
                 .FirstOrDefaultAsync();
+        }
+
+        public async Task<List<CategoryDTO>> GetCategoriesByNameAsync(string categoryName, int resultLimit)
+        {
+            categoryName = categoryName.ToLower().Trim();
+
+            return await _dbContext.Categories
+                .Where(x => x.Name.ToLower().Contains(categoryName))
+                .Select(x => MapToCategory(x))
+                .Take(resultLimit)
+                .ToListAsync();
         }
     }
 }
