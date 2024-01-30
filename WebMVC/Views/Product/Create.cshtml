@@ -78,7 +78,6 @@
                             <label for="category_@categoryId">@categoryOption.Text</label>
                         </div>
                     }
-                    @Html.ValidationMessageFor(m => m.CategoryIds)
                 </div>
             </div>
 
@@ -90,6 +89,8 @@
                 @Html.ValidationMessageFor(m => m.PrimaryCategoryId)
             </div>
         </div>
+
+        @Html.ValidationMessageFor(m => m.CategoryIds)
     </div>
     <br>
 
