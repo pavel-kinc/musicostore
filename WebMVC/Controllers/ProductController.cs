@@ -161,6 +161,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpGet("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var product = await _productService.GetProductAsync(id);
@@ -182,6 +183,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("edit/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, ProductUpdateViewModel model)
         {
             if (!ModelState.IsValid)
@@ -210,6 +212,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpGet("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var product = await _productService.GetProductAsync(id);
@@ -223,6 +226,7 @@ namespace WebMVC.Controllers
         }
 
         [HttpPost("delete/{id:int}")]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
