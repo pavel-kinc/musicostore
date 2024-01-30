@@ -186,10 +186,9 @@ namespace WebMVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                //model.CategoryOptions = await GetCategoryOptions();
-                //model.ManufacturerOptions = await GetManufacturerOptions();
-                //return View(model);
-                return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
+                model.CategoryOptions = await GetCategoryOptions();
+                model.ManufacturerOptions = await GetManufacturerOptions();
+                return View(model);
             }
 
             var product = model.Adapt<ProductDTO>();
