@@ -1,10 +1,8 @@
 using BusinessLayer.DTOs;
 using BusinessLayer.Helpers;
 using BusinessLayer.Services;
-using DataAccessLayer.Models;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
@@ -45,7 +43,7 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10)
         {
-            
+
             return View(await ListHelper(model, page, pageSize));
         }
 
@@ -119,7 +117,7 @@ namespace WebMVC.Controllers
         public async Task<IActionResult> Publish(int id)
         {
             var result = await _productService.PublishProductAsync(id, true);
-            if(result != ResponseEnum.Ok)
+            if (result != ResponseEnum.Ok)
             {
                 return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
             }
@@ -161,12 +159,12 @@ namespace WebMVC.Controllers
             }
             return View("UserError", new UserErrorViewModel { Message = "Creation failed" });
         }
-        
+
         [HttpGet("edit/{id:int}")]
         public async Task<IActionResult> Edit(int id)
         {
             var product = await _productService.GetProductAsync(id);
-            
+
 
             if (product == null)
             {
@@ -174,7 +172,7 @@ namespace WebMVC.Controllers
             }
             var model = product.Adapt<ProductUpdateViewModel>();
             model.CategoryIds = product.Categories != null ? product.Categories.Select(c => c.Id).ToList() : new List<int>();
-            int? primaryId = product.PrimaryCategory != null && product.Categories != null ? 
+            int? primaryId = product.PrimaryCategory != null && product.Categories != null ?
                 product.Categories.ToList().FindIndex(c => c.Name == product.PrimaryCategory.Name) : null;
             model.PrimaryCategoryId = primaryId.HasValue ? product.Categories?.ElementAt(primaryId.Value)?.Id : null;
             model.CategoryOptions = await GetCategoryOptions();
@@ -196,16 +194,16 @@ namespace WebMVC.Controllers
             var product = model.Adapt<ProductDTO>();
 
             ResolveCategories(product);
-            
-            
+
+
             var (productResult, response) = await _productService.UpdateProductAsync(id, product);
 
             if (response == ResponseEnum.Ok)
             {
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
-                
-                return RedirectToAction(nameof(Detail), new {id});
+
+                return RedirectToAction(nameof(Detail), new { id });
             }
 
             return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
@@ -236,13 +234,13 @@ namespace WebMVC.Controllers
             }
 
             var res = await _productService.DeleteProductByIdAsync(id);
-            
+
             if (res == ResponseEnum.Ok)
             {
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
-                
-                return RedirectToAction(nameof(List), new {showPopup = true});        
+
+                return RedirectToAction(nameof(List), new { showPopup = true });
             }
 
             return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });

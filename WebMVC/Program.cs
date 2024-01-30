@@ -123,7 +123,7 @@ using (var scope = app.Services.CreateScope())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseMiddleware<WebAPI.Middlewares.RequestLoggingMiddleware>("MVC");
+app.UseMiddleware<Middlewares.RequestLoggingMiddleware>("MVC");
 
 
 var supportedCultures = new[] { "en-US", "cs-CZ", };

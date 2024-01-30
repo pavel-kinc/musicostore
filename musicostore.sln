@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAL.MSSQL.Migrations", "DAL
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebMVC", "WebMVC\WebMVC.csproj", "{318D366F-3D3F-4E1C-ACCD-3C1F82F4EEE2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Middleware", "Middleware\Middleware.csproj", "{71CB9054-D0C2-46B3-A73F-20997ECDB3C1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,10 @@ Global
 		{318D366F-3D3F-4E1C-ACCD-3C1F82F4EEE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{318D366F-3D3F-4E1C-ACCD-3C1F82F4EEE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{318D366F-3D3F-4E1C-ACCD-3C1F82F4EEE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71CB9054-D0C2-46B3-A73F-20997ECDB3C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71CB9054-D0C2-46B3-A73F-20997ECDB3C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71CB9054-D0C2-46B3-A73F-20997ECDB3C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71CB9054-D0C2-46B3-A73F-20997ECDB3C1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

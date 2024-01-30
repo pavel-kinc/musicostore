@@ -1,11 +1,10 @@
 using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using WebAPI.Middlewares;
 using BusinessLayer.Services;
 using BusinessLayer.Services.Order;
 using BusinessLayer.Services.OrderProduct;
-using WebAPI.Middleware;
+using Middlewares;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,9 +1,11 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+using Newtonsoft.Json;
 using System.Net;
 using System.Text;
 using System.Xml;
 
-namespace WebAPI.Middleware
+namespace Middlewares
 {
     public class JsonToXmlMiddleware
     {
