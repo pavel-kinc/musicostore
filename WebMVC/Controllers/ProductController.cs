@@ -37,10 +37,7 @@ namespace WebMVC.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10, bool showPopup = false)
         {
-            if (showPopup)
-            {
-                ViewBag.ShowPopup = true;
-            }
+            ViewBag.ShowPopup = showPopup;
             return View(await ListHelper(model, page, pageSize));
         }
 

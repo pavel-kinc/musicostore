@@ -15,10 +15,7 @@ namespace WebMVC.Controllers
 
         public IActionResult Index(bool showPopup = false)
         {
-            if (showPopup)
-            {
-                ViewBag.ShowPopup = true;
-            }
+            ViewBag.ShowPopup = showPopup;
             return View();
         }
 

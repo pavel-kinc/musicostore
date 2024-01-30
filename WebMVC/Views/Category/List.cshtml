@@ -10,6 +10,21 @@
 
 <hr>
 
+@if (ViewBag.ShowPopup == true)
+{
+    <div id="customPopup" class="popup-container">
+        <span onclick="closePopup()">&times;</span>
+        <p>Operation was successful!</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            showPopup();
+            addClosePopupEvent();
+        });
+    </script>
+}
+
 @foreach (var category in Model.Categories)
 {
     <div class="row mb-4">

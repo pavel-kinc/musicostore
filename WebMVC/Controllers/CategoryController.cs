@@ -30,8 +30,9 @@ namespace WebMVC.Controllers
 
         [HttpGet("list")]
         [AllowAnonymous]
-        public async Task<IActionResult> List()
+        public async Task<IActionResult> List(bool showPopup = false)
         {
+            ViewBag.ShowPopup = showPopup;
             var categories = await _categoryService.GetCategoriesAsync();
 
             if (!categories.Any())
@@ -104,7 +105,7 @@ namespace WebMVC.Controllers
                 return View("UserError", new UserErrorViewModel { Message = "Creation failed" });
             }
 
-            return RedirectToAction(nameof(List));
+            return RedirectToAction(nameof(List), new { showPopup=true });
         }
 
         [HttpGet("edit/{id:int}")]
@@ -142,7 +143,7 @@ namespace WebMVC.Controllers
             string cacheKey = $"{Constants.CategoryCacheKey}{id}";
             _memoryCache.Remove(cacheKey);
 
-            return RedirectToAction(nameof(List));
+            return RedirectToAction(nameof(List), new { showPopup = true });
         }
 
         [HttpGet("delete/{id:int}")]
