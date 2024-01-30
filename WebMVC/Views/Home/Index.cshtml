@@ -12,23 +12,15 @@
 
 @if (ViewBag.ShowPopup == true)
 {
-    <div id="customPopup" style="display: none; position: fixed; top: 10%; left: 50%; transform: translate(-50%, -50%); background-color: #fff; padding: 20px; border: 2px solid #3498db; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); z-index: 1; max-width: 400px;">
-        <span style="color: #3498db; float: right; font-size: 24px; font-weight: bold; cursor: pointer;" onclick="closePopup()">&times;</span>
-        <p style="color: #333;">Operation was successfull!</p>
+    <div id="customPopup" class="popup-container">
+        <span onclick="closePopup()">&times;</span>
+        <p>Operation was successful!</p>
     </div>
 
     <script>
-        function closePopup() {
-            var popup = document.getElementById('customPopup');
-            popup.style.display = 'none';
-        }
-
-        // Show the popup
-        var popup = document.getElementById('customPopup');
-        popup.style.display = 'block';
-
-        document.addEventListener('click', function (event) {
-            closePopup();
+        document.addEventListener('DOMContentLoaded', function () {
+            showPopup();
+            addClosePopupEvent();
         });
     </script>
 }

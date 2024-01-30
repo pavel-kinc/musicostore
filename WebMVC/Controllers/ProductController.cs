@@ -245,7 +245,7 @@ namespace WebMVC.Controllers
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 
-                return RedirectToAction(nameof(List));        
+                return RedirectToAction(nameof(List), new {showPopup = true});        
             }
 
             return View("UserError", new UserErrorViewModel { Message = "Cannot be deleted, product exists in order" });
