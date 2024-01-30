@@ -14,6 +14,10 @@
                 Products = Model.Products,
                 Keyword = "category"
             };
+    if (!User.IsInRole("Admin") && productsSectionViewModel.Products != null)
+    {
+        productsSectionViewModel.Products = productsSectionViewModel.Products.Where(p => p.IsPublished).ToList();
+    }
 }
 
 @await Html.PartialAsync("ProductsSection", productsSectionViewModel)
