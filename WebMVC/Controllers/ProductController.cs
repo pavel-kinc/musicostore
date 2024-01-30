@@ -35,8 +35,12 @@ namespace WebMVC.Controllers
 
         [HttpGet("list")]
         [AllowAnonymous]
-        public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10, bool get = true)
-        {   
+        public async Task<IActionResult> List(ProductListViewModel model, int page = 1, int pageSize = 10, bool showPopup = false)
+        {
+            if (showPopup)
+            {
+                ViewBag.ShowPopup = true;
+            }
             return View(await ListHelper(model, page, pageSize));
         }
 
@@ -204,7 +208,7 @@ namespace WebMVC.Controllers
                 string cacheKey = $"{Constants.ProductCacheKey}{id}";
                 _memoryCache.Remove(cacheKey);
                 
-                return RedirectToAction(nameof(List));
+                return RedirectToAction(nameof(Detail), new {id});
             }
 
             return View("UserError", new UserErrorViewModel { Message = "Edit failed" });
