@@ -122,7 +122,8 @@ namespace WebMVC.Controllers
             {
                 return View("UserError", new UserErrorViewModel { Message = "Something went wrong" });
             }
-
+            string cacheKey = $"{Constants.ProductCacheKey}{id}";
+            _memoryCache.Remove(cacheKey);
             return RedirectToAction(nameof(Detail), new { id });
         }
 
